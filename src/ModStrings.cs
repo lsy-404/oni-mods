@@ -86,6 +86,9 @@ namespace RanchPlus
             Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TURBO", "Turbo: working on {0} / {1}, queued {2}");
             Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP", "Normal mode handles one critter that walked up to the station. Turbo mode handles critters anywhere in the stable remotely.");
             Add("STRINGS.RANCHPLUS.RANCHER.NO_STABLE", "Needs a Stable");
+            Add("STRINGS.RANCHPLUS.RANCHER.TURBO_TITLE", "Turbo Mode");
+            Add("STRINGS.RANCHPLUS.RANCHER.TURBO_LABEL", "Turbo mode");
+            Add("STRINGS.RANCHPLUS.RANCHER.TURBO_TOOLTIP", "Handle critters anywhere in this stable or pond remotely, several at once, without them walking up. Total power is multiplied.");
 
             Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient: {0} / {1}");
             Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Stored Micronutrient Fertilizer doses.");

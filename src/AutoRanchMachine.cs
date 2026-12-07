@@ -13,7 +13,7 @@ namespace RanchPlus
     }
 
     [SerializationConfig(MemberSerialization.OptIn)]
-    public class AutoRanchMachine : KMonoBehaviour, ISim200ms, ISingleSliderControl, ITurboModeControl
+    public class AutoRanchMachine : KMonoBehaviour, ISim200ms, ISingleSliderControl, ICheckboxControl
     {
         private const string RanchedEffect = "Ranched";
         private const float MilkHeadroomKg = 100f;
@@ -356,11 +356,15 @@ namespace RanchPlus
             }
         }
 
-        public bool IsTurboModeAvailable => true;
+        public string CheckboxTitleKey => "STRINGS.RANCHPLUS.RANCHER.TURBO_TITLE";
 
-        public bool IsTurboModeActive => turbo;
+        public string CheckboxLabel => ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.TURBO_LABEL");
 
-        public void SetTurboModeActive(bool active)
+        public string CheckboxTooltip => ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.TURBO_TOOLTIP");
+
+        public bool GetCheckboxValue() => turbo;
+
+        public void SetCheckboxValue(bool active)
         {
             if (turbo == active)
                 return;

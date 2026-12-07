@@ -399,3 +399,15 @@ msgctxt "STRINGS.RANCHPLUS.RANCHER.STATUS_TURBO"
 msgid ""
 msgstr "涡轮：处理中 {0} / {1}，排队 {2}"
 
+msgctxt "STRINGS.RANCHPLUS.RANCHER.TURBO_LABEL"
+msgid ""
+msgstr "涡轮模式"
+
+msgctxt "STRINGS.RANCHPLUS.RANCHER.TURBO_TITLE"
+msgid ""
+msgstr "涡轮模式"
+
+msgctxt "STRINGS.RANCHPLUS.RANCHER.TURBO_TOOLTIP"
+msgid ""
+msgstr "无需小动物走到机器前，远程同时处理本畜舍或水域内的多只小动物。总功耗按倍率增加。"
+
