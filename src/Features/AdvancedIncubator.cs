@@ -63,8 +63,6 @@ namespace RanchPlus
             filter.OnFilterChanged += OnFilterChanged;
             // Re-sends the stored event so eggs restored from a save see their incubator.
             storage.RenotifyAll();
-            foreach (GameObject item in storage.items)
-                SetHeld(item, true);
             Visuals.Play(anim, ref currentAnim, OffAnims);
         }
 
@@ -145,7 +143,7 @@ namespace RanchPlus
             {
                 if (eggs.Count >= MaxEggs)
                     break;
-                if (egg == null || egg.HasTag(GameTags.Stored) || egg.HasTag(GameTags.Entombed) || !accepted.Contains(egg.PrefabTag))
+                if (egg == null || egg.HasTag(GameTags.Stored) || egg.HasTag(GameTags.StoredPrivate) || egg.HasTag(GameTags.Entombed) || !accepted.Contains(egg.PrefabTag))
                     continue;
                 if (!egg.TryGetComponent(out Pickupable pickupable) || pickupable.UnreservedFetchAmount <= 0f)
                     continue;
@@ -204,18 +202,9 @@ namespace RanchPlus
 
         private void OnStorageChange(object data)
         {
-            if (data is GameObject item && item.HasTag(GameTags.Egg))
-                SetHeld(item, storage.items.Contains(item));
             CavityInfo cavity = Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(this));
             if (cavity != null)
                 cavity.occupancy.dirty = true;
-        }
-
-        // A held egg sits under the building and must not steal clicks from it.
-        private static void SetHeld(GameObject item, bool held)
-        {
-            if (item != null && item.TryGetComponent(out KSelectable egg) && egg.IsSelectable == held)
-                egg.IsSelectable = !held;
         }
 
         public string CheckboxTitleKey => "STRINGS.RANCHPLUS.SPACEMODE.TITLE";

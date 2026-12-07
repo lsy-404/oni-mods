@@ -43,7 +43,7 @@ namespace RanchPlus
             storage.showInUI = false;
             storage.allowItemRemoval = false;
             storage.storageFilters = new List<Tag> { GameTags.Egg };
-            storage.SetDefaultStoredItemModifiers(EggIncubatorConfig.IncubatorStorage);
+            storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier> { Storage.StoredItemModifier.Hide, Storage.StoredItemModifier.Preserve });
 
             TreeFilterable filter = go.AddOrGet<TreeFilterable>();
             filter.dropIncorrectOnFilterChange = false;

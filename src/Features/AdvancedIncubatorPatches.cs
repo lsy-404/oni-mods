@@ -6,6 +6,20 @@ using UnityEngine;
 
 namespace RanchPlus
 {
+    // Hidden eggs have their anim controller disabled, so the egg leaves storage before the hatching anim plays.
+    [HarmonyPatch(typeof(IncubationMonitor), "DropSelfFromStorage")]
+    internal static class IncubationMonitor_DropSelfFromStorage
+    {
+        private static void Prefix(IncubationMonitor.Instance smi)
+        {
+            Storage holder = smi.GetStorage();
+            if (holder == null || !holder.TryGetComponent(out AdvancedIncubator _))
+                return;
+            holder.Drop(smi.gameObject);
+            smi.gameObject.AddTag(GameTags.StoredPrivate);
+        }
+    }
+
     // Eggs in the incubator count as being in an incubator for hatching, even though it is not an EggIncubator.
     [HarmonyPatch(typeof(IncubationMonitor.Instance), "UpdateIncubationState")]
     internal static class IncubationMonitor_UpdateIncubationState
