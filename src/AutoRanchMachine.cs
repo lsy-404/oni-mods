@@ -43,6 +43,7 @@ namespace RanchPlus
         private StatusSlot statusSlot;
         private HashedString currentAnim;
         private Tag shownShear = Tag.Invalid;
+        private int waiting;
 
         private static StatusItem workingStatus;
         private static StatusItem noStableStatus;
@@ -65,6 +66,8 @@ namespace RanchPlus
             if (!operational.IsOperational || !inStable)
             {
                 working.Clear();
+                waiting = 0;
+                energyConsumer.BaseWattageRating = IdleWatts;
                 operational.SetActive(false);
                 statusSlot.Set(selectable, inStable ? null : noStableStatus, this);
                 PlayAnim(OffAnims);
@@ -137,15 +140,18 @@ namespace RanchPlus
 
         private void Fill(CavityInfo cavity)
         {
+            waiting = 0;
             if (cavity == null)
                 return;
             foreach (var critter in cavity.creatures)
             {
-                if (working.Count >= gear)
-                    break;
-                if (job == RanchJob.Milk && storage != null && storage.RemainingCapacity() < MilkHeadroomKg * (working.Count + 1))
-                    break;
-                if (!working.ContainsKey(critter) && Eligible(critter, cavity))
+                if (working.ContainsKey(critter) || !Eligible(critter, cavity))
+                    continue;
+                bool full = working.Count >= gear
+                    || (job == RanchJob.Milk && storage != null && storage.RemainingCapacity() < MilkHeadroomKg * (working.Count + 1));
+                if (full)
+                    waiting++;
+                else
                     working.Add(critter, 0f);
             }
         }
@@ -277,7 +283,20 @@ namespace RanchPlus
             workingStatus.resolveStringCallback = (str, data) =>
             {
                 var m = (AutoRanchMachine)data;
-                return string.Format(str, m.working.Count, m.gear);
+                return string.Format(str, m.working.Count, m.gear, m.waiting);
+            };
+            workingStatus.resolveTooltipCallback = (str, data) =>
+            {
+                var m = (AutoRanchMachine)data;
+                var sb = new System.Text.StringBuilder(str);
+                float workTime = WorkTime(m.job);
+                foreach (var pair in m.working)
+                {
+                    if (pair.Key == null)
+                        continue;
+                    sb.Append("\n    • ").Append(pair.Key.GetProperName()).Append("  ").Append(GameUtil.GetFormattedPercent(100f * pair.Value / workTime));
+                }
+                return sb.ToString();
             };
             noStableStatus = new StatusItem("RanchPlusNoStable", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.NO_STABLE"), ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.NO_STABLE"), "", StatusItem.IconType.Exclamation, NotificationType.BadMinor, false, OverlayModes.None.ID);
         }

@@ -47,8 +47,8 @@ namespace RanchPlus
 
             Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TITLE", "Critters handled at once", "同时处理数量");
             Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP", "Handle up to {0} critters at the same time (+{1} W each).", "最多同时处理 {0} 只（每只 +{1} W）。");
-            Add("STRINGS.RANCHPLUS.RANCHER.STATUS", "Working on {0} / {1}", "处理中 {0} / {1}");
-            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP", "Critters currently being handled / gear limit.", "当前处理数量 / 挡位上限。");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS", "Working on {0} / {1}, queued {2}", "处理中 {0} / {1}，排队 {2}");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP", "Critters being handled / gear limit; queued critters wait for a free slot.", "正在处理 / 挡位上限；排队的小动物等待空位。");
             Add("STRINGS.RANCHPLUS.RANCHER.NO_STABLE", "Needs a Stable", "需要位于畜舍");
 
             Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient: {0} / {1}", "微量营养肥：{0} / {1}");

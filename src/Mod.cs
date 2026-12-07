@@ -13,15 +13,21 @@ namespace RanchPlus
     {
         private static void Prefix()
         {
-            ModUtil.AddBuildingToPlanScreen("Food", CritterSpaceExpanderConfig.ID, "ranching", "RanchStation");
-            ModUtil.AddBuildingToPlanScreen("Base", RoomSpaceExpanderConfig.ID, "doors", "BunkerDoor");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoGroomerConfig.ID, "ranching", "RanchStation");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoGroomerAquaticConfig.ID, "ranching", "UnderwaterRanchStation");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoShearerConfig.ID, "ranching", "ShearingStation");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoShearerAquaticConfig.ID, "ranching", "UnderwaterShearingStation");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoMilkerConfig.ID, "ranching", "MilkingStation");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoMilkerAquaticConfig.ID, "ranching", "UnderwaterMilkingStation");
-            ModUtil.AddBuildingToPlanScreen("Food", AutoFertilizerConfig.ID, "farming", "FarmStation");
+            AddToPlan("Farm", CritterSpaceExpanderConfig.ID, "ranching", "RanchStation");
+            AddToPlan("Farm", AutoGroomerConfig.ID, "ranching", "RanchStation");
+            AddToPlan("Farm", AutoShearerConfig.ID, "ranching", "ShearingStation");
+            AddToPlan("Farm", AutoMilkerConfig.ID, "ranching", "MilkingStation");
+            AddToPlan("Farm", AutoGroomerAquaticConfig.ID, "ranchingaquatic", "UnderwaterRanchStation");
+            AddToPlan("Farm", AutoShearerAquaticConfig.ID, "ranchingaquatic", "UnderwaterShearingStation");
+            AddToPlan("Farm", AutoMilkerAquaticConfig.ID, "ranchingaquatic", "UnderwaterMilkingStation");
+            AddToPlan("Farm", AutoFertilizerConfig.ID, "farming", "FarmStation");
+            AddToPlan("Base", RoomSpaceExpanderConfig.ID, "doors", "BunkerDoor");
+        }
+
+        private static void AddToPlan(string category, string id, string subcategory, string after)
+        {
+            ModUtil.AddBuildingToPlanScreen(category, id, subcategory, after);
+            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[id] = subcategory;
         }
     }
 
