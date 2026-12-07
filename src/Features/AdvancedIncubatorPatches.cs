@@ -20,7 +20,7 @@ namespace RanchPlus
         }
     }
 
-    // Eggs in the incubator count as being in an incubator for hatching, even though it is not an EggIncubator.
+    // Eggs in an incubating slot count as being in an incubator; the others are suppressed and kept in stasis.
     [HarmonyPatch(typeof(IncubationMonitor.Instance), "UpdateIncubationState")]
     internal static class IncubationMonitor_UpdateIncubationState
     {
@@ -29,12 +29,13 @@ namespace RanchPlus
             if (!stored)
                 return true;
             Storage holder = __instance.GetStorage();
-            if (holder == null || !holder.TryGetComponent(out AdvancedIncubator _))
+            if (holder == null || !holder.TryGetComponent(out AdvancedIncubator incubator))
                 return true;
+            bool incubating = incubator.IsIncubating(__instance.gameObject);
             IncubationMonitor sm = __instance.sm;
-            sm.inIncubator.Set(true, __instance);
-            sm.isSuppressed.Set(false, __instance);
-            sm.incubatorIsActive.Set(holder.TryGetComponent(out Operational operational) && operational.IsOperational, __instance);
+            sm.inIncubator.Set(incubating, __instance);
+            sm.isSuppressed.Set(!incubating, __instance);
+            sm.incubatorIsActive.Set(incubating && holder.TryGetComponent(out Operational operational) && operational.IsOperational, __instance);
             return false;
         }
     }
@@ -87,7 +88,7 @@ namespace RanchPlus
         }
     }
 
-    // The conveyor input takes eggs only, and only while a slot is free.
+    // The conveyor input takes eggs only, and only while they fit in storage.
     [HarmonyPatch(typeof(SolidConduitConsumer), "ConduitUpdate")]
     internal static class SolidConduitConsumer_ConduitUpdate
     {
@@ -103,7 +104,7 @@ namespace RanchPlus
             if (!contents.pickupableHandle.IsValid())
                 return true;
             Pickupable item = flow.GetPickupable(contents.pickupableHandle);
-            return item != null && item.HasTag(GameTags.Egg) && incubator.HasFreeSlot;
+            return incubator.CanAccept(item);
         }
     }
 }

@@ -71,6 +71,7 @@ namespace RanchPlus
         private static readonly HashedString[] OffAnims = { "off", "on" };
 
         private static StatusItem activeStatus;
+        private static Effect stabilizedEffect;
         private static StatusItem noFluidStatus;
 
         [Serialize] private bool spaceMode;
@@ -82,6 +83,7 @@ namespace RanchPlus
 
         private readonly List<Entry> entries = new List<Entry>();
         private readonly List<GameObject> protectedNow = new List<GameObject>();
+        private readonly List<GameObject> stabilizedNow = new List<GameObject>();
         private Storage liquidStorage;
         private Storage gasStorage;
         private float liquidFlowAge = float.MaxValue;
@@ -118,6 +120,7 @@ namespace RanchPlus
         protected override void OnCleanUp()
         {
             ReleaseProtection();
+            ReleaseStabilized();
             Game.Instance.liquidConduitFlow.RemoveConduitUpdater(DispenseLiquid);
             Game.Instance.gasConduitFlow.RemoveConduitUpdater(DispenseGas);
             base.OnCleanUp();
@@ -128,6 +131,7 @@ namespace RanchPlus
             if (!operational.IsOperational)
             {
                 ReleaseProtection();
+                ReleaseStabilized();
                 entries.Clear();
                 medium = Medium.None;
                 needsFluid = false;
@@ -144,7 +148,7 @@ namespace RanchPlus
 
             Gather();
             Protect();
-            Heal(dt);
+            Stabilize();
 
             watts = Opt.RanchIdleWatts + Opt.LifeSupportWattsPerEntity * entries.Count;
             if (spaceMode)
@@ -183,7 +187,7 @@ namespace RanchPlus
             int world = gameObject.GetMyWorldId();
             CavityInfo cavity = spaceMode ? Game.Instance.roomProber.GetCavityForCell(cell) : null;
             Grid.CellToXY(cell, out int ox, out int oy);
-            float radius = Opt.LifeSupportRadius;
+            int radius = Mathf.RoundToInt(Opt.LifeSupportRadius);
 
             foreach (MinionIdentity minion in Components.LiveMinionIdentities.Items)
                 if (minion != null && InReach(minion.gameObject, world, cavity, ox, oy, radius))
@@ -198,7 +202,7 @@ namespace RanchPlus
                     AddPlant(plant.gameObject);
         }
 
-        private bool InReach(GameObject go, int world, CavityInfo cavity, int ox, int oy, float radius)
+        private bool InReach(GameObject go, int world, CavityInfo cavity, int ox, int oy, int radius)
         {
             if (go.GetMyWorldId() != world || go.HasTag(GameTags.Dead) || go.HasTag(GameTags.Stored))
                 return false;
@@ -208,10 +212,8 @@ namespace RanchPlus
             if (spaceMode)
                 return cavity != null && Game.Instance.roomProber.GetCavityForCell(target) == cavity;
             Grid.CellToXY(target, out int x, out int y);
-            // The 2x2 building is centred half a cell above and right of its origin cell.
-            float dx = x - (ox + 0.5f);
-            float dy = y - (oy + 0.5f);
-            return dx * dx + dy * dy <= radius * radius;
+            return Math.Abs(x - ox) <= radius && Math.Abs(y - oy) <= radius
+                && Grid.IsPhysicallyAccessible(ox, oy, x, y, true);
         }
 
         private void AddDuplicant(GameObject go)
@@ -273,18 +275,26 @@ namespace RanchPlus
             protectedNow.Clear();
         }
 
-        private void Heal(float dt)
+        // Fluid is only needed for temperature adjustment, so stabilizing works with empty pipes.
+        private void Stabilize()
         {
-            float amount = Opt.LifeSupportHealPerSecond * dt;
-            if (amount <= 0f)
-                return;
+            ReleaseStabilized();
             foreach (Entry entry in entries)
             {
-                Health health = entry.health;
-                if (health == null || health.State == Health.HealthState.Dead || health.hitPoints >= health.maxHitPoints)
+                if (entry.health == null || entry.health.State == Health.HealthState.Dead || !entry.go.TryGetComponent(out Effects effects))
                     continue;
-                health.GetAmountInstance.ApplyDelta(amount);
+                if (!effects.HasEffect(stabilizedEffect.Id))
+                    effects.Add(stabilizedEffect, false);
+                stabilizedNow.Add(entry.go);
             }
+        }
+
+        private void ReleaseStabilized()
+        {
+            foreach (GameObject go in stabilizedNow)
+                if (go != null && !VitalProtection.IsProtected(go) && go.TryGetComponent(out Effects effects))
+                    effects.Remove(stabilizedEffect);
+            stabilizedNow.Clear();
         }
 
         // Moves heat between the entities and the passing fluid so the total energy is conserved.
@@ -433,6 +443,10 @@ namespace RanchPlus
 
         public static void CreateStatusItems()
         {
+            string name = ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED");
+            stabilizedEffect = new Effect("RanchPlusVitalStabilized", name, ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_TOOLTIP"), 0f, true, false, false);
+            stabilizedEffect.Add(new AttributeModifier(Db.Get().Amounts.HitPoints.deltaAttribute.Id, Opt.LifeSupportHealPerCycle / 600f, name));
+
             activeStatus = new StatusItem("RanchPlusLifeSupportActive", ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             activeStatus.resolveStringCallback = (str, data) =>
             {

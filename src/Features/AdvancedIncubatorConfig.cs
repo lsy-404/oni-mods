@@ -37,9 +37,8 @@ namespace RanchPlus
             Prioritizable.AddRef(go);
             go.AddOrGet<Operational>();
 
-            // Slot count is enforced by AdvancedIncubator, so mass capacity only needs to be out of the way.
             Storage storage = go.AddOrGet<Storage>();
-            storage.capacityKg = 100000f;
+            storage.capacityKg = RanchPlusOptions.Instance.IncubatorStorageKg;
             storage.showInUI = true;
             storage.allowItemRemoval = false;
             storage.storageFilters = new List<Tag> { GameTags.Egg };
@@ -52,7 +51,7 @@ namespace RanchPlus
             SolidConduitConsumer rail = go.AddOrGet<SolidConduitConsumer>();
             rail.storage = storage;
             rail.capacityTag = GameTags.Egg;
-            rail.capacityKG = float.PositiveInfinity;
+            rail.capacityKG = storage.capacityKg;
         }
 
         public override void DoPostConfigureComplete(GameObject go)

@@ -25,19 +25,19 @@ msgstr "请在过滤器中选择蛋种，复制人才会配送、空间模式才
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SPACEMODE_TOOLTIP"
 msgid ""
-msgstr "把本房间或水域内任何位置（含水下）符合过滤的蛋收入孵化器，直到所有槽位占满。总功耗按倍率增加。"
+msgstr "从本房间（建筑浸入水中时为本水域）收取符合筛选的蛋，直到储存装满。总功耗按倍率增加。"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS"
 msgid ""
-msgstr "蛋：{0} / {1}（进度 {2}）"
+msgstr "孵化中 {0} / {1}，等待 {2}（进度 {3}，{4}）"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS_TOOLTIP"
 msgid ""
-msgstr "内部孵化中的蛋："
+msgstr "正在孵化的蛋："
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.ACTIVE"
 msgid ""
-msgstr "至少有一个空槽位时输出绿色信号"
+msgstr "至少有一个孵化位空闲时输出绿色信号"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.DESC"
 msgid ""
@@ -73,4 +73,28 @@ msgstr "孵化数量"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP"
 msgid ""
-msgstr "最多同时容纳 {0} 个蛋。"
+msgstr "最多同时孵化 {0} 个蛋。其余储存的蛋等待孵化，活性不会下降。"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS"
+msgid ""
+msgstr "孵化器保存"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS_TOOLTIP"
+msgid ""
+msgstr "等待空出孵化位；活性不会下降。"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.MODE_ROOM"
+msgid ""
+msgstr "房间"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.MODE_WATER"
+msgid ""
+msgstr "水域"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STORAGE.NAME"
+msgid ""
+msgstr "孵化器储量 (kg)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STORAGE.TOOLTIP"
+msgid ""
+msgstr "高级孵化器的蛋储存空间，包括等待孵化的蛋。"

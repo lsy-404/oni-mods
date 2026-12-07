@@ -19,7 +19,7 @@ namespace RanchPlus
 
         public override BuildingDef CreateBuildingDef()
         {
-            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "liquidconditioner_kanim", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.Anywhere, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
+            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "co2scrubber_kanim", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
             BuildingTemplates.CreateElectricalBuildingDef(def);
             def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.RanchIdleWatts;
             def.SelfHeatKilowattsWhenActive = 0f;
@@ -77,22 +77,36 @@ namespace RanchPlus
             AttachPorts(go);
         }
 
+        // Same square, wall-blocked reach preview as the auto-sweeper.
+        private static void AddRangeVisualizer(GameObject go)
+        {
+            int range = Mathf.RoundToInt(RanchPlusOptions.Instance.LifeSupportRadius);
+            RangeVisualizer visualizer = go.AddOrGet<RangeVisualizer>();
+            visualizer.OriginOffset = new Vector2I(0, 0);
+            visualizer.RangeMin = new Vector2I(-range, -range);
+            visualizer.RangeMax = new Vector2I(range, range);
+            visualizer.BlockingTileVisible = true;
+        }
+
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
         {
             base.DoPostConfigurePreview(def, go);
             AttachPorts(go);
+            AddRangeVisualizer(go);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
             AttachPorts(go);
+            AddRangeVisualizer(go);
         }
 
         public override void DoPostConfigureComplete(GameObject go)
         {
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<LifeSupport>();
+            AddRangeVisualizer(go);
             go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayBehindConduits);
         }
     }

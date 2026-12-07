@@ -12,6 +12,11 @@ namespace RanchPlus
         [JsonProperty]
         public float IncubatorMaxEggs { get; set; } = 8f;
 
+        [Option(Prefix + "INCUBATOR_STORAGE.NAME", Prefix + "INCUBATOR_STORAGE.TOOLTIP", CatIncubator)]
+        [Limit(10, 100000)]
+        [JsonProperty]
+        public float IncubatorStorageKg { get; set; } = 1000f;
+
         [Option(Prefix + "INCUBATOR_WATTS_PER_EGG.NAME", Prefix + "INCUBATOR_WATTS_PER_EGG.TOOLTIP", CatIncubator)]
         [Limit(0, 10000)]
         [JsonProperty]

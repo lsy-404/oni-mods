@@ -8,7 +8,7 @@ namespace RanchPlus
         [Option(Prefix + "LIFE_RADIUS.NAME", Prefix + "LIFE_RADIUS.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
         [Limit(1, 60)]
         [JsonProperty]
-        public float LifeSupportRadius { get; set; } = 6f;
+        public float LifeSupportRadius { get; set; } = 4f;
 
         [Option(Prefix + "LIFE_WATTS.NAME", Prefix + "LIFE_WATTS.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
         [Limit(0, 1000)]
@@ -16,9 +16,9 @@ namespace RanchPlus
         public float LifeSupportWattsPerEntity { get; set; } = 5f;
 
         [Option(Prefix + "LIFE_HEAL.NAME", Prefix + "LIFE_HEAL.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
-        [Limit(0, 100)]
+        [Limit(0, 1000)]
         [JsonProperty]
-        public float LifeSupportHealPerSecond { get; set; } = 0.2f;
+        public float LifeSupportHealPerCycle { get; set; } = 25f;
 
         [Option(Prefix + "LIFE_TEMP_RATE.NAME", Prefix + "LIFE_TEMP_RATE.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
         [Limit(0, 50)]
