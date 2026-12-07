@@ -8,7 +8,7 @@ namespace RanchPlus
             string prefix = "STRINGS.BUILDINGS.PREFABS." + LifeSupportConfig.ID.ToUpperInvariant();
             add(prefix + ".NAME", STRINGS.UI.FormatAsLink("Vital Signs Sustainer", LifeSupportConfig.ID));
             add(prefix + ".DESC", "Keeps nearby plants, critters and Duplicants alive through temperature extremes.");
-            add(prefix + ".EFFECT", "Plants, critters and Duplicants within the reach of an auto-sweeper (blocked by walls) take no lethal temperature damage, plants included, and gain Vital Signs Stabilized (+25 HP per cycle); this works without any fluid. Entities outside their comfort range (livable range shrunk on each side) are slowly nudged back toward it, the heat being moved into or out of the liquid (preferred) or gas passing through. Space mode covers the whole room at higher power.");
+            add(prefix + ".EFFECT", "Plants, critters and Duplicants within 10 tiles in a square (measured like the auto-sweeper, blocked by walls) take no lethal temperature damage, plants included, and gain Vital Signs Stabilized (+25 HP per cycle); this works without any fluid. Entities outside their comfort range (livable range shrunk on each side) are slowly nudged back toward it, the heat being moved into or out of the liquid (preferred) or gas passing through. Space mode covers the whole room at higher power.");
 
             add("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS", "Sustaining {0} ({1}), heat {2}");
             add("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP", "Entities in reach take no lethal temperature damage. Power grows with the number of sustained entities.");

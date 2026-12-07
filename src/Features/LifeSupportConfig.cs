@@ -15,11 +15,11 @@ namespace RanchPlus
         private const float GasRate = 1f;
 
         private static readonly ConduitPortInfo GasInput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(0, 1));
-        private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(1, 1));
+        private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(0, 2));
 
         public override BuildingDef CreateBuildingDef()
         {
-            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "co2scrubber_kanim", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
+            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 1, 3, "handsanitizer_kanim", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
             BuildingTemplates.CreateElectricalBuildingDef(def);
             def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.RanchIdleWatts;
             def.SelfHeatKilowattsWhenActive = 0f;
@@ -27,10 +27,10 @@ namespace RanchPlus
             def.InputConduitType = ConduitType.Liquid;
             def.OutputConduitType = ConduitType.Liquid;
             def.UtilityInputOffset = new CellOffset(0, 0);
-            def.UtilityOutputOffset = new CellOffset(1, 0);
+            def.UtilityOutputOffset = new CellOffset(0, 2);
             def.PowerInputOffset = new CellOffset(0, 1);
             def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(new CellOffset(0, 0));
-            def.LogicOutputPorts = new System.Collections.Generic.List<LogicPorts.Port> { LogicOut.Port(new CellOffset(1, 1), "LIFESUPPORT") };
+            def.LogicOutputPorts = new System.Collections.Generic.List<LogicPorts.Port> { LogicOut.Port(new CellOffset(0, 2), "LIFESUPPORT") };
             def.Floodable = false;
             def.Overheatable = false;
             def.AudioCategory = "Metal";
