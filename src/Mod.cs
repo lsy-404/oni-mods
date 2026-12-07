@@ -17,6 +17,10 @@ namespace RanchPlus
             ModUtil.AddBuildingToPlanScreen("Base", RoomSpaceExpanderConfig.ID, "doors", "BunkerDoor");
             ModUtil.AddBuildingToPlanScreen("Food", AutoGroomerConfig.ID, "ranching", "RanchStation");
             ModUtil.AddBuildingToPlanScreen("Food", AutoGroomerAquaticConfig.ID, "ranching", "UnderwaterRanchStation");
+            ModUtil.AddBuildingToPlanScreen("Food", AutoShearerConfig.ID, "ranching", "ShearingStation");
+            ModUtil.AddBuildingToPlanScreen("Food", AutoShearerAquaticConfig.ID, "ranching", "UnderwaterShearingStation");
+            ModUtil.AddBuildingToPlanScreen("Food", AutoMilkerConfig.ID, "ranching", "MilkingStation");
+            ModUtil.AddBuildingToPlanScreen("Food", AutoMilkerAquaticConfig.ID, "ranching", "UnderwaterMilkingStation");
             ModUtil.AddBuildingToPlanScreen("Food", AutoFertilizerConfig.ID, "farming", "FarmStation");
         }
     }
@@ -33,13 +37,18 @@ namespace RanchPlus
             ranching.Add(RoomSpaceExpanderConfig.ID);
             ranching.Add(AutoGroomerConfig.ID);
             ranching.Add(AutoGroomerAquaticConfig.ID);
+            ranching.Add(AutoShearerConfig.ID);
+            ranching.Add(AutoShearerAquaticConfig.ID);
+            var dairy = (db.Techs.resources.Find(t => t.Id == "DairyOperation")?.unlockedItemIDs) ?? ranching;
+            dairy.Add(AutoMilkerConfig.ID);
+            dairy.Add(AutoMilkerAquaticConfig.ID);
             ranching.Add(AutoFertilizerConfig.ID);
 
             RoomRules.WrapMaximumSizeConstraints();
             SpaceExpanderBase.CreateSharedStatusItems();
             CritterSpaceExpander.CreateStatusItems();
             RoomSpaceExpander.CreateStatusItems();
-            AutoGroomer.CreateStatusItems();
+            AutoRanchMachine.CreateStatusItems();
             AutoFertilizer.CreateStatusItems();
         }
     }

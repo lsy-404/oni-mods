@@ -24,19 +24,12 @@ namespace RanchPlus
                 "If the room meets every requirement of a room type (or its upgrade) except the maximum size, the size check is expanded by the smallest amount that lets it form, at 1.25 W per cell. Unlimited mode draws a fixed 1000 W and ignores maximum size.",
                 "若房间满足某种房间（或其升级房间）除面积上限外的全部条件，就把面积判定扩展到刚好满足的最小值，按 1.25 W/格计费。无限模式固定 1000 W，忽略面积上限。");
 
-            Building(AutoGroomerConfig.ID,
-                "Auto Groomer", "自动抚摸机",
-                "Grooms critters in its stable without a rancher.",
-                "无需复制人即可照料畜舍内的小动物。",
-                "Grooms land critters in the same stable remotely. Idles at 20 W and draws +40 W for every critter being groomed. The number of critters groomed at once is adjustable from 1 to 16.",
-                "远程照料同一畜舍内的陆地小动物。待机 20 W，每同时照料一只 +40 W。同时照料数量可设为 1-16。");
-
-            Building(AutoGroomerAquaticConfig.ID,
-                "Aquatic Auto Groomer", "水域自动抚摸机",
-                "Grooms swimming critters in its stable without a rancher.",
-                "无需复制人即可照料畜舍内的水生小动物。",
-                "Grooms swimming critters in the same stable remotely. Idles at 20 W and draws +40 W for every critter being groomed. The number of critters groomed at once is adjustable from 1 to 16.",
-                "远程照料同一畜舍内的水生小动物。待机 20 W，每同时照料一只 +40 W。同时照料数量可设为 1-16。");
+            Rancher(AutoGroomerConfig.ID, "Auto Groomer", "自动抚摸机", "land critters", "陆地小动物", "grooms", "照料", 40);
+            Rancher(AutoGroomerAquaticConfig.ID, "Aquatic Auto Groomer", "水域自动抚摸机", "swimming critters", "水生小动物", "grooms", "照料", 40);
+            Rancher(AutoShearerConfig.ID, "Auto Shearer", "自动剪毛机", "land critters", "陆地小动物", "shears", "剪毛", 60);
+            Rancher(AutoShearerAquaticConfig.ID, "Aquatic Auto Shearer", "水域自动剪毛机", "swimming critters", "水生小动物", "shears", "剪毛", 60);
+            Rancher(AutoMilkerConfig.ID, "Auto Milker", "自动挤奶机", "land critters", "陆地小动物", "milks", "挤奶", 40);
+            Rancher(AutoMilkerAquaticConfig.ID, "Aquatic Auto Milker", "水域自动挤奶机", "swimming critters", "水生小动物", "milks", "挤奶", 40);
 
             Building(AutoFertilizerConfig.ID,
                 "Auto Fertilizer", "自动施肥机",
@@ -52,12 +45,11 @@ namespace RanchPlus
             Add("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_TOOLTIP", "Fixed 1000 W, no size limit.", "固定 1000 W，无空间上限。");
             Add("STRINGS.RANCHPLUS.EXPANDER.STANDBY", "Standby: another expander serves this cavity", "待机：本空腔已有同类拓展器生效");
 
-            Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_TITLE", "Critters groomed at once", "同时照料数量");
-            Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_UNITS", "", "");
-            Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_TOOLTIP", "Groom up to {0} critters at the same time (+40 W each).", "最多同时照料 {0} 只（每只 +40 W）。");
-            Add("STRINGS.RANCHPLUS.GROOMER.STATUS", "Grooming {0} / {1}", "照料中 {0} / {1}");
-            Add("STRINGS.RANCHPLUS.GROOMER.STATUS_TOOLTIP", "Critters currently being groomed / gear limit.", "当前照料数量 / 挡位上限。");
-            Add("STRINGS.RANCHPLUS.GROOMER.NO_STABLE", "Needs a Stable", "需要位于畜舍");
+            Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TITLE", "Critters handled at once", "同时处理数量");
+            Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP", "Handle up to {0} critters at the same time (+{1} W each).", "最多同时处理 {0} 只（每只 +{1} W）。");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS", "Working on {0} / {1}", "处理中 {0} / {1}");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP", "Critters currently being handled / gear limit.", "当前处理数量 / 挡位上限。");
+            Add("STRINGS.RANCHPLUS.RANCHER.NO_STABLE", "Needs a Stable", "需要位于畜舍");
 
             Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient: {0} / {1}", "微量营养肥：{0} / {1}");
             Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Stored Micronutrient Fertilizer doses.", "已合成待用的微量营养肥份数。");
@@ -66,6 +58,15 @@ namespace RanchPlus
         }
 
         public static string Get(string key) => Strings.Get(key).String;
+
+        private static void Rancher(string id, string nameEn, string nameZh, string targetEn, string targetZh, string verbEn, string verbZh, int watts)
+        {
+            Building(id, nameEn, nameZh,
+                $"Remotely {verbEn} {targetEn} in its stable without a rancher.",
+                $"无需复制人，远程{verbZh}畜舍内的{targetZh}。",
+                $"Counts as a ranching building for the Stable. Remotely {verbEn} {targetEn} in the same stable. Idles at 20 W and draws +{watts} W for every critter being handled; handles 1 to 16 critters at once.",
+                $"可满足畜舍的畜牧建筑要求。远程{verbZh}同一畜舍内的{targetZh}。待机 20 W，每同时处理一只 +{watts} W；同时处理数量 1-16。");
+        }
 
         private static void Building(string id, string nameEn, string nameZh, string descEn, string descZh, string effectEn, string effectZh)
         {
