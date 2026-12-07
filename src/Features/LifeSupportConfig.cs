@@ -15,11 +15,11 @@ namespace RanchPlus
         private const float GasRate = 1f;
 
         private static readonly ConduitPortInfo GasInput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(0, 1));
-        private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(0, 2));
+        private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(1, 1));
 
         public override BuildingDef CreateBuildingDef()
         {
-            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 1, 3, "handsanitizer_kanim", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
+            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "co2scrubber_kanim", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
             BuildingTemplates.CreateElectricalBuildingDef(def);
             def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.RanchIdleWatts;
             def.SelfHeatKilowattsWhenActive = 0f;
@@ -27,10 +27,10 @@ namespace RanchPlus
             def.InputConduitType = ConduitType.Liquid;
             def.OutputConduitType = ConduitType.Liquid;
             def.UtilityInputOffset = new CellOffset(0, 0);
-            def.UtilityOutputOffset = new CellOffset(0, 2);
+            def.UtilityOutputOffset = new CellOffset(1, 0);
             def.PowerInputOffset = new CellOffset(0, 1);
             def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(new CellOffset(0, 0));
-            def.LogicOutputPorts = new System.Collections.Generic.List<LogicPorts.Port> { LogicOut.Port(new CellOffset(0, 2), "LIFESUPPORT") };
+            def.LogicOutputPorts = new System.Collections.Generic.List<LogicPorts.Port> { LogicOut.Port(new CellOffset(1, 1), "LIFESUPPORT") };
             def.Floodable = false;
             def.Overheatable = false;
             def.AudioCategory = "Metal";
@@ -77,14 +77,14 @@ namespace RanchPlus
             AttachPorts(go);
         }
 
-        // Same square, wall-blocked reach preview as the auto-sweeper.
+        // Wall-blocked square reach like the auto-sweeper, measured from the edges of the 2x2 footprint.
         private static void AddRangeVisualizer(GameObject go)
         {
             int range = Mathf.RoundToInt(RanchPlusOptions.Instance.LifeSupportRadius);
             RangeVisualizer visualizer = go.AddOrGet<RangeVisualizer>();
             visualizer.OriginOffset = new Vector2I(0, 0);
             visualizer.RangeMin = new Vector2I(-range, -range);
-            visualizer.RangeMax = new Vector2I(range, range);
+            visualizer.RangeMax = new Vector2I(range + 1, range + 1);
             visualizer.BlockingTileVisible = true;
         }
 

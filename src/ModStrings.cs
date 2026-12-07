@@ -113,7 +113,7 @@ namespace RanchPlus
             Logic("FERTILIZER", "Fertilizer low", "Green Signal when stored Fertilizer is below 20%", "Red Signal otherwise");
 
             Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient: {0} / {1}");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Stored Micronutrient Fertilizer doses.");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Micronutrient Fertilizer items stored in the building, crafted here or delivered by rail. One item tends one crop.");
             Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING", "Tending {0} ({1} W)");
             Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP", "Base power within the base distance, extra power per further step and per tile in the way.");
         }

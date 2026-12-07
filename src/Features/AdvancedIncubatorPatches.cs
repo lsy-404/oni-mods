@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -40,40 +38,54 @@ namespace RanchPlus
         }
     }
 
-    // Held eggs are left out of the critter space calculation of their cavity and pond.
-    [HarmonyPatch(typeof(OvercrowdingMonitor.Occupancy), nameof(OvercrowdingMonitor.Occupancy.Analyze))]
-    internal static class Occupancy_Analyze
+    // Held eggs leave their cavity entirely, so room counts, sensors and critter space all ignore them.
+    [HarmonyPatch(typeof(OvercrowdingMonitor), "UpdateRegion")]
+    internal static class OvercrowdingMonitor_UpdateRegion
     {
-        private static void Prefix(ref List<KPrefabID> eggs)
+        private static bool Prefix(OvercrowdingMonitor.Instance smi)
         {
-            if (eggs.Exists(AdvancedIncubator.Holds))
-                eggs = eggs.FindAll(egg => !AdvancedIncubator.Holds(egg));
+            if (!smi.IsEgg || !AdvancedIncubator.Holds(smi.kpid))
+                return true;
+            if (smi.cavity != null)
+            {
+                CavityInfo cavity = smi.cavity;
+                smi.RemoveFromCavity();
+                smi.cavity = null;
+                Game.Instance.roomProber.UpdateRoom(cavity);
+                smi.regionAnalysis.ForceDirty();
+            }
+            if (smi.pond != null)
+            {
+                smi.pond = null;
+                smi.regionAnalysis.ForceDirty();
+            }
+            return false;
         }
     }
 
-    // Held eggs are not guarded: dropped from the candidate list and from guards already assigned to one.
-    [HarmonyPatch]
-    internal static class EggProtectionMonitor_FindEggsTask_Finish
+    // Ponds are rebuilt every second from all aquatic entities, stored fish eggs included.
+    [HarmonyPatch(typeof(FishOvercrowingManager), nameof(FishOvercrowingManager.Sim1000ms))]
+    internal static class FishOvercrowingManager_Sim1000ms
     {
-        private static FieldInfo eggObject;
+        private static readonly AccessTools.FieldRef<FishOvercrowingManager, List<FishOvercrowingManager.Pond>> Ponds =
+            AccessTools.FieldRefAccess<FishOvercrowingManager, List<FishOvercrowingManager.Pond>>("ponds");
 
-        private static MethodBase TargetMethod()
+        private static void Postfix(FishOvercrowingManager __instance)
         {
-            var task = AccessTools.Inner(typeof(EggProtectionMonitor.Instance), "FindEggsTask");
-            eggObject = AccessTools.Field(AccessTools.Inner(typeof(EggProtectionMonitor.Instance), "Egg"), "game_object");
-            return AccessTools.Method(task, "Finish");
+            foreach (FishOvercrowingManager.Pond pond in Ponds(__instance))
+                if (pond.eggs.RemoveAll(AdvancedIncubator.Holds) > 0)
+                    pond.occupancy.dirty = true;
         }
+    }
 
-        // Second argument is the list of private Egg structs the guards choose from.
-        private static void Postfix(object[] __args)
+    // Critters never pick a held egg to guard.
+    [HarmonyPatch(typeof(EggProtectionMonitor.Instance), nameof(EggProtectionMonitor.Instance.SetEggToGuard))]
+    internal static class EggProtectionMonitor_SetEggToGuard
+    {
+        private static void Prefix(ref GameObject egg)
         {
-            var found = (IList)__args[1];
-            for (int i = found.Count - 1; i >= 0; i--)
-            {
-                var egg = (GameObject)eggObject.GetValue(found[i]);
-                if (egg != null && egg.TryGetComponent(out KPrefabID id) && AdvancedIncubator.Holds(id))
-                    found.RemoveAt(i);
-            }
+            if (egg != null && egg.TryGetComponent(out KPrefabID id) && AdvancedIncubator.Holds(id))
+                egg = null;
         }
     }
 

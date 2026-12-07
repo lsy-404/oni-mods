@@ -295,7 +295,8 @@ namespace RanchPlus
         {
             go.AddOrGet<Operational>();
             Storage storage = go.AddOrGet<Storage>();
-            storage.capacityKg = RanchPlusOptions.Instance.FertilizerStorageKg;
+            // Room for the fertilizer stock plus the crafted Micronutrient Fertilizer.
+            storage.capacityKg = RanchPlusOptions.Instance.FertilizerStorageKg + RanchPlusOptions.Instance.MaxDoses * FarmStationToolsConfig.MASS;
             storage.showInUI = true;
             storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);
             ManualDeliveryKG delivery = go.AddOrGet<ManualDeliveryKG>();

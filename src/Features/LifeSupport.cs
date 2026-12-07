@@ -45,6 +45,7 @@ namespace RanchPlus
             None,
             Liquid,
             Gas,
+            Self,
         }
 
         private sealed class Entry
@@ -72,7 +73,7 @@ namespace RanchPlus
 
         private static StatusItem activeStatus;
         private static Effect stabilizedEffect;
-        private static StatusItem noFluidStatus;
+        private static StatusItem stabilizedStatus;
 
         [Serialize] private bool spaceMode;
 
@@ -89,11 +90,10 @@ namespace RanchPlus
         private float liquidFlowAge = float.MaxValue;
         private float gasFlowAge = float.MaxValue;
         private Medium medium;
-        private bool needsFluid;
         private float watts;
         private int cell;
+        private HandleVector<int>.Handle structureTemperature;
         private StatusSlot activeSlot;
-        private StatusSlot noFluidSlot;
         private HashedString currentAnim;
 
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
@@ -102,6 +102,7 @@ namespace RanchPlus
         {
             base.OnSpawn();
             cell = Grid.PosToCell(this);
+            structureTemperature = GameComps.StructureTemperatures.GetHandle(gameObject);
             foreach (Storage storage in GetComponents<Storage>())
             {
                 if (storage.storageID == LifeSupportConfig.LiquidStorageId)
@@ -134,12 +135,10 @@ namespace RanchPlus
                 ReleaseStabilized();
                 entries.Clear();
                 medium = Medium.None;
-                needsFluid = false;
                 watts = Opt.RanchIdleWatts;
                 energyConsumer.BaseWattageRating = watts;
                 operational.SetActive(false);
                 activeSlot.Set(selectable, null, this);
-                noFluidSlot.Set(selectable, null, this);
                 Visuals.Apply(anim, MachineState.Off);
                 Visuals.Play(anim, ref currentAnim, OffAnims);
                 LogicOut.Send(this, false);
@@ -158,9 +157,7 @@ namespace RanchPlus
 
             bool working = entries.Count > 0;
             activeSlot.Set(selectable, working ? activeStatus : null, this);
-            noFluidSlot.Set(selectable, working && needsFluid ? noFluidStatus : null, this);
             MachineState state = !working ? MachineState.Idle
-                : needsFluid ? MachineState.AtLimit
                 : spaceMode ? MachineState.SpaceMode
                 : MachineState.Working;
             Visuals.Apply(anim, state);
@@ -175,7 +172,6 @@ namespace RanchPlus
             if (!operational.IsOperational || entries.Count == 0)
             {
                 medium = Medium.None;
-                needsFluid = false;
                 return;
             }
             ExchangeHeat(dt);
@@ -212,8 +208,11 @@ namespace RanchPlus
             if (spaceMode)
                 return cavity != null && Game.Instance.roomProber.GetCavityForCell(target) == cavity;
             Grid.CellToXY(target, out int x, out int y);
-            return Math.Abs(x - ox) <= radius && Math.Abs(y - oy) <= radius
-                && Grid.IsPhysicallyAccessible(ox, oy, x, y, true);
+            // Reach is measured from the edges of the 2x2 footprint, from the nearest building cell.
+            int bx = Mathf.Clamp(x, ox, ox + 1);
+            int by = Mathf.Clamp(y, oy, oy + 1);
+            return Math.Abs(x - bx) <= radius && Math.Abs(y - by) <= radius
+                && Grid.IsPhysicallyAccessible(bx, by, x, y, true);
         }
 
         private void AddDuplicant(GameObject go)
@@ -281,9 +280,9 @@ namespace RanchPlus
             ReleaseStabilized();
             foreach (Entry entry in entries)
             {
-                if (entry.health == null || entry.health.State == Health.HealthState.Dead || !entry.go.TryGetComponent(out Effects effects))
-                    continue;
-                if (!effects.HasEffect(stabilizedEffect.Id))
+                if (entry.go.TryGetComponent(out KSelectable target) && !target.HasStatusItem(stabilizedStatus))
+                    target.AddStatusItem(stabilizedStatus, this);
+                if (entry.health != null && entry.health.State != Health.HealthState.Dead && entry.go.TryGetComponent(out Effects effects) && !effects.HasEffect(stabilizedEffect.Id))
                     effects.Add(stabilizedEffect, false);
                 stabilizedNow.Add(entry.go);
             }
@@ -292,8 +291,14 @@ namespace RanchPlus
         private void ReleaseStabilized()
         {
             foreach (GameObject go in stabilizedNow)
-                if (go != null && !VitalProtection.IsProtected(go) && go.TryGetComponent(out Effects effects))
+            {
+                if (go == null || VitalProtection.IsProtected(go))
+                    continue;
+                if (go.TryGetComponent(out KSelectable target))
+                    target.RemoveStatusItem(stabilizedStatus);
+                if (go.TryGetComponent(out Effects effects))
                     effects.Remove(stabilizedEffect);
+            }
             stabilizedNow.Clear();
         }
 
@@ -318,7 +323,6 @@ namespace RanchPlus
             if (Mathf.Abs(entityHeat) < 1e-6f)
             {
                 medium = Medium.None;
-                needsFluid = false;
                 return;
             }
 
@@ -333,10 +337,14 @@ namespace RanchPlus
                 source = gasStorage;
                 medium = Medium.Gas;
             }
-            needsFluid = source == null;
             if (source == null)
             {
-                medium = Medium.None;
+                // Without flowing fluid the building body absorbs or supplies the heat.
+                medium = Medium.Self;
+                foreach (Entry entry in entries)
+                    if (entry.delta != 0f && entry.element != null)
+                        entry.element.Temperature += entry.delta;
+                GameComps.StructureTemperatures.ProduceEnergy(structureTemperature, -entityHeat, ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_SELF"), dt);
                 return;
             }
 
@@ -436,6 +444,7 @@ namespace RanchPlus
                 {
                     case Medium.Liquid: return ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_LIQUID");
                     case Medium.Gas: return ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_GAS");
+                    case Medium.Self: return ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_SELF");
                     default: return ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_NONE");
                 }
             }
@@ -446,6 +455,9 @@ namespace RanchPlus
             string name = ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED");
             stabilizedEffect = new Effect("RanchPlusVitalStabilized", name, ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_TOOLTIP"), 0f, true, false, false);
             stabilizedEffect.Add(new AttributeModifier(Db.Get().Amounts.HitPoints.deltaAttribute.Id, Opt.LifeSupportHealPerCycle / 600f, name));
+            Db.Get().effects.Add(stabilizedEffect);
+            stabilizedStatus = new StatusItem("RanchPlusVitalStabilized", name, ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Good, false, OverlayModes.None.ID);
+            stabilizedStatus.resolveTooltipCallback = (str, data) => string.Format(str, Opt.LifeSupportHealPerCycle);
 
             activeStatus = new StatusItem("RanchPlusLifeSupportActive", ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             activeStatus.resolveStringCallback = (str, data) =>
@@ -453,7 +465,6 @@ namespace RanchPlus
                 var s = (LifeSupport)data;
                 return string.Format(str, s.entries.Count, GameUtil.GetFormattedWattage(s.watts), s.MediumLabel);
             };
-            noFluidStatus = new StatusItem("RanchPlusLifeSupportNoFluid", ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.NO_FLUID"), ModStrings.Get("STRINGS.RANCHPLUS.LIFESUPPORT.NO_FLUID_TOOLTIP"), "", StatusItem.IconType.Exclamation, NotificationType.BadMinor, false, OverlayModes.None.ID);
         }
     }
 }

@@ -20,7 +20,6 @@ namespace RanchPlus
         private static readonly Action<Tinkerable> UpdateVisual =
             AccessTools.MethodDelegate<Action<Tinkerable>>(AccessTools.Method(typeof(Tinkerable), "UpdateVisual"));
 
-        [Serialize] private int doses;
         [Serialize] private float craftProgress;
 
         [MyCmpReq] private Operational operational;
@@ -39,6 +38,11 @@ namespace RanchPlus
 
         private static StatusItem doseStatus;
         private static StatusItem tendStatus;
+
+        private static Tag Tools => FarmStationToolsConfig.tag;
+
+        // Micronutrient Fertilizer is a unit-mass item; one unit tends one crop.
+        private int Doses => Mathf.FloorToInt(storage.GetAmountAvailable(Tools) / FarmStationToolsConfig.MASS + 0.001f);
 
         protected override void OnSpawn()
         {
@@ -89,26 +93,26 @@ namespace RanchPlus
             doseSlot.Set(selectable, doseStatus, this);
             tendSlot.Set(selectable, target != null ? tendStatus : null, this);
 
-            MachineState state = tending ? MachineState.Working : doses >= Opt.MaxDoses ? MachineState.AtLimit : MachineState.Idle;
+            MachineState state = tending ? MachineState.Working : Doses >= Opt.MaxDoses ? MachineState.AtLimit : MachineState.Idle;
             Visuals.Apply(anim, state);
             arm?.SetTint(Visuals.For(state));
             Visuals.Play(anim, ref currentAnim, crafting || tending ? new HashedString[] { "working_loop", "on" } : new HashedString[] { "on" });
         }
 
-        // The rail can deliver anything; keep only fertilizer.
+        // The rail can deliver anything; keep only fertilizer and Micronutrient Fertilizer.
         private void EjectForeignItems()
         {
             for (int i = storage.items.Count - 1; i >= 0; i--)
             {
                 var item = storage.items[i];
-                if (item != null && !item.HasTag(GameTags.Fertilizer))
+                if (item != null && !item.HasTag(GameTags.Fertilizer) && !item.HasTag(Tools))
                     storage.Drop(item, true);
             }
         }
 
         private bool Craft(float dt)
         {
-            if (doses >= Opt.MaxDoses || storage.GetAmountAvailable(GameTags.Fertilizer) < Opt.FertilizerPerDose)
+            if (Doses >= Opt.MaxDoses || storage.GetAmountAvailable(GameTags.Fertilizer) < Opt.FertilizerPerDose)
             {
                 craftProgress = 0f;
                 return false;
@@ -118,7 +122,9 @@ namespace RanchPlus
             {
                 craftProgress = 0f;
                 storage.ConsumeIgnoringDisease(GameTags.Fertilizer, Opt.FertilizerPerDose);
-                doses++;
+                GameObject tools = GameUtil.KInstantiate(Assets.GetPrefab(Tools), transform.GetPosition(), Grid.SceneLayer.Ore);
+                tools.SetActive(true);
+                storage.Store(tools, true);
             }
             return true;
         }
@@ -132,7 +138,7 @@ namespace RanchPlus
             }
             if (target == null)
             {
-                if (doses <= 0)
+                if (Doses <= 0)
                     return false;
                 target = FindTarget();
                 if (target == null)
@@ -144,8 +150,8 @@ namespace RanchPlus
             tendProgress += dt;
             if (tendProgress >= Opt.TendTime)
             {
+                storage.ConsumeIgnoringDisease(Tools, FarmStationToolsConfig.MASS);
                 Fertilize(target);
-                doses--;
                 target = null;
                 tendProgress = 0f;
             }
@@ -225,7 +231,7 @@ namespace RanchPlus
         public static void CreateStatusItems()
         {
             doseStatus = new StatusItem("RanchPlusDoses", ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
-            doseStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoFertilizer)data).doses, Opt.MaxDoses);
+            doseStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoFertilizer)data).Doses, Opt.MaxDoses);
             tendStatus = new StatusItem("RanchPlusTending", ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.TENDING"), ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             tendStatus.resolveStringCallback = (str, data) =>
             {

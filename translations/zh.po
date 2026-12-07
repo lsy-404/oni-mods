@@ -133,7 +133,7 @@ msgstr "微量营养肥：{0} / {1}"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP"
 msgid ""
-msgstr "已合成待用的微量营养肥份数。"
+msgstr "建筑内储存的微量营养肥（游戏内物品），可在此合成或由轨道送入。每份照料一株作物。"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.TENDING"
 msgid ""
