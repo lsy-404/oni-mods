@@ -95,6 +95,8 @@ namespace RanchPlus
         private HandleVector<int>.Handle structureTemperature;
         private StatusSlot activeSlot;
         private HashedString currentAnim;
+        private int loggedCount = -1;
+        private bool loggedOperational = true;
 
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
 
@@ -131,6 +133,10 @@ namespace RanchPlus
         {
             if (!operational.IsOperational)
             {
+                if (loggedOperational)
+                    Debug.Log($"[RanchPlus] Vital Signs Sustainer at cell {cell} is not operational");
+                loggedOperational = false;
+                loggedCount = -1;
                 ReleaseProtection();
                 ReleaseStabilized();
                 entries.Clear();
@@ -145,9 +151,17 @@ namespace RanchPlus
                 return;
             }
 
+            loggedOperational = true;
             Gather();
             Protect();
             Stabilize();
+            if (entries.Count != loggedCount)
+            {
+                loggedCount = entries.Count;
+                int critters = entries.FindAll(e => e.kind == Kind.Critter).Count;
+                int stabilized = stabilizedNow.FindAll(go => go != null && go.TryGetComponent(out Effects fx) && fx.HasEffect(stabilizedEffect.Id)).Count;
+                Debug.Log($"[RanchPlus] Vital Signs Sustainer at cell {cell}: {entries.Count} in reach ({critters} critters), {stabilized} with Vital Signs Stabilized");
+            }
 
             watts = Opt.RanchIdleWatts + Opt.LifeSupportWattsPerEntity * entries.Count;
             if (spaceMode)
@@ -156,7 +170,7 @@ namespace RanchPlus
             operational.SetActive(true);
 
             bool working = entries.Count > 0;
-            activeSlot.Set(selectable, working ? activeStatus : null, this);
+            activeSlot.Set(selectable, activeStatus, this);
             MachineState state = !working ? MachineState.Idle
                 : spaceMode ? MachineState.SpaceMode
                 : MachineState.Working;
