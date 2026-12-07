@@ -6,13 +6,14 @@ using UnityEngine;
 namespace RanchPlus
 {
     [SerializationConfig(MemberSerialization.OptIn)]
-    public class AdvancedIncubator : KMonoBehaviour, ISim1000ms, ICheckboxControl
+    public class AdvancedIncubator : KMonoBehaviour, ISim1000ms, ICheckboxControl, ISingleSliderControl
     {
         private static readonly HashedString[] WorkingAnims = { "working_loop", "on" };
         private static readonly HashedString[] UnpoweredAnims = { "no_power_loop", "off" };
         private static readonly HashedString[] OffAnims = { "off", "on" };
 
         [Serialize] private bool spaceMode;
+        [Serialize] private int eggLimit;
 
         [MyCmpReq] private Operational operational;
         [MyCmpReq] private EnergyConsumer energyConsumer;
@@ -36,7 +37,10 @@ namespace RanchPlus
 
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
 
-        private int MaxEggs => Mathf.Max(1, Mathf.RoundToInt(Opt.IncubatorMaxEggs));
+        private int SlotCap => Mathf.Max(1, Mathf.RoundToInt(Opt.IncubatorMaxEggs));
+
+        // A limit of 0 means it was never set, so new buildings start at the full slot count.
+        private int MaxEggs => eggLimit <= 0 ? SlotCap : Mathf.Min(eggLimit, SlotCap);
 
         public bool HasFreeSlot
         {
@@ -216,6 +220,29 @@ namespace RanchPlus
         public bool GetCheckboxValue() => spaceMode;
 
         public void SetCheckboxValue(bool active) => spaceMode = active;
+
+        public string SliderTitleKey => "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TITLE";
+
+        public string SliderUnits => "";
+
+        public int SliderDecimalPlaces(int index) => 0;
+
+        public float GetSliderMin(int index) => 1f;
+
+        public float GetSliderMax(int index) => SlotCap;
+
+        public float GetSliderValue(int index) => MaxEggs;
+
+        public void SetSliderValue(float value, int index)
+        {
+            eggLimit = Mathf.Clamp(Mathf.RoundToInt(value), 1, SlotCap);
+            ReconcileOrders();
+        }
+
+        public string GetSliderTooltipKey(int index) => "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP";
+
+        public string GetSliderTooltip(int index) =>
+            string.Format(ModStrings.Get("STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP"), MaxEggs);
 
         public static void CreateStatusItems()
         {

@@ -57,7 +57,7 @@ msgstr "孵化器蛋槽数"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_MAX_EGGS.TOOLTIP"
 msgid ""
-msgstr "高级孵化器可同时容纳的蛋数量。"
+msgstr "每台高级孵化器孵化数量滑块的上限。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.NAME"
 msgid ""
@@ -66,3 +66,11 @@ msgstr "孵化器每枚蛋功耗（W）"
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.TOOLTIP"
 msgid ""
 msgstr "每枚孵化中的蛋的耗电（原版孵化器：240 W），叠加在待机功耗之上。"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TITLE"
+msgid ""
+msgstr "孵化数量"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP"
+msgid ""
+msgstr "最多同时容纳 {0} 个蛋。"
