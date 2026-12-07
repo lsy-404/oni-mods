@@ -106,6 +106,7 @@ namespace RanchPlus
         {
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<LifeSupport>();
+            OptionalConduitOutput.Apply(go);
             AddRangeVisualizer(go);
             go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayBehindConduits);
         }

@@ -122,7 +122,7 @@ namespace RanchPlus
             if (Job == RanchJob.Shear && Aquatic)
                 go.AddOrGet<UnderwaterShearingStaion>();
             if (Job == RanchJob.Shear || Job == RanchJob.Milk)
-                go.AddOrGet<OptionalConduitOutput>();
+                OptionalConduitOutput.Apply(go);
             if (Job == RanchJob.Shear)
                 go.AddOrGet<SolidConduitDispenser>();
             if (Job == RanchJob.Milk)

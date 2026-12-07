@@ -54,7 +54,7 @@ namespace RanchPlus
             AddRange(go);
             go.AddOrGet<LogicOperationalController>();
             Prioritizable.AddRef(go);
-            go.AddOrGet<OptionalConduitOutput>();
+            OptionalConduitOutput.Apply(go);
             go.AddOrGet<SolidConduitDispenser>();
             go.AddOrGet<AutoHarvester>();
         }
