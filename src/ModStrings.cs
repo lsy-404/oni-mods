@@ -1,84 +1,138 @@
+using System.Collections.Generic;
+using System.IO;
 
 namespace RanchPlus
 {
     internal static class ModStrings
     {
-        private static bool chinese;
+        public static string ModPath;
 
-        public static void Register()
-        {
-            var locale = Localization.GetLocale();
-            chinese = locale != null && locale.Code != null && locale.Code.StartsWith("zh");
-
-            Building(CritterSpaceExpanderConfig.ID,
-                "Auto Ranch Expander", "自动畜牧拓展器",
-                "Bends the space checks of its cavity so critters feel they have room to spare.",
-                "改写所在空腔的空间判定，让小动物感觉空间充裕。",
-                "Grows the land space and water space checks to exactly what the critters here need, at 1.25 W per cell (the larger of the two). Unlimited mode draws a fixed 1000 W and removes both limits.",
-                "按当前小动物所需，自动补足陆地空间和水域空间判定，按 1.25 W/格计费（取两者较大值）。无限模式固定 1000 W，两项判定均无上限。");
-
-            Building(RoomSpaceExpanderConfig.ID,
-                "Auto Room Expander", "自动房间拓展器",
-                "Lets an oversized room count as the room it is meant to be.",
-                "让超出面积的房间仍能被认作它应有的房间类型。",
-                "If the room meets every requirement of a room type (or its upgrade) except the maximum size, the size check is expanded by the smallest amount that lets it form, at 1.25 W per cell. Unlimited mode draws a fixed 1000 W and ignores maximum size.",
-                "若房间满足某种房间（或其升级房间）除面积上限外的全部条件，就把面积判定扩展到刚好满足的最小值，按 1.25 W/格计费。无限模式固定 1000 W，忽略面积上限。");
-
-            Rancher(AutoGroomerConfig.ID, "Auto Groomer", "自动抚摸机", "land critters", "陆地小动物", "grooms", "照料", 40);
-            Rancher(AutoGroomerAquaticConfig.ID, "Aquatic Auto Groomer", "水域自动抚摸机", "swimming critters", "水生小动物", "grooms", "照料", 40);
-            Rancher(AutoShearerConfig.ID, "Auto Shearer", "自动剪毛机", "land critters", "陆地小动物", "shears", "剪毛", 60);
-            Rancher(AutoShearerAquaticConfig.ID, "Aquatic Auto Shearer", "水域自动剪毛机", "swimming critters", "水生小动物", "shears", "剪毛", 60);
-            Rancher(AutoMilkerConfig.ID, "Auto Milker", "自动挤奶机", "land critters", "陆地小动物", "milks", "挤奶", 40);
-            Rancher(AutoMilkerAquaticConfig.ID, "Aquatic Auto Milker", "水域自动挤奶机", "swimming critters", "水生小动物", "milks", "挤奶", 40);
-
-            Building(AutoFertilizerConfig.ID,
-                "Auto Fertilizer", "自动施肥机",
-                "Turns Fertilizer into Micronutrient Fertilizer and tends nearby plants through walls.",
-                "把化肥合成微量营养肥，并隔墙为附近作物施肥。",
-                "Synthesizes 1 Micronutrient Fertilizer from 6 kg Fertilizer every 5 s (120 W). Tends plants within a 21x21 area, ignoring walls: 60 W within 8 tiles, +20 W per further 8 tiles, +10 W per farm tile and +20 W per other solid tile in the way.",
-                "每 5 秒用 6 kg 化肥合成 1 份微量营养肥（120 W）。为 21x21 范围内的作物施肥，无视墙体：8 格内 60 W，每远 8 格 +20 W，路径上每格农田 +10 W、其他实心墙 +20 W。");
-
-            Add("STRINGS.RANCHPLUS.EXPANDER.CRITTER_STATUS", "Expanding: land +{0} / water +{1}", "拓展中：陆地 +{0} / 水域 +{1}");
-            Add("STRINGS.RANCHPLUS.EXPANDER.ROOM_STATUS", "Expanding room +{0} ({1})", "房间拓展 +{0}（{1}）");
-            Add("STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP", "Power draw is 1.25 W per expanded cell.", "功耗 = 1.25 W × 拓展格数。");
-            Add("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_STATUS", "Unlimited mode", "无限模式");
-            Add("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_TOOLTIP", "Fixed 1000 W, no size limit.", "固定 1000 W，无空间上限。");
-            Add("STRINGS.RANCHPLUS.EXPANDER.STANDBY", "Standby: another expander serves this cavity", "待机：本空腔已有同类拓展器生效");
-
-            Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TITLE", "Critters handled at once", "同时处理数量");
-            Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP", "Handle up to {0} critters at the same time (+{1} W each).", "最多同时处理 {0} 只（每只 +{1} W）。");
-            Add("STRINGS.RANCHPLUS.RANCHER.STATUS", "Working on {0} / {1}, queued {2}", "处理中 {0} / {1}，排队 {2}");
-            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP", "Critters being handled / gear limit; queued critters wait for a free slot.", "正在处理 / 挡位上限；排队的小动物等待空位。");
-            Add("STRINGS.RANCHPLUS.RANCHER.NO_STABLE", "Needs a Stable", "需要位于畜舍");
-
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient: {0} / {1}", "微量营养肥：{0} / {1}");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Stored Micronutrient Fertilizer doses.", "已合成待用的微量营养肥份数。");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING", "Tending {0} ({1} W)", "正在施肥：{0}（{1} W）");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP", "60 W within 8 tiles, +20 W per further 8 tiles, +10 W per farm tile and +20 W per solid tile in the way.", "8 格内 60 W，每远 8 格 +20 W，路径上每格农田 +10 W、其他实心墙 +20 W。");
-        }
+        private static readonly List<KeyValuePair<string, string>> Defaults = new List<KeyValuePair<string, string>>();
 
         public static string Get(string key) => Strings.Get(key).String;
 
-        private static void Rancher(string id, string nameEn, string nameZh, string targetEn, string targetZh, string verbEn, string verbZh, int watts)
+        public static void Register()
         {
-            Building(id, nameEn, nameZh,
-                $"Remotely {verbEn} {targetEn} in its stable without a rancher.",
-                $"无需复制人，远程{verbZh}畜舍内的{targetZh}。",
-                $"Counts as a ranching building for the Stable. Remotely {verbEn} {targetEn} in the same stable. Idles at 20 W and draws +{watts} W for every critter being handled; handles 1 to 16 critters at once.",
-                $"可满足畜舍的畜牧建筑要求。远程{verbZh}同一畜舍内的{targetZh}。待机 20 W，每同时处理一只 +{watts} W；同时处理数量 1-16。");
+            Defaults.Clear();
+            DefineBuildings();
+            DefineUi();
+            DefineOptions();
+
+            Dictionary<string, string> translated = LoadTranslation();
+            foreach (var pair in Defaults)
+            {
+                string value = translated != null && translated.TryGetValue(pair.Key, out string t) && !string.IsNullOrEmpty(t) ? t : pair.Value;
+                Strings.Add(pair.Key, value);
+            }
         }
 
-        private static void Building(string id, string nameEn, string nameZh, string descEn, string descZh, string effectEn, string effectZh)
+        private static Dictionary<string, string> LoadTranslation()
+        {
+            var locale = Localization.GetLocale();
+            if (locale == null || string.IsNullOrEmpty(locale.Code) || string.IsNullOrEmpty(ModPath))
+                return null;
+            string code = locale.Code;
+            foreach (string candidate in new[] { code, code.Split('_')[0] })
+            {
+                string path = Path.Combine(Path.Combine(ModPath, "translations"), candidate + ".po");
+                if (File.Exists(path))
+                    return Localization.LoadStringsFile(path, false);
+            }
+            return null;
+        }
+
+        private static void Add(string key, string value) => Defaults.Add(new KeyValuePair<string, string>(key, value));
+
+        private static void Building(string id, string name, string desc, string effect)
         {
             string prefix = "STRINGS.BUILDINGS.PREFABS." + id.ToUpperInvariant();
-            Add(prefix + ".NAME", STRINGS.UI.FormatAsLink(nameEn, id), STRINGS.UI.FormatAsLink(nameZh, id));
-            Add(prefix + ".DESC", descEn, descZh);
-            Add(prefix + ".EFFECT", effectEn, effectZh);
+            Add(prefix + ".NAME", STRINGS.UI.FormatAsLink(name, id));
+            Add(prefix + ".DESC", desc);
+            Add(prefix + ".EFFECT", effect);
         }
 
-        private static void Add(string key, string en, string zh)
+        private static void DefineBuildings()
         {
-            Strings.Add(key, chinese ? zh : en);
+            Building(CritterSpaceExpanderConfig.ID, "Auto Ranch Expander",
+                "Bends the space checks of its cavity so critters feel they have room to spare.",
+                "Grows the land and water space checks to exactly what the critters here need. Draws power per expanded cell (the larger of the two), up to a cap.");
+            Building(RoomSpaceExpanderConfig.ID, "Elastic Space Instrument",
+                "Stretches or squeezes how large a room is considered to be.",
+                "If the room meets every requirement of a room type (or its upgrade) except size, the size check is grown or shrunk by the smallest amount that lets it form. Both directions draw power per cell, up to a cap.");
+
+            const string rancherEffect = "Counts as a ranching building for the Stable. Normal mode: critters walk up and are handled one at a time. Turbo mode: critters anywhere in the stable (or pond) are handled remotely, several at once, at higher power. Draws a standby penalty plus the original station's power for each critter being handled.";
+            Building(AutoGroomerConfig.ID, "Auto Groomer", "Grooms land critters without a rancher.", rancherEffect);
+            Building(AutoGroomerAquaticConfig.ID, "Aquatic Auto Groomer", "Grooms swimming critters without a rancher.", rancherEffect);
+            Building(AutoShearerConfig.ID, "Auto Shearer", "Shears land critters without a rancher.", rancherEffect);
+            Building(AutoShearerAquaticConfig.ID, "Aquatic Auto Shearer", "Shears swimming critters without a rancher.", rancherEffect);
+            Building(AutoMilkerConfig.ID, "Auto Milker", "Milks land critters without a rancher.", rancherEffect);
+            Building(AutoMilkerAquaticConfig.ID, "Aquatic Auto Milker", "Milks swimming critters without a rancher.", rancherEffect);
+
+            Building(AutoFertilizerConfig.ID, "Auto Fertilizer",
+                "Turns Fertilizer into Micronutrient Fertilizer and tends nearby plants through walls.",
+                "Synthesizes Micronutrient Fertilizer from Fertilizer and tends plants in range, ignoring walls. Tending power grows with distance and with tiles in the way.");
+        }
+
+        private static void DefineUi()
+        {
+            Add("STRINGS.RANCHPLUS.EXPANDER.CRITTER_STATUS", "Expanding: land +{0} / water +{1} ({2})");
+            Add("STRINGS.RANCHPLUS.EXPANDER.ROOM_STATUS", "Room size {0} ({1}, {2})");
+            Add("STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP", "Power is charged per expanded cell and capped.");
+            Add("STRINGS.RANCHPLUS.EXPANDER.STANDBY", "Standby: another expander serves this cavity");
+
+            Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TITLE", "Critters handled at once (turbo)");
+            Add("STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP", "In turbo mode, handle up to {0} critters at the same time.");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_ARRIVAL", "Waiting for critters: {0} at station");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TURBO", "Turbo: working on {0} / {1}, queued {2}");
+            Add("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP", "Normal mode handles one critter that walked up to the station. Turbo mode handles critters anywhere in the stable remotely.");
+            Add("STRINGS.RANCHPLUS.RANCHER.NO_STABLE", "Needs a Stable");
+
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient: {0} / {1}");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Stored Micronutrient Fertilizer doses.");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING", "Tending {0} ({1} W)");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP", "Base power within the base distance, extra power per further step and per tile in the way.");
+        }
+
+        private static void Option(string key, string name, string tooltip)
+        {
+            Add("STRINGS.RANCHPLUS.OPTIONS." + key + ".NAME", name);
+            Add("STRINGS.RANCHPLUS.OPTIONS." + key + ".TOOLTIP", tooltip);
+        }
+
+        private static void DefineOptions()
+        {
+            Add("STRINGS.RANCHPLUS.OPTIONS.CAT_GENERAL", "General");
+            Add("STRINGS.RANCHPLUS.OPTIONS.CAT_EXPANDER", "Space Instruments");
+            Add("STRINGS.RANCHPLUS.OPTIONS.CAT_RANCHER", "Ranching Machines");
+            Add("STRINGS.RANCHPLUS.OPTIONS.CAT_FERTILIZER", "Auto Fertilizer");
+
+            Option("TECH_TIER", "Research tier", "Unlock the buildings at this tier of the Ranching research line.");
+            Option("CRITTER_WATTS_PER_CELL", "Ranch expander W per cell", "Power per expanded land/water cell.");
+            Option("CRITTER_MAX_WATTS", "Ranch expander max W", "Power cap of the Auto Ranch Expander.");
+            Option("ROOM_WATTS_PER_CELL", "Elastic instrument W per cell", "Power per grown or shrunk room cell.");
+            Option("ROOM_MAX_WATTS", "Elastic instrument max W", "Power cap of the Elastic Space Instrument.");
+            Option("RANCH_IDLE_WATTS", "Standby penalty (W)", "Power drawn by every ranching machine while switched on.");
+            Option("GROOM_WATTS", "Groomer W per critter", "Power per critter being groomed (original station: 0 W).");
+            Option("SHEAR_WATTS", "Shearer W per critter", "Power per critter being sheared (original station: 60 W).");
+            Option("MILK_WATTS", "Milker W per critter", "Power per critter being milked (original station: 0 W).");
+            Option("TURBO_MULTIPLIER", "Turbo power multiplier", "Total power is multiplied by this in turbo mode.");
+            Option("MAX_CONCURRENT", "Turbo max critters", "Upper limit of the critters-at-once slider.");
+            Option("GROOM_TIME", "Groom time (s)", "Seconds to groom one critter.");
+            Option("SHEAR_TIME", "Shear time (s)", "Seconds to shear one critter.");
+            Option("MILK_TIME", "Milk time (s)", "Seconds to milk one critter.");
+            Option("MILK_STORAGE", "Milker storage (kg)", "Liquid storage of the milkers.");
+            Option("FERT_PER_DOSE", "Fertilizer per dose (kg)", "Fertilizer used for one Micronutrient Fertilizer.");
+            Option("FERT_CRAFT_TIME", "Synthesis time (s)", "Seconds to synthesize one dose.");
+            Option("FERT_CRAFT_WATTS", "Synthesis W", "Power while synthesizing.");
+            Option("FERT_TEND_TIME", "Tend time (s)", "Seconds to tend one plant.");
+            Option("FERT_MAX_DOSES", "Max stored doses", "Doses kept ready.");
+            Option("FERT_STORAGE", "Fertilizer storage (kg)", "Fertilizer storage capacity.");
+            Option("FERT_RANGE", "Range (tiles)", "Tending reach in every direction; 10 means a 21x21 area.");
+            Option("FERT_BASE_WATTS", "Tend base W", "Tending power within the base distance.");
+            Option("FERT_BASE_DISTANCE", "Base distance (tiles)", "Distance covered by the base power, and the size of each further step.");
+            Option("FERT_STEP_WATTS", "W per further step", "Extra power per further step of distance.");
+            Option("FERT_FARM_TILE_WATTS", "W per farm tile in the way", "Extra power for each farm tile between the machine and the plant.");
+            Option("FERT_SOLID_TILE_WATTS", "W per solid tile in the way", "Extra power for each other solid tile between the machine and the plant.");
         }
     }
 }

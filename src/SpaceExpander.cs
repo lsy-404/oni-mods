@@ -5,15 +5,8 @@ using KSerialization;
 namespace RanchPlus
 {
     [SerializationConfig(MemberSerialization.OptIn)]
-    public abstract class SpaceExpanderBase : KMonoBehaviour, ISim1000ms, ITurboModeControl
+    public abstract class SpaceExpanderBase : KMonoBehaviour, ISim1000ms
     {
-        public const float WattsPerCell = 1.25f;
-        public const float UnlimitedWatts = 1000f;
-        public const int Unlimited = 1_000_000;
-
-        [Serialize]
-        protected bool unlimited;
-
         [MyCmpReq] protected Operational operational;
         [MyCmpReq] protected EnergyConsumer energyConsumer;
         [MyCmpReq] protected KSelectable selectable;
@@ -21,8 +14,8 @@ namespace RanchPlus
         private int cell;
         private bool providing;
         private StatusSlot statusSlot;
+        protected float watts;
 
-        protected static StatusItem unlimitedStatus;
         protected static StatusItem standbyStatus;
 
         private static readonly Action<object, object> OnOperationalChangedDelegate = (c, _) => ((SpaceExpanderBase)c).Refresh();
@@ -31,7 +24,11 @@ namespace RanchPlus
 
         protected abstract StatusItem ActiveStatus { get; }
 
-        // Returns the cell bonus this expander must currently supply.
+        protected abstract float WattsPerCell { get; }
+
+        protected abstract float MaxWatts { get; }
+
+        // Returns how many cells this expander currently adjusts.
         protected abstract int UpdateNeed(CavityInfo cavity);
 
         protected virtual void OnProvidingChanged()
@@ -69,20 +66,12 @@ namespace RanchPlus
             CavityInfo cavity = Game.Instance.roomProber.GetCavityForCell(cell);
             bool primary = providing && cavity != null && Primary(Registry, cavity) == this;
 
-            float watts = 0f;
+            watts = 0f;
             StatusItem status = null;
             if (primary)
             {
-                if (unlimited)
-                {
-                    watts = UnlimitedWatts;
-                    status = unlimitedStatus;
-                }
-                else
-                {
-                    watts = WattsPerCell * UpdateNeed(cavity);
-                    status = ActiveStatus;
-                }
+                watts = Math.Min(MaxWatts, WattsPerCell * UpdateNeed(cavity));
+                status = ActiveStatus;
             }
             else if (providing)
             {
@@ -100,41 +89,20 @@ namespace RanchPlus
                 Game.Instance.roomProber.SolidChangedEvent(cell, false);
         }
 
-        // Unlimited expanders win so a single building serves the whole cavity.
         protected static SpaceExpanderBase Primary(List<SpaceExpanderBase> registry, CavityInfo cavity)
         {
             if (cavity == null || registry.Count == 0)
                 return null;
-            SpaceExpanderBase first = null;
             foreach (var e in registry)
-            {
-                if (!e.providing || Game.Instance.roomProber.GetCavityForCell(e.cell) != cavity)
-                    continue;
-                if (e.unlimited)
+                if (e.providing && Game.Instance.roomProber.GetCavityForCell(e.cell) == cavity)
                     return e;
-                if (first == null)
-                    first = e;
-            }
-            return first;
+            return null;
         }
 
-        public bool IsTurboModeAvailable => true;
-
-        public bool IsTurboModeActive => unlimited;
-
-        public void SetTurboModeActive(bool active)
-        {
-            if (unlimited == active)
-                return;
-            unlimited = active;
-            if (providing)
-                OnProvidingChanged();
-            Refresh();
-        }
+        protected string WattsLabel => GameUtil.GetFormattedWattage(watts);
 
         public static void CreateSharedStatusItems()
         {
-            unlimitedStatus = new StatusItem("RanchPlusExpanderUnlimited", ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             standbyStatus = new StatusItem("RanchPlusExpanderStandby", ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.STANDBY"), ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.STANDBY"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
         }
     }
@@ -151,6 +119,10 @@ namespace RanchPlus
         protected override List<SpaceExpanderBase> Registry => All;
 
         protected override StatusItem ActiveStatus => activeStatus;
+
+        protected override float WattsPerCell => RanchPlusOptions.Instance.CritterWattsPerCell;
+
+        protected override float MaxWatts => RanchPlusOptions.Instance.CritterMaxWatts;
 
         protected override int UpdateNeed(CavityInfo cavity)
         {
@@ -188,23 +160,10 @@ namespace RanchPlus
             return need;
         }
 
-        public static int LandBonus(CavityInfo cavity)
-        {
-            var e = Primary(All, cavity);
-            if (e == null)
-                return 0;
-            return e.IsTurboModeActive ? Unlimited : LandNeed(cavity);
-        }
+        public static int LandBonus(CavityInfo cavity) => Primary(All, cavity) == null ? 0 : LandNeed(cavity);
 
-        public static int WaterBonus(CavityInfo cavity, FishOvercrowingManager.Pond pond)
-        {
-            if (pond == null)
-                return 0;
-            var e = Primary(All, cavity);
-            if (e == null)
-                return 0;
-            return e.IsTurboModeActive ? Unlimited : PondNeed(pond);
-        }
+        public static int WaterBonus(CavityInfo cavity, FishOvercrowingManager.Pond pond) =>
+            pond == null || Primary(All, cavity) == null ? 0 : PondNeed(pond);
 
         public static void CreateStatusItems()
         {
@@ -212,7 +171,7 @@ namespace RanchPlus
             activeStatus.resolveStringCallback = (str, data) =>
             {
                 var e = (CritterSpaceExpander)data;
-                return string.Format(str, e.landBonus, e.waterBonus);
+                return string.Format(str, e.landBonus, e.waterBonus, e.WattsLabel);
             };
         }
     }
@@ -223,35 +182,37 @@ namespace RanchPlus
         private static readonly List<SpaceExpanderBase> All = new List<SpaceExpanderBase>();
         private static StatusItem activeStatus;
 
-        private int need;
+        private int delta;
         private string targetRoom = "";
 
         protected override List<SpaceExpanderBase> Registry => All;
 
         protected override StatusItem ActiveStatus => activeStatus;
 
+        protected override float WattsPerCell => RanchPlusOptions.Instance.RoomWattsPerCell;
+
+        protected override float MaxWatts => RanchPlusOptions.Instance.RoomMaxWatts;
+
         protected override void OnProvidingChanged() => DirtyCavity();
 
         protected override int UpdateNeed(CavityInfo cavity)
         {
-            int newNeed = RoomRules.ComputeRoomNeed(cavity, out RoomType target);
+            int newDelta = RoomRules.ComputeRoomDelta(cavity, out RoomType target);
             targetRoom = target != null ? target.Name : "";
-            if (newNeed != need)
+            if (newDelta != delta)
             {
-                need = newNeed;
+                delta = newDelta;
                 DirtyCavity();
             }
-            return need;
+            return Math.Abs(delta);
         }
 
         public static bool Serves(CavityInfo cavity) => Primary(All, cavity) != null;
 
-        public static int RoomBonus(CavityInfo cavity)
+        public static int RoomDelta(CavityInfo cavity)
         {
             var e = (RoomSpaceExpander)Primary(All, cavity);
-            if (e == null)
-                return 0;
-            return e.IsTurboModeActive ? Unlimited : e.need;
+            return e == null ? 0 : e.delta;
         }
 
         public static void CreateStatusItems()
@@ -260,7 +221,8 @@ namespace RanchPlus
             activeStatus.resolveStringCallback = (str, data) =>
             {
                 var e = (RoomSpaceExpander)data;
-                return string.Format(str, e.need, e.targetRoom);
+                string signed = e.delta > 0 ? "+" + e.delta : e.delta.ToString();
+                return string.Format(str, signed, e.targetRoom, e.WattsLabel);
             };
         }
     }

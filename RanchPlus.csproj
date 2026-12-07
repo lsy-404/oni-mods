@@ -15,22 +15,27 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="2.4.2" PrivateAssets="all" />
+    <PackageReference Include="PLib" Version="4.26.0" PrivateAssets="all" />
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)\Assembly-CSharp.dll" Private="false" />
     <Reference Include="Assembly-CSharp-firstpass" HintPath="$(ManagedDir)\Assembly-CSharp-firstpass.dll" Private="false" />
-    <Reference Include="0Harmony" HintPath="$(ManagedDir)\0Harmony.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedDir)\Newtonsoft.Json.dll" Private="false" />
     <Reference Include="UnityEngine" HintPath="$(ManagedDir)\UnityEngine.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(ManagedDir)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(ManagedDir)\Unity.TextMeshPro.dll" Private="false" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="mod.yaml;mod_info.yaml" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-
-  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <MakeDir Directories="$(ModInstallDir)" />
+  <Target Name="InstallMod" AfterTargets="RepackPLib" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <Translations Include="translations\*.po" />
+    </ItemGroup>
+    <MakeDir Directories="$(ModInstallDir);$(ModInstallDir)\translations" />
     <Copy SourceFiles="$(OutDir)RanchPlus.dll;mod.yaml;mod_info.yaml" DestinationFolder="$(ModInstallDir)" />
+    <Copy SourceFiles="@(Translations)" DestinationFolder="$(ModInstallDir)\translations" />
   </Target>
 </Project>

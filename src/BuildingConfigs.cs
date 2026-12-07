@@ -68,7 +68,7 @@ namespace RanchPlus
             BuildLocationRule rule = Aquatic ? BuildLocationRule.OnBackWall : BuildLocationRule.OnFloor;
             BuildingDef def = BuildingTemplates.CreateBuildingDef(Id, Width, Height, Anim, 30, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER4, MATERIALS.ALL_METALS, 1600f, rule, BUILDINGS.DECOR.NONE, NOISE_POLLUTION.NOISY.TIER0);
             def.RequiresPowerInput = true;
-            def.EnergyConsumptionWhenActive = AutoRanchMachine.IdleWatts;
+            def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.RanchIdleWatts;
             def.SelfHeatKilowattsWhenActive = 0.125f;
             def.ExhaustKilowattsWhenActive = 0f;
             def.PowerInputOffset = PowerOffset;
@@ -97,7 +97,7 @@ namespace RanchPlus
             if (Job == RanchJob.Milk)
             {
                 Storage storage = go.AddOrGet<Storage>();
-                storage.capacityKg = 1000f;
+                storage.capacityKg = RanchPlusOptions.Instance.MilkStorageKg;
                 storage.showInUI = true;
                 storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);
             }
@@ -123,7 +123,48 @@ namespace RanchPlus
             AutoRanchMachine machine = go.AddOrGet<AutoRanchMachine>();
             machine.job = Job;
             machine.aquatic = Aquatic;
+            Prioritizable.AddRef(go);
+            ConfigureStation(go.AddOrGetDef<RanchStation.Def>());
         }
+
+        // Normal mode reuses the original station flow so critters walk up and play their own animations.
+        private void ConfigureStation(RanchStation.Def def)
+        {
+            def.IsCritterEligibleToBeRanchedCb = (critter, smi) => smi.GetComponent<AutoRanchMachine>().CanArrive(critter);
+            def.OnRanchCompleteCb = (critter, worker) =>
+                critter.GetSMI<RanchableMonitor.Instance>()?.TargetRanchStation?.GetComponent<AutoRanchMachine>()?.Complete(critter);
+            def.WorkTime = WorkTimeFor(Job);
+            def.RancherWipesBrowAnim = false;
+            def.GetTargetRanchCell = TargetCell;
+            switch (Job)
+            {
+                case RanchJob.Groom:
+                    def.RanchedPreAnim = "grooming_pre";
+                    def.RanchedLoopAnim = "grooming_loop";
+                    def.RanchedPstAnim = "grooming_pst";
+                    break;
+                case RanchJob.Shear:
+                    def.RanchedPreAnim = "shearing_pre";
+                    def.RanchedLoopAnim = "shearing_loop";
+                    def.RanchedPstAnim = "shearing_pst";
+                    break;
+                case RanchJob.Milk:
+                    def.RanchedPreAnim = Aquatic ? "milking_pre" : "mooshake_pre";
+                    def.RanchedLoopAnim = Aquatic ? "milking_loop" : "mooshake_loop";
+                    def.RanchedPstAnim = Aquatic ? "milking_pst" : "mooshake_pst";
+                    def.CreatureRanchingStatusItem = Db.Get().CreatureStatusItems.GettingMilked;
+                    break;
+            }
+        }
+
+        private static float WorkTimeFor(RanchJob job)
+        {
+            var o = RanchPlusOptions.Instance;
+            return job == RanchJob.Milk ? o.MilkTime : job == RanchJob.Shear ? o.ShearTime : o.GroomTime;
+        }
+
+        protected virtual int TargetCell(RanchStation.Instance smi) =>
+            smi.IsNullOrStopped() ? Grid.InvalidCell : Grid.PosToCell(smi.transform.GetPosition());
     }
 
     public class AutoGroomerConfig : AutoRanchConfigBase
@@ -137,6 +178,9 @@ namespace RanchPlus
         protected override bool Aquatic => false;
         protected override CellOffset PowerOffset => new CellOffset(0, 0);
         protected override CellOffset LogicOffset => new CellOffset(1, 0);
+
+        protected override int TargetCell(RanchStation.Instance smi) =>
+            smi.IsNullOrStopped() ? Grid.InvalidCell : Grid.CellRight(Grid.PosToCell(smi.transform.GetPosition()));
     }
 
     public class AutoGroomerAquaticConfig : AutoRanchConfigBase
@@ -212,7 +256,7 @@ namespace RanchPlus
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 3, 1, "conveyor_transferarm_kanim", 10, 10f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.Anywhere, BUILDINGS.DECOR.PENALTY.TIER2, NOISE_POLLUTION.NOISY.TIER0);
             def.RequiresPowerInput = true;
-            def.EnergyConsumptionWhenActive = AutoFertilizer.CraftWatts;
+            def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.CraftWatts;
             def.SelfHeatKilowattsWhenActive = 0.5f;
             def.ExhaustKilowattsWhenActive = 0f;
             def.PowerInputOffset = new CellOffset(0, 0);
@@ -229,14 +273,14 @@ namespace RanchPlus
         {
             go.AddOrGet<Operational>();
             Storage storage = go.AddOrGet<Storage>();
-            storage.capacityKg = AutoFertilizer.StorageCapacityKg;
+            storage.capacityKg = RanchPlusOptions.Instance.FertilizerStorageKg;
             storage.showInUI = true;
             storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);
             ManualDeliveryKG delivery = go.AddOrGet<ManualDeliveryKG>();
             delivery.SetStorage(storage);
             delivery.RequestedItemTag = GameTags.Fertilizer;
-            delivery.capacity = AutoFertilizer.StorageCapacityKg;
-            delivery.refillMass = AutoFertilizer.StorageCapacityKg * 0.2f;
+            delivery.capacity = RanchPlusOptions.Instance.FertilizerStorageKg;
+            delivery.refillMass = RanchPlusOptions.Instance.FertilizerStorageKg * 0.2f;
             delivery.choreTypeIDHash = Db.Get().ChoreTypes.FarmFetch.IdHash;
         }
 

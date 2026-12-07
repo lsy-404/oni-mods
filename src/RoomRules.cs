@@ -13,6 +13,7 @@ namespace RanchPlus
         private static readonly MethodInfo ContentsGetter = AccessTools.Method(typeof(RoomRules), nameof(ContentsNumCells));
 
         private static readonly Dictionary<RoomConstraints.Constraint, int> MaxSizeConstraints = new Dictionary<RoomConstraints.Constraint, int>();
+        private static readonly Dictionary<RoomConstraints.Constraint, int> MinSizeConstraints = new Dictionary<RoomConstraints.Constraint, int>();
 
         private static int VanillaMaxRoomSize => TuningData<RoomProber.Tuning>.Get().maxRoomSize;
 
@@ -21,7 +22,7 @@ namespace RanchPlus
             int cells = cavity.NumCells;
             if (cells <= 0)
                 return cells;
-            return Math.Max(1, cells - RoomSpaceExpander.RoomBonus(cavity));
+            return Math.Max(1, cells + RoomSpaceExpander.RoomDelta(cavity));
         }
 
         // Oversized cavities with a room expander still need their buildings registered so room types can be evaluated.
@@ -33,21 +34,30 @@ namespace RanchPlus
             return cells;
         }
 
-        public static void WrapMaximumSizeConstraints()
+        public static void WrapSizeConstraints()
         {
-            Wrap(RoomConstraints.MAXIMUM_SIZE_64, 64);
-            Wrap(RoomConstraints.MAXIMUM_SIZE_96, 96);
-            Wrap(RoomConstraints.MAXIMUM_SIZE_120, 120);
+            WrapMax(RoomConstraints.MAXIMUM_SIZE_64, 64);
+            WrapMax(RoomConstraints.MAXIMUM_SIZE_96, 96);
+            WrapMax(RoomConstraints.MAXIMUM_SIZE_120, 120);
+            WrapMin(RoomConstraints.MINIMUM_SIZE_12, 12);
+            WrapMin(RoomConstraints.MINIMUM_SIZE_24, 24);
+            WrapMin(RoomConstraints.MINIMUM_SIZE_32, 32);
         }
 
-        private static void Wrap(RoomConstraints.Constraint constraint, int max)
+        private static void WrapMax(RoomConstraints.Constraint constraint, int max)
         {
             MaxSizeConstraints[constraint] = max;
             constraint.room_criteria = room => EffectiveNumCells(room.cavity) <= max;
         }
 
-        // Picks the best room type that fails only on maximum size and returns the smallest bonus that lets it form.
-        public static int ComputeRoomNeed(CavityInfo cavity, out RoomType target)
+        private static void WrapMin(RoomConstraints.Constraint constraint, int min)
+        {
+            MinSizeConstraints[constraint] = min;
+            constraint.room_criteria = room => EffectiveNumCells(room.cavity) >= min;
+        }
+
+        // Picks the best room type that fails only on size and returns the smallest signed size change that lets it form.
+        public static int ComputeRoomDelta(CavityInfo cavity, out RoomType target)
         {
             target = null;
             int cells = cavity.NumCells;
@@ -56,7 +66,7 @@ namespace RanchPlus
 
             Room room = cavity.room ?? new Room { cavity = cavity };
             Database.RoomTypes types = Db.Get().RoomTypes;
-            int bestNeed = 0;
+            int bestDelta = 0;
             foreach (RoomType type in types.resources)
             {
                 if (type == types.Neutral)
@@ -64,14 +74,17 @@ namespace RanchPlus
                 if (type.primary_constraint != null && !type.primary_constraint.isSatisfied(room))
                     continue;
 
-                int limit = VanillaMaxRoomSize;
+                int lo = 1;
+                int hi = VanillaMaxRoomSize;
                 bool satisfied = true;
                 if (type.additional_constraints != null)
                 {
                     foreach (var constraint in type.additional_constraints)
                     {
                         if (MaxSizeConstraints.TryGetValue(constraint, out int max))
-                            limit = Math.Min(limit, max);
+                            hi = Math.Min(hi, max);
+                        else if (MinSizeConstraints.TryGetValue(constraint, out int min))
+                            lo = Math.Max(lo, min);
                         else if (!constraint.isSatisfied(room))
                         {
                             satisfied = false;
@@ -79,20 +92,20 @@ namespace RanchPlus
                         }
                     }
                 }
-                if (!satisfied)
+                if (!satisfied || lo > hi)
                     continue;
 
-                int need = Math.Max(0, cells - limit);
-                if (target == null || Better(type, need, target, bestNeed))
+                int delta = Math.Min(Math.Max(cells, lo), hi) - cells;
+                if (target == null || Better(type, delta, target, bestDelta))
                 {
                     target = type;
-                    bestNeed = need;
+                    bestDelta = delta;
                 }
             }
-            return bestNeed;
+            return bestDelta;
         }
 
-        private static bool Better(RoomType a, int needA, RoomType b, int needB)
+        private static bool Better(RoomType a, int deltaA, RoomType b, int deltaB)
         {
             if (b.upgrade_paths != null && Array.IndexOf(b.upgrade_paths, a) >= 0)
                 return true;
@@ -100,7 +113,7 @@ namespace RanchPlus
                 return false;
             if (a.priority != b.priority)
                 return a.priority > b.priority;
-            return needA < needB;
+            return Math.Abs(deltaA) < Math.Abs(deltaB);
         }
 
         public static IEnumerable<CodeInstruction> ReplaceNumCells(IEnumerable<CodeInstruction> instructions) =>

@@ -9,18 +9,8 @@ namespace RanchPlus
     [SerializationConfig(MemberSerialization.OptIn)]
     public class AutoFertilizer : KMonoBehaviour, ISim1000ms
     {
-        public const float FertilizerPerDose = 6f;
-        public const float CraftTime = 5f;
-        public const float CraftWatts = 120f;
-        public const float TendTime = 10f;
-        public const float StorageCapacityKg = 60f;
-        public const int MaxDoses = 10;
-        public const int Range = 10;
-        public const float TendBaseWatts = 60f;
-        public const int TendBaseDistance = 8;
-        public const float TendWattsPerStep = 20f;
-        public const float FarmTileWatts = 10f;
-        public const float SolidTileWatts = 20f;
+        private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
+
         private const string FarmTinkerEffect = "FarmTinker";
 
         private static readonly AccessTools.FieldRef<Tinkerable, bool> UserMenuAllowed =
@@ -61,7 +51,7 @@ namespace RanchPlus
 
             float watts = 0f;
             if (Craft(dt))
-                watts += CraftWatts;
+                watts += Opt.CraftWatts;
             if (Tend(dt))
                 watts += tendWatts;
 
@@ -73,16 +63,16 @@ namespace RanchPlus
 
         private bool Craft(float dt)
         {
-            if (doses >= MaxDoses || storage.GetAmountAvailable(GameTags.Fertilizer) < FertilizerPerDose)
+            if (doses >= Opt.MaxDoses || storage.GetAmountAvailable(GameTags.Fertilizer) < Opt.FertilizerPerDose)
             {
                 craftProgress = 0f;
                 return false;
             }
             craftProgress += dt;
-            if (craftProgress >= CraftTime)
+            if (craftProgress >= Opt.CraftTime)
             {
                 craftProgress = 0f;
-                storage.ConsumeIgnoringDisease(GameTags.Fertilizer, FertilizerPerDose);
+                storage.ConsumeIgnoringDisease(GameTags.Fertilizer, Opt.FertilizerPerDose);
                 doses++;
             }
             return true;
@@ -107,7 +97,7 @@ namespace RanchPlus
             }
 
             tendProgress += dt;
-            if (tendProgress >= TendTime)
+            if (tendProgress >= Opt.TendTime)
             {
                 Fertilize(target);
                 doses--;
@@ -130,7 +120,7 @@ namespace RanchPlus
                     continue;
                 Grid.CellToXY(Grid.PosToCell(crop), out int x, out int y);
                 int distance = Math.Max(Math.Abs(x - ox), Math.Abs(y - oy));
-                if (distance > Range || distance >= bestDistance)
+                if (distance > Opt.Range || distance >= bestDistance)
                     continue;
                 if (!crop.TryGetComponent(out Tinkerable tinkerable) || !NeedsTending(tinkerable))
                     continue;
@@ -161,9 +151,9 @@ namespace RanchPlus
             Grid.CellToXY(to, out int x1, out int y1);
             int dx = Math.Abs(x1 - x0), dy = Math.Abs(y1 - y0);
             int distance = Math.Max(dx, dy);
-            float watts = TendBaseWatts;
-            if (distance > TendBaseDistance)
-                watts += TendWattsPerStep * Mathf.CeilToInt((distance - TendBaseDistance) / (float)TendBaseDistance);
+            float watts = Opt.TendBaseWatts;
+            if (distance > Opt.TendBaseDistance)
+                watts += Opt.TendWattsPerStep * Mathf.CeilToInt((distance - Opt.TendBaseDistance) / (float)Opt.TendBaseDistance);
 
             if (distance == 0)
                 return watts;
@@ -182,7 +172,7 @@ namespace RanchPlus
                     continue;
                 GameObject building = Grid.Objects[cell, (int)ObjectLayer.Building];
                 bool farmTile = building != null && building.TryGetComponent(out KPrefabID id) && id.HasTag(GameTags.FarmTiles);
-                watts += farmTile ? FarmTileWatts : SolidTileWatts;
+                watts += farmTile ? Opt.FarmTileWatts : Opt.SolidTileWatts;
             }
             return watts;
         }
@@ -190,7 +180,7 @@ namespace RanchPlus
         public static void CreateStatusItems()
         {
             doseStatus = new StatusItem("RanchPlusDoses", ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
-            doseStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoFertilizer)data).doses, MaxDoses);
+            doseStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoFertilizer)data).doses, Opt.MaxDoses);
             tendStatus = new StatusItem("RanchPlusTending", ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.TENDING"), ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             tendStatus.resolveStringCallback = (str, data) =>
             {

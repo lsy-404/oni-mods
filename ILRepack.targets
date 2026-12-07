@@ -1,0 +1,16 @@
+<Project>
+  <Target Name="RepackPLib" AfterTargets="Build" Condition="$(Configuration.Contains('Release'))">
+    <ItemGroup>
+      <InputAssemblies Include="$(OutputPath)$(TargetName)$(TargetExt)" />
+      <InputAssemblies Include="$(OutputPath)PLib.dll" />
+    </ItemGroup>
+    <ILRepack
+      Parallel="true"
+      DebugInfo="false"
+      Internalize="false"
+      InputAssemblies="@(InputAssemblies)"
+      TargetKind="SameAsPrimaryAssembly"
+      LibraryPath="$(ManagedDir)"
+      OutputFile="$(OutputPath)$(TargetName)$(TargetExt)" />
+  </Target>
+</Project>

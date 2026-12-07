@@ -19,3 +19,16 @@ namespace RanchPlus
         }
     }
 }
+
+namespace RanchPlus
+{
+    // KPrefabID hashes by prefab tag, which changes once the object is destroyed, so keys must use identity.
+    internal sealed class IdentityComparer<T> : System.Collections.Generic.IEqualityComparer<T> where T : class
+    {
+        public static readonly IdentityComparer<T> Instance = new IdentityComparer<T>();
+
+        public bool Equals(T x, T y) => ReferenceEquals(x, y);
+
+        public int GetHashCode(T obj) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj);
+    }
+}

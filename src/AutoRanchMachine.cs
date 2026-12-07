@@ -13,10 +13,8 @@ namespace RanchPlus
     }
 
     [SerializationConfig(MemberSerialization.OptIn)]
-    public class AutoRanchMachine : KMonoBehaviour, ISim1000ms, ISingleSliderControl
+    public class AutoRanchMachine : KMonoBehaviour, ISim200ms, ISingleSliderControl, ITurboModeControl
     {
-        public const float IdleWatts = 20f;
-        public const int MaxGear = 16;
         private const string RanchedEffect = "Ranched";
         private const float MilkHeadroomKg = 100f;
         private static readonly HashedString[] WorkingAnims = { "working_loop", "on" };
@@ -27,8 +25,8 @@ namespace RanchPlus
         public RanchJob job;
         public bool aquatic;
 
-        [Serialize]
-        private int gear = 4;
+        [Serialize] private int gear = 4;
+        [Serialize] private bool turbo;
 
         [MyCmpReq] private Operational operational;
         [MyCmpReq] private EnergyConsumer energyConsumer;
@@ -38,56 +36,189 @@ namespace RanchPlus
         [MyCmpGet] private Storage storage;
         [MyCmpGet] private UnderwaterShearingStaion shearSymbol;
 
-        private readonly Dictionary<KPrefabID, float> working = new Dictionary<KPrefabID, float>();
+        private RanchStation.Instance station;
+        private readonly Dictionary<KPrefabID, float> working = new Dictionary<KPrefabID, float>(IdentityComparer<KPrefabID>.Instance);
         private readonly List<KPrefabID> scratch = new List<KPrefabID>();
+        private RanchedStates.Instance arrived;
+        private float arrivalProgress;
+        private int waiting;
+        private bool wasRunning;
         private StatusSlot statusSlot;
         private HashedString currentAnim;
         private Tag shownShear = Tag.Invalid;
-        private int waiting;
 
-        private static StatusItem workingStatus;
+        private static StatusItem arrivalStatus;
+        private static StatusItem turboStatus;
         private static StatusItem noStableStatus;
 
-        public static float WattsPerCritter(RanchJob job) => job == RanchJob.Shear ? 60f : 40f;
+        private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
 
-        public static float WorkTime(RanchJob job) => job == RanchJob.Milk ? 20f : 12f;
+        public float WorkTime => job == RanchJob.Milk ? Opt.MilkTime : job == RanchJob.Shear ? Opt.ShearTime : Opt.GroomTime;
+
+        private float WattsPerCritter => job == RanchJob.Milk ? Opt.MilkWattsPerCritter : job == RanchJob.Shear ? Opt.ShearWattsPerCritter : Opt.GroomWattsPerCritter;
+
+        private int MaxGear => Mathf.Max(1, Opt.MaxConcurrent);
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
             gear = Mathf.Clamp(gear, 1, MaxGear);
-            energyConsumer.BaseWattageRating = IdleWatts;
+            station = gameObject.GetSMI<RanchStation.Instance>();
+            energyConsumer.BaseWattageRating = Opt.RanchIdleWatts;
             PlayAnim(OffAnims);
         }
 
-        public void Sim1000ms(float dt)
+        public void Sim200ms(float dt)
         {
             bool inStable = roomTracker.IsInCorrectRoom();
-            if (!operational.IsOperational || !inStable)
+            bool running = operational.IsOperational && inStable;
+            if (!running)
             {
+                if (wasRunning)
+                    ReleaseStation();
+                wasRunning = false;
                 working.Clear();
                 waiting = 0;
-                energyConsumer.BaseWattageRating = IdleWatts;
+                energyConsumer.BaseWattageRating = Opt.RanchIdleWatts;
                 operational.SetActive(false);
                 statusSlot.Set(selectable, inStable ? null : noStableStatus, this);
                 PlayAnim(OffAnims);
                 HideShearSymbol();
                 return;
             }
+            wasRunning = true;
 
+            int busy;
+            if (turbo)
+            {
+                TickTurbo(dt);
+                busy = working.Count;
+            }
+            else
+            {
+                TickArrival(dt);
+                busy = arrived != null ? 1 : 0;
+            }
+
+            float watts = Opt.RanchIdleWatts + WattsPerCritter * busy;
+            if (turbo)
+                watts *= Opt.TurboPowerMultiplier;
+            energyConsumer.BaseWattageRating = watts;
+            operational.SetActive(true);
+            statusSlot.Set(selectable, turbo ? turboStatus : arrivalStatus, this);
+            UpdateVisuals(busy);
+        }
+
+        // Critters only qualify by job; room and reachability are checked by the station or by TickTurbo.
+        public bool JobEligible(GameObject critter)
+        {
+            if (critter == null || critter.HasTag(GameTags.Dead) || critter.HasTag(GameTags.Stored))
+                return false;
+            if (critter.HasTag(GameTags.Creatures.Swimmer) != aquatic)
+                return false;
+            switch (job)
+            {
+                case RanchJob.Groom:
+                    return critter.TryGetComponent(out Effects effects) && !effects.HasEffect(RanchedEffect);
+                case RanchJob.Shear:
+                    return critter.GetSMI<IShearable>()?.IsFullyGrown() ?? false;
+                case RanchJob.Milk:
+                    return (critter.GetSMI<IMilkable>()?.IsReadyToBeMilked() ?? false) && HasMilkRoom(1);
+            }
+            return false;
+        }
+
+        public bool CanArrive(GameObject critter) => !turbo && JobEligible(critter);
+
+        private bool HasMilkRoom(int count) =>
+            job != RanchJob.Milk || storage == null || storage.RemainingCapacity() >= MilkHeadroomKg * count;
+
+        private void TickArrival(float dt)
+        {
+            if (station == null)
+                station = gameObject.GetSMI<RanchStation.Instance>();
+            if (station == null || !station.IsRunning())
+                return;
+
+            foreach (var queued in new List<RanchableMonitor.Instance>(station.DEBUG_GetTargetRanchables()))
+            {
+                if (queued.IsNullOrStopped() || queued.States.IsNullOrStopped() || !JobEligible(queued.gameObject))
+                    station.Abandon(queued);
+            }
+
+            RanchedStates.Instance active = station.ActiveRanchable;
+            if (active.IsNullOrStopped())
+            {
+                arrived = null;
+                arrivalProgress = 0f;
+                if (!station.IsRancherReady && station.DEBUG_GetTargetRanchables().Count > 0)
+                    station.MessageRancherReady();
+                return;
+            }
+
+            if (active != arrived)
+            {
+                arrived = active;
+                arrivalProgress = 0f;
+                active.AnimController.Play(station.def.RanchedPreAnim);
+                active.AnimController.Queue(station.def.RanchedLoopAnim, KAnim.PlayMode.Loop);
+            }
+
+            arrivalProgress += dt;
+            if (arrivalProgress >= WorkTime)
+            {
+                KBatchedAnimController critterAnim = active.AnimController;
+                station.RanchCreature();
+                critterAnim.Play(station.def.RanchedPstAnim);
+                arrived = null;
+                arrivalProgress = 0f;
+            }
+        }
+
+        private void ReleaseStation()
+        {
+            if (arrived != null && !arrived.IsNullOrStopped() && station != null)
+                arrived.AnimController.Play(station.def.RanchedAbortAnim);
+            arrived = null;
+            arrivalProgress = 0f;
+            if (station != null && station.IsRunning())
+                station.TriggerRanchStationNoLongerAvailable();
+        }
+
+        private void TickTurbo(float dt)
+        {
             CavityInfo cavity = Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(this));
-            DropInvalid(cavity);
-            Fill(cavity);
+
+            scratch.Clear();
+            foreach (var critter in working.Keys)
+                if (!TurboEligible(critter, cavity))
+                    scratch.Add(critter);
+            foreach (var critter in scratch)
+                working.Remove(critter);
+
+            waiting = 0;
+            if (cavity != null)
+            {
+                foreach (var critter in cavity.creatures)
+                {
+                    if (working.ContainsKey(critter) || !TurboEligible(critter, cavity))
+                        continue;
+                    if (working.Count < gear && HasMilkRoom(working.Count + 1))
+                        working.Add(critter, 0f);
+                    else
+                        waiting++;
+                }
+            }
 
             scratch.Clear();
             scratch.AddRange(working.Keys);
-            float workTime = WorkTime(job);
             foreach (var critter in scratch)
             {
                 float progress = working[critter] + dt;
-                if (progress >= workTime)
+                if (progress >= WorkTime)
                 {
                     Complete(critter.gameObject);
+                    PlayRemoteFx(critter.gameObject);
                     working.Remove(critter);
                 }
                 else
@@ -95,69 +226,14 @@ namespace RanchPlus
                     working[critter] = progress;
                 }
             }
-
-            energyConsumer.BaseWattageRating = IdleWatts + WattsPerCritter(job) * working.Count;
-            operational.SetActive(true);
-            statusSlot.Set(selectable, workingStatus, this);
-            UpdateWorkingVisuals();
         }
 
-        private bool Eligible(KPrefabID critter, CavityInfo cavity)
-        {
-            if (critter == null || critter.HasTag(GameTags.Dead) || critter.HasTag(GameTags.Stored))
-                return false;
-            if (critter.HasTag(GameTags.Creatures.Swimmer) != aquatic)
-                return false;
-            if (critter.GetSMI<RanchableMonitor.Instance>() == null)
-                return false;
-            switch (job)
-            {
-                case RanchJob.Groom:
-                    if (!critter.TryGetComponent(out Effects effects) || effects.HasEffect(RanchedEffect))
-                        return false;
-                    break;
-                case RanchJob.Shear:
-                    if (!(critter.GetSMI<IShearable>()?.IsFullyGrown() ?? false))
-                        return false;
-                    break;
-                case RanchJob.Milk:
-                    if (!(critter.GetSMI<IMilkable>()?.IsReadyToBeMilked() ?? false))
-                        return false;
-                    break;
-            }
-            return Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(critter)) == cavity;
-        }
+        private bool TurboEligible(KPrefabID critter, CavityInfo cavity) =>
+            critter != null && critter.GetSMI<RanchableMonitor.Instance>() != null && JobEligible(critter.gameObject)
+            && Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(critter)) == cavity;
 
-        private void DropInvalid(CavityInfo cavity)
-        {
-            scratch.Clear();
-            foreach (var critter in working.Keys)
-                if (!Eligible(critter, cavity))
-                    scratch.Add(critter);
-            foreach (var critter in scratch)
-                working.Remove(critter);
-        }
-
-        private void Fill(CavityInfo cavity)
-        {
-            waiting = 0;
-            if (cavity == null)
-                return;
-            foreach (var critter in cavity.creatures)
-            {
-                if (working.ContainsKey(critter) || !Eligible(critter, cavity))
-                    continue;
-                bool full = working.Count >= gear
-                    || (job == RanchJob.Milk && storage != null && storage.RemainingCapacity() < MilkHeadroomKg * (working.Count + 1));
-                if (full)
-                    waiting++;
-                else
-                    working.Add(critter, 0f);
-            }
-        }
-
-        // Outcomes match the vanilla stations operated by an unskilled rancher.
-        private void Complete(GameObject critter)
+        // Outcomes match the original stations operated by an unskilled rancher.
+        public void Complete(GameObject critter)
         {
             switch (job)
             {
@@ -168,6 +244,8 @@ namespace RanchPlus
                     break;
                 case RanchJob.Shear:
                     IShearable shearable = critter.GetSMI<IShearable>();
+                    if (shearable == null)
+                        break;
                     var drop = shearable.GetItemDroppedOnShear();
                     DropItem(critter, drop.first, drop.second);
                     shearable.Shear();
@@ -175,6 +253,8 @@ namespace RanchPlus
                     break;
                 case RanchJob.Milk:
                     IMilkable milkable = critter.GetSMI<IMilkable>();
+                    if (milkable == null)
+                        break;
                     float before = storage.MassStored();
                     milkable.MilkingComplete(storage);
                     PopFx(critter, ElementLoader.FindElementByHash(milkable.GetMilkElement()).name, storage.MassStored() - before);
@@ -200,25 +280,42 @@ namespace RanchPlus
                 PopFXManager.Instance.SpawnFX(PopFXManager.Instance.sprite_Resource, name + " " + GameUtil.GetFormattedMass(mass), critter.transform);
         }
 
-        private void UpdateWorkingVisuals()
+        // Small sparkle on the critter so remote work is visible.
+        private static void PlayRemoteFx(GameObject critter)
         {
-            PlayAnim(working.Count > 0 ? WorkingAnims : IdleAnims);
-            if (working.Count == 0)
+            Vector3 pos = critter.transform.GetPosition() + new Vector3(0f, 0.5f, -0.1f);
+            KBatchedAnimController fx = FXHelpers.CreateEffect("recentlyhealed_fx_kanim", pos, critter.transform, false, Grid.SceneLayer.FXFront);
+            fx.destroyOnAnimComplete = true;
+            fx.Play("upgrade");
+        }
+
+        private void UpdateVisuals(int busy)
+        {
+            PlayAnim(busy > 0 ? WorkingAnims : IdleAnims);
+            GameObject first = null;
+            if (turbo)
+            {
+                foreach (var critter in working.Keys)
+                {
+                    first = critter.gameObject;
+                    break;
+                }
+            }
+            else if (arrived != null)
+            {
+                first = arrived.gameObject;
+            }
+
+            if (first == null)
             {
                 HideShearSymbol();
                 return;
             }
-
-            KPrefabID first = null;
-            foreach (var critter in working.Keys)
-            {
-                first = critter;
-                break;
-            }
             if (job == RanchJob.Shear && shearSymbol != null)
             {
-                Tag item = first.GetSMI<IShearable>().GetItemDroppedOnShear().first;
-                if (item != shownShear)
+                var shearable = first.GetSMI<IShearable>();
+                Tag item = shearable != null ? shearable.GetItemDroppedOnShear().first : Tag.Invalid;
+                if (item.IsValid && item != shownShear)
                 {
                     shownShear = item;
                     shearSymbol.UpdateShearableSymbol(item);
@@ -226,9 +323,13 @@ namespace RanchPlus
             }
             else if (job == RanchJob.Milk)
             {
-                Color color = ElementLoader.FindElementByHash(first.GetSMI<IMilkable>().GetMilkElement()).substance.colour;
-                color.a = 1f;
-                anim.SetSymbolTint(MilkFx, color);
+                var milkable = first.GetSMI<IMilkable>();
+                if (milkable != null)
+                {
+                    Color color = ElementLoader.FindElementByHash(milkable.GetMilkElement()).substance.colour;
+                    color.a = 1f;
+                    anim.SetSymbolTint(MilkFx, color);
+                }
             }
         }
 
@@ -255,6 +356,19 @@ namespace RanchPlus
             }
         }
 
+        public bool IsTurboModeAvailable => true;
+
+        public bool IsTurboModeActive => turbo;
+
+        public void SetTurboModeActive(bool active)
+        {
+            if (turbo == active)
+                return;
+            turbo = active;
+            working.Clear();
+            ReleaseStation();
+        }
+
         public string SliderTitleKey => "STRINGS.RANCHPLUS.RANCHER.SLIDER_TITLE";
 
         public string SliderUnits => "";
@@ -275,26 +389,28 @@ namespace RanchPlus
         public string GetSliderTooltipKey(int index) => "STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP";
 
         public string GetSliderTooltip(int index) =>
-            string.Format(ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP"), gear, WattsPerCritter(job));
+            string.Format(ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP"), gear);
 
         public static void CreateStatusItems()
         {
-            workingStatus = new StatusItem("RanchPlusRancherWorking", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
-            workingStatus.resolveStringCallback = (str, data) =>
+            string tooltip = ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP");
+            arrivalStatus = new StatusItem("RanchPlusRancherArrival", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_ARRIVAL"), tooltip, "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
+            arrivalStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoRanchMachine)data).arrived != null ? 1 : 0);
+            turboStatus = new StatusItem("RanchPlusRancherTurbo", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_TURBO"), tooltip, "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
+            turboStatus.resolveStringCallback = (str, data) =>
             {
                 var m = (AutoRanchMachine)data;
                 return string.Format(str, m.working.Count, m.gear, m.waiting);
             };
-            workingStatus.resolveTooltipCallback = (str, data) =>
+            turboStatus.resolveTooltipCallback = (str, data) =>
             {
                 var m = (AutoRanchMachine)data;
                 var sb = new System.Text.StringBuilder(str);
-                float workTime = WorkTime(m.job);
                 foreach (var pair in m.working)
                 {
                     if (pair.Key == null)
                         continue;
-                    sb.Append("\n    • ").Append(pair.Key.GetProperName()).Append("  ").Append(GameUtil.GetFormattedPercent(100f * pair.Value / workTime));
+                    sb.Append("\n    • ").Append(pair.Key.GetProperName()).Append("  ").Append(GameUtil.GetFormattedPercent(100f * pair.Value / m.WorkTime));
                 }
                 return sb.ToString();
             };
