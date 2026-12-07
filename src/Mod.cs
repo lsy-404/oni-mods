@@ -13,7 +13,8 @@ namespace RanchPlus
     {
         private static void Prefix()
         {
-            ModUtil.AddBuildingToPlanScreen("Food", SpaceExpanderConfig.ID, "ranching", "RanchStation");
+            ModUtil.AddBuildingToPlanScreen("Food", CritterSpaceExpanderConfig.ID, "ranching", "RanchStation");
+            ModUtil.AddBuildingToPlanScreen("Base", RoomSpaceExpanderConfig.ID, "doors", "BunkerDoor");
             ModUtil.AddBuildingToPlanScreen("Food", AutoGroomerConfig.ID, "ranching", "RanchStation");
             ModUtil.AddBuildingToPlanScreen("Food", AutoGroomerAquaticConfig.ID, "ranching", "UnderwaterRanchStation");
             ModUtil.AddBuildingToPlanScreen("Food", AutoFertilizerConfig.ID, "farming", "FarmStation");
@@ -28,13 +29,16 @@ namespace RanchPlus
             ModStrings.Register();
             Db db = Db.Get();
             var ranching = db.Techs.Get("Ranching").unlockedItemIDs;
-            ranching.Add(SpaceExpanderConfig.ID);
+            ranching.Add(CritterSpaceExpanderConfig.ID);
+            ranching.Add(RoomSpaceExpanderConfig.ID);
             ranching.Add(AutoGroomerConfig.ID);
             ranching.Add(AutoGroomerAquaticConfig.ID);
-            db.Techs.Get("Agriculture").unlockedItemIDs.Add(AutoFertilizerConfig.ID);
+            ranching.Add(AutoFertilizerConfig.ID);
 
             RoomRules.WrapMaximumSizeConstraints();
-            SpaceExpander.CreateStatusItems();
+            SpaceExpanderBase.CreateSharedStatusItems();
+            CritterSpaceExpander.CreateStatusItems();
+            RoomSpaceExpander.CreateStatusItems();
             AutoGroomer.CreateStatusItems();
             AutoFertilizer.CreateStatusItems();
         }
@@ -50,11 +54,11 @@ namespace RanchPlus
             if (__instance.IsFish)
             {
                 if (__instance.pond != null)
-                    __result += SpaceExpander.WaterBonus(__instance.cavity, __instance.pond);
+                    __result += CritterSpaceExpander.WaterBonus(__instance.cavity, __instance.pond);
             }
             else
             {
-                __result += SpaceExpander.LandBonus(__instance.cavity);
+                __result += CritterSpaceExpander.LandBonus(__instance.cavity);
             }
         }
     }
@@ -73,6 +77,6 @@ namespace RanchPlus
             AccessTools.Method(AccessTools.Inner(typeof(RoomProber), "RefreshModule"), "AddRoomContentsToCavities");
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
-            RoomRules.ReplaceNumCells(instructions);
+            RoomRules.ReplaceNumCellsForContents(instructions);
     }
 }

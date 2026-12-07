@@ -3,13 +3,41 @@ using UnityEngine;
 
 namespace RanchPlus
 {
-    public class SpaceExpanderConfig : IBuildingConfig
+    public class CritterSpaceExpanderConfig : IBuildingConfig
     {
-        public const string ID = "RanchPlusSpaceExpander";
+        public const string ID = "RanchPlusCritterSpaceExpander";
 
-        public override BuildingDef CreateBuildingDef()
+        public override BuildingDef CreateBuildingDef() => SpaceExpanderConfigs.CreateDef(ID, "critter_sensor_kanim");
+
+        public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag) => go.AddOrGet<Operational>();
+
+        public override void DoPostConfigureComplete(GameObject go)
         {
-            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 1, 1, "critter_sensor_kanim", 30, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.Anywhere, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
+            go.AddOrGet<LogicOperationalController>();
+            go.AddOrGet<CritterSpaceExpander>();
+        }
+    }
+
+    public class RoomSpaceExpanderConfig : IBuildingConfig
+    {
+        public const string ID = "RanchPlusRoomSpaceExpander";
+
+        public override BuildingDef CreateBuildingDef() => SpaceExpanderConfigs.CreateDef(ID, "presence_sensor_kanim");
+
+        public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag) => go.AddOrGet<Operational>();
+
+        public override void DoPostConfigureComplete(GameObject go)
+        {
+            go.AddOrGet<LogicOperationalController>();
+            go.AddOrGet<RoomSpaceExpander>();
+        }
+    }
+
+    internal static class SpaceExpanderConfigs
+    {
+        public static BuildingDef CreateDef(string id, string anim)
+        {
+            BuildingDef def = BuildingTemplates.CreateBuildingDef(id, 1, 1, anim, 30, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.Anywhere, BUILDINGS.DECOR.PENALTY.TIER0, NOISE_POLLUTION.NONE);
             def.RequiresPowerInput = true;
             def.EnergyConsumptionWhenActive = 0f;
             def.SelfHeatKilowattsWhenActive = 0f;
@@ -21,17 +49,6 @@ namespace RanchPlus
             def.Overheatable = false;
             def.AudioCategory = "Metal";
             return def;
-        }
-
-        public override void ConfigureBuildingTemplate(GameObject go, Tag prefab_tag)
-        {
-            go.AddOrGet<Operational>();
-        }
-
-        public override void DoPostConfigureComplete(GameObject go)
-        {
-            go.AddOrGet<LogicOperationalController>();
-            go.AddOrGet<SpaceExpander>();
         }
     }
 

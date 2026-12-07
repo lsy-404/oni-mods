@@ -12,8 +12,6 @@ namespace RanchPlus
         public const float WattsPerCritter = 40f;
         public const float GroomTime = 12f;
         public const int MaxGear = 16;
-        // Slider position past MaxGear means unlimited.
-        public const int UnlimitedGear = MaxGear + 1;
         private const string RanchedEffect = "Ranched";
 
         public bool aquatic;
@@ -33,12 +31,10 @@ namespace RanchPlus
         private static StatusItem groomingStatus;
         private static StatusItem noStableStatus;
 
-        private int Capacity => gear >= UnlimitedGear ? int.MaxValue : gear;
-
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            gear = Mathf.Clamp(gear, 1, UnlimitedGear);
+            gear = Mathf.Clamp(gear, 1, MaxGear);
             energyConsumer.BaseWattageRating = IdleWatts;
         }
 
@@ -105,7 +101,7 @@ namespace RanchPlus
         {
             if (cavity == null)
                 return;
-            int capacity = Capacity;
+            int capacity = gear;
             foreach (var critter in cavity.creatures)
             {
                 if (grooming.Count >= capacity)
@@ -131,13 +127,13 @@ namespace RanchPlus
 
         public float GetSliderMin(int index) => 1f;
 
-        public float GetSliderMax(int index) => UnlimitedGear;
+        public float GetSliderMax(int index) => MaxGear;
 
         public float GetSliderValue(int index) => gear;
 
         public void SetSliderValue(float value, int index)
         {
-            gear = Mathf.Clamp(Mathf.RoundToInt(value), 1, UnlimitedGear);
+            gear = Mathf.Clamp(Mathf.RoundToInt(value), 1, MaxGear);
         }
 
         public string GetSliderTooltipKey(int index) => "STRINGS.RANCHPLUS.GROOMER.SLIDER_TOOLTIP";
@@ -145,7 +141,7 @@ namespace RanchPlus
         public string GetSliderTooltip(int index) =>
             string.Format(ModStrings.Get("STRINGS.RANCHPLUS.GROOMER.SLIDER_TOOLTIP"), GearLabel());
 
-        private string GearLabel() => gear >= UnlimitedGear ? ModStrings.Get("STRINGS.RANCHPLUS.UNLIMITED") : gear.ToString();
+        private string GearLabel() => gear.ToString();
 
         public static void CreateStatusItems()
         {

@@ -10,26 +10,33 @@ namespace RanchPlus
             var locale = Localization.GetLocale();
             chinese = locale != null && locale.Code != null && locale.Code.StartsWith("zh");
 
-            Building(SpaceExpanderConfig.ID,
-                "Space Expander", "空间拓展器",
-                "Bends the room checks of its cavity so critters and rooms feel larger than they are.",
-                "改写所在空腔的判定，让小动物和房间感觉空间比实际更大。",
-                "Auto mode grows the land space, water space and room size checks to exactly what the critters here need, at 1.25 W per cell (the largest of the three). Overload mode draws a fixed 1000 W and makes all three unlimited.",
-                "自动模式：按当前小动物所需，自动补足陆地空间、水域空间和房间大小判定，按 1.25 W/格计费（取三者最大值）。过载模式：固定 1000 W，三项判定均无限。");
+            Building(CritterSpaceExpanderConfig.ID,
+                "Auto Ranch Expander", "自动畜牧拓展器",
+                "Bends the space checks of its cavity so critters feel they have room to spare.",
+                "改写所在空腔的空间判定，让小动物感觉空间充裕。",
+                "Grows the land space and water space checks to exactly what the critters here need, at 1.25 W per cell (the larger of the two). Unlimited mode draws a fixed 1000 W and removes both limits.",
+                "按当前小动物所需，自动补足陆地空间和水域空间判定，按 1.25 W/格计费（取两者较大值）。无限模式固定 1000 W，两项判定均无上限。");
+
+            Building(RoomSpaceExpanderConfig.ID,
+                "Auto Room Expander", "自动房间拓展器",
+                "Lets an oversized room count as the room it is meant to be.",
+                "让超出面积的房间仍能被认作它应有的房间类型。",
+                "If the room meets every requirement of a room type (or its upgrade) except the maximum size, the size check is expanded by the smallest amount that lets it form, at 1.25 W per cell. Unlimited mode draws a fixed 1000 W and ignores maximum size.",
+                "若房间满足某种房间（或其升级房间）除面积上限外的全部条件，就把面积判定扩展到刚好满足的最小值，按 1.25 W/格计费。无限模式固定 1000 W，忽略面积上限。");
 
             Building(AutoGroomerConfig.ID,
                 "Auto Groomer", "自动抚摸机",
                 "Grooms critters in its stable without a rancher.",
                 "无需复制人即可照料畜舍内的小动物。",
-                "Grooms land critters in the same stable remotely. Idles at 20 W and draws +40 W for every critter being groomed. The number of critters groomed at once is adjustable from 1 to 16, or unlimited.",
-                "远程照料同一畜舍内的陆地小动物。待机 20 W，每同时照料一只 +40 W。同时照料数量可设为 1-16 或无限。");
+                "Grooms land critters in the same stable remotely. Idles at 20 W and draws +40 W for every critter being groomed. The number of critters groomed at once is adjustable from 1 to 16.",
+                "远程照料同一畜舍内的陆地小动物。待机 20 W，每同时照料一只 +40 W。同时照料数量可设为 1-16。");
 
             Building(AutoGroomerAquaticConfig.ID,
                 "Aquatic Auto Groomer", "水域自动抚摸机",
                 "Grooms swimming critters in its stable without a rancher.",
                 "无需复制人即可照料畜舍内的水生小动物。",
-                "Grooms swimming critters in the same stable remotely. Idles at 20 W and draws +40 W for every critter being groomed. The number of critters groomed at once is adjustable from 1 to 16, or unlimited.",
-                "远程照料同一畜舍内的水生小动物。待机 20 W，每同时照料一只 +40 W。同时照料数量可设为 1-16 或无限。");
+                "Grooms swimming critters in the same stable remotely. Idles at 20 W and draws +40 W for every critter being groomed. The number of critters groomed at once is adjustable from 1 to 16.",
+                "远程照料同一畜舍内的水生小动物。待机 20 W，每同时照料一只 +40 W。同时照料数量可设为 1-16。");
 
             Building(AutoFertilizerConfig.ID,
                 "Auto Fertilizer", "自动施肥机",
@@ -38,19 +45,16 @@ namespace RanchPlus
                 "Synthesizes 1 Micronutrient Fertilizer from 6 kg Fertilizer every 5 s (120 W). Tends plants within a 21x21 area, ignoring walls: 60 W within 8 tiles, +20 W per further 8 tiles, +10 W per farm tile and +20 W per other solid tile in the way.",
                 "每 5 秒用 6 kg 化肥合成 1 份微量营养肥（120 W）。为 21x21 范围内的作物施肥，无视墙体：8 格内 60 W，每远 8 格 +20 W，路径上每格农田 +10 W、其他实心墙 +20 W。");
 
-            Add("STRINGS.RANCHPLUS.EXPANDER.STATUS", "Expanding: land +{0} / water +{1} / room +{2}", "拓展中：陆地 +{0} / 水域 +{1} / 房间 +{2}");
-            Add("STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP", "Power draw is 1.25 W per cell of the largest bonus.", "功耗 = 1.25 W × 三项中最大的加成格数。");
-            Add("STRINGS.RANCHPLUS.EXPANDER.OVERLOAD_STATUS", "Overload: unlimited space", "过载：空间无限");
-            Add("STRINGS.RANCHPLUS.EXPANDER.STANDBY", "Standby: another expander serves this cavity", "待机：本空腔已有其他拓展器生效");
-            Add("STRINGS.RANCHPLUS.EXPANDER.OVERLOAD_ON", "Overload Mode", "过载模式");
-            Add("STRINGS.RANCHPLUS.EXPANDER.OVERLOAD_OFF", "Auto Mode", "自动模式");
-            Add("STRINGS.RANCHPLUS.EXPANDER.OVERLOAD_ON_TOOLTIP", "Switch to overload: fixed 1000 W, unlimited space.", "切换到过载模式：固定 1000 W，空间无限。");
-            Add("STRINGS.RANCHPLUS.EXPANDER.OVERLOAD_OFF_TOOLTIP", "Switch back to auto: 1.25 W per needed cell.", "切回自动模式：按所需格数 1.25 W/格。");
-            Add("STRINGS.RANCHPLUS.UNLIMITED", "Unlimited", "无限");
+            Add("STRINGS.RANCHPLUS.EXPANDER.CRITTER_STATUS", "Expanding: land +{0} / water +{1}", "拓展中：陆地 +{0} / 水域 +{1}");
+            Add("STRINGS.RANCHPLUS.EXPANDER.ROOM_STATUS", "Expanding room +{0} ({1})", "房间拓展 +{0}（{1}）");
+            Add("STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP", "Power draw is 1.25 W per expanded cell.", "功耗 = 1.25 W × 拓展格数。");
+            Add("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_STATUS", "Unlimited mode", "无限模式");
+            Add("STRINGS.RANCHPLUS.EXPANDER.UNLIMITED_TOOLTIP", "Fixed 1000 W, no size limit.", "固定 1000 W，无空间上限。");
+            Add("STRINGS.RANCHPLUS.EXPANDER.STANDBY", "Standby: another expander serves this cavity", "待机：本空腔已有同类拓展器生效");
 
             Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_TITLE", "Critters groomed at once", "同时照料数量");
             Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_UNITS", "", "");
-            Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_TOOLTIP", "Groom up to {0} critters at the same time (+40 W each). The far right is unlimited.", "最多同时照料 {0} 只（每只 +40 W）。最右端为无限。");
+            Add("STRINGS.RANCHPLUS.GROOMER.SLIDER_TOOLTIP", "Groom up to {0} critters at the same time (+40 W each).", "最多同时照料 {0} 只（每只 +40 W）。");
             Add("STRINGS.RANCHPLUS.GROOMER.STATUS", "Grooming {0} / {1}", "照料中 {0} / {1}");
             Add("STRINGS.RANCHPLUS.GROOMER.STATUS_TOOLTIP", "Critters currently being groomed / gear limit.", "当前照料数量 / 挡位上限。");
             Add("STRINGS.RANCHPLUS.GROOMER.NO_STABLE", "Needs a Stable", "需要位于畜舍");
