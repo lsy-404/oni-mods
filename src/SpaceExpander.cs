@@ -10,6 +10,8 @@ namespace RanchPlus
         [MyCmpReq] protected Operational operational;
         [MyCmpReq] protected EnergyConsumer energyConsumer;
         [MyCmpReq] protected KSelectable selectable;
+        [MyCmpReq] private KBatchedAnimController anim;
+        private HashedString currentAnim;
 
         private int cell;
         private bool providing;
@@ -81,6 +83,16 @@ namespace RanchPlus
             energyConsumer.BaseWattageRating = watts;
             operational.SetActive(primary && watts > 0f);
             statusSlot.Set(selectable, status, this);
+
+            MachineState state = !providing ? MachineState.Off
+                : watts <= 0f ? MachineState.Idle
+                : watts >= MaxWatts ? MachineState.AtLimit
+                : MachineState.Working;
+            Visuals.Apply(anim, state);
+            if (state == MachineState.Off)
+                Visuals.Play(anim, ref currentAnim, "off", "on");
+            else
+                Visuals.Play(anim, ref currentAnim, "on", "off");
         }
 
         protected void DirtyCavity()
@@ -101,7 +113,7 @@ namespace RanchPlus
 
         protected string WattsLabel => GameUtil.GetFormattedWattage(watts);
 
-        public static void CreateSharedStatusItems()
+        public static void CreateStatusItems()
         {
             standbyStatus = new StatusItem("RanchPlusExpanderStandby", ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.STANDBY"), ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.STANDBY"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
         }
@@ -165,7 +177,7 @@ namespace RanchPlus
         public static int WaterBonus(CavityInfo cavity, FishOvercrowingManager.Pond pond) =>
             pond == null || Primary(All, cavity) == null ? 0 : PondNeed(pond);
 
-        public static void CreateStatusItems()
+        public static new void CreateStatusItems()
         {
             activeStatus = new StatusItem("RanchPlusCritterExpander", ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.CRITTER_STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             activeStatus.resolveStringCallback = (str, data) =>
@@ -215,7 +227,7 @@ namespace RanchPlus
             return e == null ? 0 : e.delta;
         }
 
-        public static void CreateStatusItems()
+        public static new void CreateStatusItems()
         {
             activeStatus = new StatusItem("RanchPlusRoomExpander", ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.ROOM_STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             activeStatus.resolveStringCallback = (str, data) =>

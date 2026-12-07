@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDCREATUREFEEDER.DESC"
+msgid ""
+msgstr "带传送带输入和内置冰箱的小动物喂食器。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDCREATUREFEEDER.EFFECT"
+msgid ""
+msgstr "与原版喂食器一样供小动物进食，另可接入固体传送轨道，内部食物保持冷藏、保鲜并密封，气体无法进入。启用时耗电为待机功耗加一台冰箱的功耗。食物不足时逻辑输出激活。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDCREATUREFEEDER.NAME"
+msgid ""
+msgstr "<link=\"RANCHPLUSADVANCEDCREATUREFEEDER\">高级小动物喂食器</link>"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDFISHFEEDER.DESC"
+msgid ""
+msgstr "带传送带输入和内置冰箱的喂鱼器。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDFISHFEEDER.EFFECT"
+msgid ""
+msgstr "与原版喂食器一样供小动物进食，另可接入固体传送轨道，内部食物保持冷藏、保鲜并密封，气体无法进入。启用时耗电为待机功耗加一台冰箱的功耗。食物不足时逻辑输出激活。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDFISHFEEDER.NAME"
+msgid ""
+msgstr "<link=\"RANCHPLUSADVANCEDFISHFEEDER\">高级喂鱼器</link>"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.FEEDER_LOW.DESC"
+msgid ""
+msgstr "食物存量"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.FEEDER_LOW.ACTIVE"
+msgid ""
+msgstr "存量不足时发送绿色信号"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.FEEDER_LOW.INACTIVE"
+msgid ""
+msgstr "否则发送红色信号"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_FEEDER"
+msgid ""
+msgstr "高级喂食器"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_CRITTER_STORAGE.NAME"
+msgid ""
+msgstr "小动物喂食器容量（千克）"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_CRITTER_STORAGE.TOOLTIP"
+msgid ""
+msgstr "高级小动物喂食器的食物容量。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FISH_STORAGE.NAME"
+msgid ""
+msgstr "喂鱼器容量（千克）"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FISH_STORAGE.TOOLTIP"
+msgid ""
+msgstr "高级喂鱼器的食物容量。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FRIDGE_WATTS.NAME"
+msgid ""
+msgstr "冷藏功耗（瓦）"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FRIDGE_WATTS.TOOLTIP"
+msgid ""
+msgstr "启用时用于冷藏的功耗，叠加在待机功耗之上。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_LOW_PERCENT.NAME"
+msgid ""
+msgstr "食物不足阈值（%）"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_LOW_PERCENT.TOOLTIP"
+msgid ""
+msgstr "存量低于容量的该比例时，逻辑输出开启。"

@@ -7,7 +7,7 @@ using UnityEngine;
 namespace RanchPlus
 {
     [SerializationConfig(MemberSerialization.OptIn)]
-    public class AutoFertilizer : KMonoBehaviour, ISim1000ms
+    public class AutoFertilizer : KMonoBehaviour, ISim1000ms, IRenderEveryTick
     {
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
 
@@ -32,13 +32,37 @@ namespace RanchPlus
         private float tendProgress;
         private float tendWatts;
         private StatusSlot doseSlot;
+        private ArmVisual arm;
+        [MyCmpReq] private KBatchedAnimController anim;
+        private HashedString currentAnim;
         private StatusSlot tendSlot;
 
         private static StatusItem doseStatus;
         private static StatusItem tendStatus;
 
+        protected override void OnSpawn()
+        {
+            base.OnSpawn();
+            arm = new ArmVisual(this);
+        }
+
+        protected override void OnCleanUp()
+        {
+            arm?.Destroy();
+            base.OnCleanUp();
+        }
+
+        public void RenderEveryTick(float dt)
+        {
+            bool working = operational.IsOperational && target != null;
+            arm?.Update(dt, target != null ? target.transform.GetPosition() : (UnityEngine.Vector3?)null, working);
+        }
+
         public void Sim1000ms(float dt)
         {
+            EjectForeignItems();
+            bool lowFertilizer = storage.GetAmountAvailable(GameTags.Fertilizer) < Opt.FertilizerStorageKg * 0.2f;
+            LogicOut.Send(this, lowFertilizer);
             if (!operational.IsOperational)
             {
                 target = null;
@@ -46,19 +70,40 @@ namespace RanchPlus
                 operational.SetActive(false);
                 tendSlot.Set(selectable, null, this);
                 doseSlot.Set(selectable, doseStatus, this);
+                Visuals.Apply(anim, MachineState.Off);
+                arm?.SetTint(Visuals.For(MachineState.Off));
+                Visuals.Play(anim, ref currentAnim, "off", "on");
                 return;
             }
 
-            float watts = 0f;
-            if (Craft(dt))
+            float watts = Opt.RanchIdleWatts;
+            bool crafting = Craft(dt);
+            if (crafting)
                 watts += Opt.CraftWatts;
-            if (Tend(dt))
+            bool tending = Tend(dt);
+            if (tending)
                 watts += tendWatts;
 
             energyConsumer.BaseWattageRating = watts;
-            operational.SetActive(watts > 0f);
+            operational.SetActive(true);
             doseSlot.Set(selectable, doseStatus, this);
             tendSlot.Set(selectable, target != null ? tendStatus : null, this);
+
+            MachineState state = tending ? MachineState.Working : doses >= Opt.MaxDoses ? MachineState.AtLimit : MachineState.Idle;
+            Visuals.Apply(anim, state);
+            arm?.SetTint(Visuals.For(state));
+            Visuals.Play(anim, ref currentAnim, crafting || tending ? new HashedString[] { "working_loop", "on" } : new HashedString[] { "on" });
+        }
+
+        // The rail can deliver anything; keep only fertilizer.
+        private void EjectForeignItems()
+        {
+            for (int i = storage.items.Count - 1; i >= 0; i--)
+            {
+                var item = storage.items[i];
+                if (item != null && !item.HasTag(GameTags.Fertilizer))
+                    storage.Drop(item, true);
+            }
         }
 
         private bool Craft(float dt)

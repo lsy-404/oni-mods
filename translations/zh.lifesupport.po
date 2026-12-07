@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.NAME"
+msgid ""
+msgstr "<link=\"RANCHPLUSLIFESUPPORT\">生命特征维持仪</link>"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.DESC"
+msgid ""
+msgstr "让附近的植物、小动物和复制人在极端温度下存活。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.EFFECT"
+msgid ""
+msgstr "范围内的植物、小动物和复制人不会受到致命的温度伤害；小动物和复制人会缓慢恢复生命值。体温超出舒适范围（宜居范围两侧各收窄一段）的对象会被缓慢调回，热量转入或取自流经的液体（优先）或气体。空间模式覆盖整个房间而非半径范围，功耗更高。"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STATUS"
+msgid ""
+msgstr "维持中 {0}（{1}），热量 {2}"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP"
+msgid ""
+msgstr "范围内的对象不会受到致命温度伤害。功耗随维持对象数量增加。"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_NONE"
+msgid ""
+msgstr "空闲"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_LIQUID"
+msgid ""
+msgstr "经由液体"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_GAS"
+msgid ""
+msgstr "经由气体"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.NO_FLUID"
+msgid ""
+msgstr "没有流动的流体"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.NO_FLUID_TOOLTIP"
+msgid ""
+msgstr "有对象超出舒适范围，但没有液体或气体流经，无法调节其体温。"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.SPACEMODE_TOOLTIP"
+msgid ""
+msgstr "维持本房间内的所有对象，而不限于半径范围。总功耗按倍率增加。"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.DESC"
+msgid ""
+msgstr "维持状态"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.ACTIVE"
+msgid ""
+msgstr "至少维持一个对象时输出绿色信号"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.INACTIVE"
+msgid ""
+msgstr "没有维持对象时输出红色信号"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_LIFESUPPORT"
+msgid ""
+msgstr "生命特征维持仪"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_RADIUS.NAME"
+msgid ""
+msgstr "维持半径（格）"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_RADIUS.TOOLTIP"
+msgid ""
+msgstr "标准模式下的作用范围。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.NAME"
+msgid ""
+msgstr "每个对象功耗 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.TOOLTIP"
+msgid ""
+msgstr "在待机惩罚之外，每个被维持对象增加的功耗。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_HEAL.NAME"
+msgid ""
+msgstr "每秒治疗量"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_HEAL.TOOLTIP"
+msgid ""
+msgstr "被维持的小动物和复制人每秒恢复的生命值。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_TEMP_RATE.NAME"
+msgid ""
+msgstr "体温调节速率 (K/s)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_TEMP_RATE.TOOLTIP"
+msgid ""
+msgstr "每个对象每秒最大的体温变化；需要有流动的流体。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_MARGIN.NAME"
+msgid ""
+msgstr "舒适余量 (K)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_MARGIN.TOOLTIP"
+msgid ""
+msgstr "宜居范围两侧各收窄该数值，作为目标体温区间。"
+

@@ -26,7 +26,7 @@ namespace RanchPlus
         public bool aquatic;
 
         [Serialize] private int gear = 4;
-        [Serialize] private bool turbo;
+        [Serialize] private bool spaceMode;
 
         [MyCmpReq] private Operational operational;
         [MyCmpReq] private EnergyConsumer energyConsumer;
@@ -48,7 +48,7 @@ namespace RanchPlus
         private Tag shownShear = Tag.Invalid;
 
         private static StatusItem arrivalStatus;
-        private static StatusItem turboStatus;
+        private static StatusItem spaceStatus;
         private static StatusItem noStableStatus;
 
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
@@ -83,15 +83,18 @@ namespace RanchPlus
                 operational.SetActive(false);
                 statusSlot.Set(selectable, inStable ? null : noStableStatus, this);
                 PlayAnim(OffAnims);
+                anim.PlaySpeedMultiplier = 1f;
+                Visuals.Apply(anim, MachineState.Off);
+                LogicOut.Send(this, false);
                 HideShearSymbol();
                 return;
             }
             wasRunning = true;
 
             int busy;
-            if (turbo)
+            if (spaceMode)
             {
-                TickTurbo(dt);
+                TickSpace(dt);
                 busy = working.Count;
             }
             else
@@ -101,15 +104,16 @@ namespace RanchPlus
             }
 
             float watts = Opt.RanchIdleWatts + WattsPerCritter * busy;
-            if (turbo)
+            if (spaceMode)
                 watts *= Opt.TurboPowerMultiplier;
             energyConsumer.BaseWattageRating = watts;
             operational.SetActive(true);
-            statusSlot.Set(selectable, turbo ? turboStatus : arrivalStatus, this);
+            statusSlot.Set(selectable, spaceMode ? spaceStatus : arrivalStatus, this);
             UpdateVisuals(busy);
+            LogicOut.Send(this, busy > 0);
         }
 
-        // Critters only qualify by job; room and reachability are checked by the station or by TickTurbo.
+        // Critters only qualify by job; room and reachability are checked by the station or by TickSpace.
         public bool JobEligible(GameObject critter)
         {
             if (critter == null || critter.HasTag(GameTags.Dead) || critter.HasTag(GameTags.Stored))
@@ -128,7 +132,7 @@ namespace RanchPlus
             return false;
         }
 
-        public bool CanArrive(GameObject critter) => !turbo && JobEligible(critter);
+        public bool CanArrive(GameObject critter) => !spaceMode && JobEligible(critter);
 
         private bool HasMilkRoom(int count) =>
             job != RanchJob.Milk || storage == null || storage.RemainingCapacity() >= MilkHeadroomKg * count;
@@ -185,13 +189,13 @@ namespace RanchPlus
                 station.TriggerRanchStationNoLongerAvailable();
         }
 
-        private void TickTurbo(float dt)
+        private void TickSpace(float dt)
         {
             CavityInfo cavity = Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(this));
 
             scratch.Clear();
             foreach (var critter in working.Keys)
-                if (!TurboEligible(critter, cavity))
+                if (!SpaceEligible(critter, cavity))
                     scratch.Add(critter);
             foreach (var critter in scratch)
                 working.Remove(critter);
@@ -201,7 +205,7 @@ namespace RanchPlus
             {
                 foreach (var critter in cavity.creatures)
                 {
-                    if (working.ContainsKey(critter) || !TurboEligible(critter, cavity))
+                    if (working.ContainsKey(critter) || !SpaceEligible(critter, cavity))
                         continue;
                     if (working.Count < gear && HasMilkRoom(working.Count + 1))
                         working.Add(critter, 0f);
@@ -228,7 +232,7 @@ namespace RanchPlus
             }
         }
 
-        private bool TurboEligible(KPrefabID critter, CavityInfo cavity) =>
+        private bool SpaceEligible(KPrefabID critter, CavityInfo cavity) =>
             critter != null && critter.GetSMI<RanchableMonitor.Instance>() != null && JobEligible(critter.gameObject)
             && Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(critter)) == cavity;
 
@@ -272,6 +276,8 @@ namespace RanchPlus
             element.Mass = mass;
             element.AddDisease(source.DiseaseIdx, source.DiseaseCount, "Shearing");
             go.SetActive(true);
+            if (storage != null && storage.RemainingCapacity() >= mass)
+                storage.Store(go, true);
         }
 
         private static void PopFx(GameObject critter, string name, float mass)
@@ -292,8 +298,14 @@ namespace RanchPlus
         private void UpdateVisuals(int busy)
         {
             PlayAnim(busy > 0 ? WorkingAnims : IdleAnims);
+            // Space mode runs visibly faster and blue; full slots show the limit colour.
+            anim.PlaySpeedMultiplier = spaceMode && busy > 0 ? 2f : 1f;
+            MachineState state = busy == 0 ? MachineState.Idle
+                : spaceMode ? (busy >= gear || (job == RanchJob.Milk && !HasMilkRoom(1)) ? MachineState.AtLimit : MachineState.SpaceMode)
+                : MachineState.Working;
+            Visuals.Apply(anim, state);
             GameObject first = null;
-            if (turbo)
+            if (spaceMode)
             {
                 foreach (var critter in working.Keys)
                 {
@@ -356,19 +368,19 @@ namespace RanchPlus
             }
         }
 
-        public string CheckboxTitleKey => "STRINGS.RANCHPLUS.RANCHER.TURBO_TITLE";
+        public string CheckboxTitleKey => "STRINGS.RANCHPLUS.SPACEMODE.TITLE";
 
-        public string CheckboxLabel => ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.TURBO_LABEL");
+        public string CheckboxLabel => ModStrings.Get("STRINGS.RANCHPLUS.SPACEMODE.LABEL");
 
-        public string CheckboxTooltip => ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.TURBO_TOOLTIP");
+        public string CheckboxTooltip => ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.SPACEMODE_TOOLTIP");
 
-        public bool GetCheckboxValue() => turbo;
+        public bool GetCheckboxValue() => spaceMode;
 
         public void SetCheckboxValue(bool active)
         {
-            if (turbo == active)
+            if (spaceMode == active)
                 return;
-            turbo = active;
+            spaceMode = active;
             working.Clear();
             ReleaseStation();
         }
@@ -400,13 +412,13 @@ namespace RanchPlus
             string tooltip = ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP");
             arrivalStatus = new StatusItem("RanchPlusRancherArrival", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_ARRIVAL"), tooltip, "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             arrivalStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoRanchMachine)data).arrived != null ? 1 : 0);
-            turboStatus = new StatusItem("RanchPlusRancherTurbo", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_TURBO"), tooltip, "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
-            turboStatus.resolveStringCallback = (str, data) =>
+            spaceStatus = new StatusItem("RanchPlusRancherSpace", ModStrings.Get("STRINGS.RANCHPLUS.RANCHER.STATUS_SPACE"), tooltip, "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
+            spaceStatus.resolveStringCallback = (str, data) =>
             {
                 var m = (AutoRanchMachine)data;
                 return string.Format(str, m.working.Count, m.gear, m.waiting);
             };
-            turboStatus.resolveTooltipCallback = (str, data) =>
+            spaceStatus.resolveTooltipCallback = (str, data) =>
             {
                 var m = (AutoRanchMachine)data;
                 var sb = new System.Text.StringBuilder(str);

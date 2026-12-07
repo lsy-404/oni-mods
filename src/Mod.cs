@@ -23,15 +23,11 @@ namespace RanchPlus
     {
         private static void Prefix()
         {
-            AddToPlan("Farm", CritterSpaceExpanderConfig.ID, "ranching", "RanchStation");
-            AddToPlan("Farm", AutoGroomerConfig.ID, "ranching", "RanchStation");
-            AddToPlan("Farm", AutoShearerConfig.ID, "ranching", "ShearingStation");
-            AddToPlan("Farm", AutoMilkerConfig.ID, "ranching", "MilkingStation");
-            AddToPlan("Farm", AutoGroomerAquaticConfig.ID, "ranchingaquatic", "UnderwaterRanchStation");
-            AddToPlan("Farm", AutoShearerAquaticConfig.ID, "ranchingaquatic", "UnderwaterShearingStation");
-            AddToPlan("Farm", AutoMilkerAquaticConfig.ID, "ranchingaquatic", "UnderwaterMilkingStation");
-            AddToPlan("Farm", AutoFertilizerConfig.ID, "farming", "FarmStation");
-            AddToPlan("Base", RoomSpaceExpanderConfig.ID, "doors", "BunkerDoor");
+            foreach (var (type, attr) in ModBuildings.All())
+            {
+                string id = (string)type.GetField("ID").GetValue(null);
+                AddToPlan(attr.Category, id, attr.Subcategory, attr.After);
+            }
         }
 
         private static void AddToPlan(string category, string id, string subcategory, string after)
@@ -44,58 +40,46 @@ namespace RanchPlus
     [HarmonyPatch(typeof(Db), nameof(Db.Initialize))]
     internal static class Db_Initialize
     {
-        private static void Postfix()
+        // Research names are read when the research tree loads inside Db.Initialize.
+        private static void Prefix()
         {
             ModStrings.Register();
-            var unlocks = ResearchTech().unlockedItemIDs;
-            unlocks.Add(CritterSpaceExpanderConfig.ID);
-            unlocks.Add(RoomSpaceExpanderConfig.ID);
-            unlocks.Add(AutoGroomerConfig.ID);
-            unlocks.Add(AutoGroomerAquaticConfig.ID);
-            unlocks.Add(AutoShearerConfig.ID);
-            unlocks.Add(AutoShearerAquaticConfig.ID);
-            unlocks.Add(AutoMilkerConfig.ID);
-            unlocks.Add(AutoMilkerAquaticConfig.ID);
-            unlocks.Add(AutoFertilizerConfig.ID);
+            foreach (var (type, attr) in ModBuildings.All())
+                if (attr.Tech == ModTech.ID)
+                    ModTech.Unlocks.Add((string)type.GetField("ID").GetValue(null));
+        }
+
+        private static void Postfix()
+        {
+            Db db = Db.Get();
+            foreach (var (type, attr) in ModBuildings.All())
+            {
+                if (attr.Tech == ModTech.ID)
+                    continue;
+                Tech tech = db.Techs.TryGet(attr.Tech) ?? db.Techs.TryGet(ModTech.ID);
+                tech?.unlockedItemIDs.Add((string)type.GetField("ID").GetValue(null));
+            }
 
             RoomRules.WrapSizeConstraints();
-            SpaceExpanderBase.CreateSharedStatusItems();
-            CritterSpaceExpander.CreateStatusItems();
-            RoomSpaceExpander.CreateStatusItems();
-            AutoRanchMachine.CreateStatusItems();
-            AutoFertilizer.CreateStatusItems();
-        }
-
-        // The research of the configured tier on the Ranching line, searching its successors first.
-        private static Tech ResearchTech()
-        {
-            Tech root = Db.Get().Techs.Get("Ranching");
-            int tier = RanchPlusOptions.Instance.TechTier;
-            Tech found = Search(root, tier, t => t.unlockedTech) ?? Search(root, tier, t => t.requiredTech);
-            if (found != null)
+            foreach (var type in typeof(RanchPlusMod).Assembly.GetTypes())
             {
-                Debug.Log($"[RanchPlus] Unlocking with research {found.Id} (tier {found.tier})");
-                return found;
+                var method = AccessTools.DeclaredMethod(type, "CreateStatusItems");
+                if (method != null && method.IsStatic)
+                    method.Invoke(null, null);
             }
-            Debug.LogWarning($"[RanchPlus] No tier {tier} research on the Ranching line, using Ranching (tier {root.tier})");
-            return root;
         }
+    }
 
-        private static Tech Search(Tech root, int tier, System.Func<Tech, List<Tech>> next)
+    internal static class ModBuildings
+    {
+        public static IEnumerable<(System.Type, ModBuildingAttribute)> All()
         {
-            var seen = new HashSet<Tech> { root };
-            var queue = new Queue<Tech>();
-            queue.Enqueue(root);
-            while (queue.Count > 0)
+            foreach (var type in typeof(RanchPlusMod).Assembly.GetTypes())
             {
-                Tech tech = queue.Dequeue();
-                if (tech.tier == tier)
-                    return tech;
-                foreach (Tech n in next(tech))
-                    if (seen.Add(n))
-                        queue.Enqueue(n);
+                var attr = (ModBuildingAttribute)System.Attribute.GetCustomAttribute(type, typeof(ModBuildingAttribute));
+                if (attr != null)
+                    yield return (type, attr);
             }
-            return null;
         }
     }
 

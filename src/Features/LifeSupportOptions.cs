@@ -1,0 +1,33 @@
+using Newtonsoft.Json;
+using PeterHan.PLib.Options;
+
+namespace RanchPlus
+{
+    public sealed partial class RanchPlusOptions
+    {
+        [Option(Prefix + "LIFE_RADIUS.NAME", Prefix + "LIFE_RADIUS.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
+        [Limit(1, 60)]
+        [JsonProperty]
+        public float LifeSupportRadius { get; set; } = 6f;
+
+        [Option(Prefix + "LIFE_WATTS.NAME", Prefix + "LIFE_WATTS.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
+        [Limit(0, 1000)]
+        [JsonProperty]
+        public float LifeSupportWattsPerEntity { get; set; } = 5f;
+
+        [Option(Prefix + "LIFE_HEAL.NAME", Prefix + "LIFE_HEAL.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
+        [Limit(0, 100)]
+        [JsonProperty]
+        public float LifeSupportHealPerSecond { get; set; } = 0.2f;
+
+        [Option(Prefix + "LIFE_TEMP_RATE.NAME", Prefix + "LIFE_TEMP_RATE.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
+        [Limit(0, 50)]
+        [JsonProperty]
+        public float LifeSupportTemperatureRate { get; set; } = 0.1f;
+
+        [Option(Prefix + "LIFE_MARGIN.NAME", Prefix + "LIFE_MARGIN.TOOLTIP", Prefix + "CAT_LIFESUPPORT")]
+        [Limit(0, 50)]
+        [JsonProperty]
+        public float LifeSupportComfortMargin { get; set; } = 5f;
+    }
+}

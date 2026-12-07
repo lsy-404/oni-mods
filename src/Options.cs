@@ -6,9 +6,9 @@ namespace RanchPlus
     [JsonObject(MemberSerialization.OptIn)]
     [ConfigFile("config.json", true, true)]
     [RestartRequired]
-    public sealed class RanchPlusOptions
+    public sealed partial class RanchPlusOptions
     {
-        private const string Prefix = "STRINGS.RANCHPLUS.OPTIONS.";
+        internal const string Prefix = "STRINGS.RANCHPLUS.OPTIONS.";
         private const string CatExpander = Prefix + "CAT_EXPANDER";
         private const string CatRancher = Prefix + "CAT_RANCHER";
         private const string CatFertilizer = Prefix + "CAT_FERTILIZER";
@@ -20,10 +20,10 @@ namespace RanchPlus
 
         public static void Load() => instance = POptions.ReadSettings<RanchPlusOptions>() ?? new RanchPlusOptions();
 
-        [Option(Prefix + "TECH_TIER.NAME", Prefix + "TECH_TIER.TOOLTIP", CatGeneral)]
-        [Limit(1, 10)]
+        [Option(Prefix + "NUCLEAR_COST.NAME", Prefix + "NUCLEAR_COST.TOOLTIP", CatGeneral)]
+        [Limit(0, 1000)]
         [JsonProperty]
-        public int TechTier { get; set; } = 4;
+        public float NuclearResearchCost { get; set; } = 20f;
 
         [Option(Prefix + "CRITTER_WATTS_PER_CELL.NAME", Prefix + "CRITTER_WATTS_PER_CELL.TOOLTIP", CatExpander)]
         [Limit(0, 100)]
@@ -94,6 +94,11 @@ namespace RanchPlus
         [Limit(100, 100000)]
         [JsonProperty]
         public float MilkStorageKg { get; set; } = 1000f;
+
+        [Option(Prefix + "SHEAR_STORAGE.NAME", Prefix + "SHEAR_STORAGE.TOOLTIP", CatRancher)]
+        [Limit(10, 100000)]
+        [JsonProperty]
+        public float ShearStorageKg { get; set; } = 200f;
 
         [Option(Prefix + "FERT_PER_DOSE.NAME", Prefix + "FERT_PER_DOSE.TOOLTIP", CatFertilizer)]
         [Limit(0.1, 100)]

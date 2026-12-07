@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace RanchPlus
 {
+    [ModBuilding("Farm", "ranching", "RanchStation")]
     public class CritterSpaceExpanderConfig : IBuildingConfig
     {
         public const string ID = "RanchPlusCritterSpaceExpander";
@@ -18,6 +19,7 @@ namespace RanchPlus
         }
     }
 
+    [ModBuilding("Base", "doors", "BunkerDoor", Tech = "RefinedObjects")]
     public class RoomSpaceExpanderConfig : IBuildingConfig
     {
         public const string ID = "RanchPlusRoomSpaceExpander";
@@ -73,6 +75,7 @@ namespace RanchPlus
             def.ExhaustKilowattsWhenActive = 0f;
             def.PowerInputOffset = PowerOffset;
             def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(LogicOffset);
+            def.LogicOutputPorts = new System.Collections.Generic.List<LogicPorts.Port> { LogicOut.Port(new CellOffset(PowerOffset.x, 1), "RANCHER") };
             def.ViewMode = OverlayModes.Rooms.ID;
             def.Floodable = false;
             def.Overheatable = false;
@@ -82,6 +85,11 @@ namespace RanchPlus
             if (Job == RanchJob.Milk)
             {
                 def.OutputConduitType = ConduitType.Liquid;
+                def.UtilityOutputOffset = new CellOffset(1, 1);
+            }
+            else if (Job == RanchJob.Shear)
+            {
+                def.OutputConduitType = ConduitType.Solid;
                 def.UtilityOutputOffset = new CellOffset(1, 1);
             }
             def.AddSearchTerms(STRINGS.SEARCH_TERMS.RANCHING);
@@ -94,10 +102,10 @@ namespace RanchPlus
             go.AddOrGet<Operational>();
             go.AddOrGet<LoopingSounds>();
             go.GetComponent<KPrefabID>().AddTag(RoomConstraints.ConstraintTags.RanchStationType);
-            if (Job == RanchJob.Milk)
+            if (Job == RanchJob.Milk || Job == RanchJob.Shear)
             {
                 Storage storage = go.AddOrGet<Storage>();
-                storage.capacityKg = RanchPlusOptions.Instance.MilkStorageKg;
+                storage.capacityKg = Job == RanchJob.Milk ? RanchPlusOptions.Instance.MilkStorageKg : RanchPlusOptions.Instance.ShearStorageKg;
                 storage.showInUI = true;
                 storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);
             }
@@ -113,6 +121,10 @@ namespace RanchPlus
                 go.AddOrGet<BuildingSubmergable>();
             if (Job == RanchJob.Shear && Aquatic)
                 go.AddOrGet<UnderwaterShearingStaion>();
+            if (Job == RanchJob.Shear || Job == RanchJob.Milk)
+                go.AddOrGet<OptionalConduitOutput>();
+            if (Job == RanchJob.Shear)
+                go.AddOrGet<SolidConduitDispenser>();
             if (Job == RanchJob.Milk)
             {
                 ConduitDispenser dispenser = go.AddOrGet<ConduitDispenser>();
@@ -167,6 +179,7 @@ namespace RanchPlus
             smi.IsNullOrStopped() ? Grid.InvalidCell : Grid.PosToCell(smi.transform.GetPosition());
     }
 
+    [ModBuilding("Farm", "ranching", "RanchStation")]
     public class AutoGroomerConfig : AutoRanchConfigBase
     {
         public const string ID = "RanchPlusAutoGroomer";
@@ -183,6 +196,7 @@ namespace RanchPlus
             smi.IsNullOrStopped() ? Grid.InvalidCell : Grid.CellRight(Grid.PosToCell(smi.transform.GetPosition()));
     }
 
+    [ModBuilding("Farm", "ranchingaquatic", "UnderwaterRanchStation")]
     public class AutoGroomerAquaticConfig : AutoRanchConfigBase
     {
         public const string ID = "RanchPlusAutoGroomerAquatic";
@@ -196,6 +210,7 @@ namespace RanchPlus
         protected override CellOffset LogicOffset => new CellOffset(1, 0);
     }
 
+    [ModBuilding("Farm", "ranching", "ShearingStation")]
     public class AutoShearerConfig : AutoRanchConfigBase
     {
         public const string ID = "RanchPlusAutoShearer";
@@ -209,6 +224,7 @@ namespace RanchPlus
         protected override CellOffset LogicOffset => new CellOffset(1, 0);
     }
 
+    [ModBuilding("Farm", "ranchingaquatic", "UnderwaterShearingStation")]
     public class AutoShearerAquaticConfig : AutoRanchConfigBase
     {
         public const string ID = "RanchPlusAutoShearerAquatic";
@@ -222,6 +238,7 @@ namespace RanchPlus
         protected override CellOffset LogicOffset => new CellOffset(1, 0);
     }
 
+    [ModBuilding("Farm", "ranching", "MilkingStation")]
     public class AutoMilkerConfig : AutoRanchConfigBase
     {
         public const string ID = "RanchPlusAutoMilker";
@@ -235,6 +252,7 @@ namespace RanchPlus
         protected override CellOffset LogicOffset => new CellOffset(1, 0);
     }
 
+    [ModBuilding("Farm", "ranchingaquatic", "UnderwaterMilkingStation")]
     public class AutoMilkerAquaticConfig : AutoRanchConfigBase
     {
         public const string ID = "RanchPlusAutoMilkerAquatic";
@@ -248,6 +266,7 @@ namespace RanchPlus
         protected override CellOffset LogicOffset => new CellOffset(1, 0);
     }
 
+    [ModBuilding("Farm", "farming", "FarmStation")]
     public class AutoFertilizerConfig : IBuildingConfig
     {
         public const string ID = "RanchPlusAutoFertilizer";
@@ -260,7 +279,10 @@ namespace RanchPlus
             def.SelfHeatKilowattsWhenActive = 0.5f;
             def.ExhaustKilowattsWhenActive = 0f;
             def.PowerInputOffset = new CellOffset(0, 0);
-            def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(new CellOffset(0, 0));
+            def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(new CellOffset(-1, 0));
+            def.LogicOutputPorts = new System.Collections.Generic.List<LogicPorts.Port> { LogicOut.Port(new CellOffset(1, 0), "FERTILIZER") };
+            def.InputConduitType = ConduitType.Solid;
+            def.UtilityInputOffset = new CellOffset(1, 0);
             def.PermittedRotations = PermittedRotations.R360;
             def.Floodable = false;
             def.Overheatable = false;
@@ -282,6 +304,10 @@ namespace RanchPlus
             delivery.capacity = RanchPlusOptions.Instance.FertilizerStorageKg;
             delivery.refillMass = RanchPlusOptions.Instance.FertilizerStorageKg * 0.2f;
             delivery.choreTypeIDHash = Db.Get().ChoreTypes.FarmFetch.IdHash;
+            SolidConduitConsumer rail = go.AddOrGet<SolidConduitConsumer>();
+            rail.storage = storage;
+            rail.capacityTag = GameTags.Fertilizer;
+            rail.capacityKG = RanchPlusOptions.Instance.FertilizerStorageKg;
         }
 
         public override void DoPostConfigureComplete(GameObject go)
