@@ -45,6 +45,10 @@ dotnet build -c Release
 
 Release 构建会用 ILRepack 把 PLib 合并进 `RanchPlus.dll`，并把它和 `mod.yaml`、`mod_info.yaml`、`translations/` 复制到 `Documents\Klei\OxygenNotIncluded\mods\Dev\RanchPlus`。游戏安装路径不同时用 `-p:GameDir=...` 指定。
 
+## AI 披露
+
+本模组使用 AI（Claude Opus 5.5）编写。
+
 ## 许可证
 
 [GPL-3.0](LICENSE)。打包进 `RanchPlus.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
@@ -55,4 +59,4 @@ Release 构建会用 ILRepack 把 PLib 合并进 `RanchPlus.dll`，并把它和 
 ./workshop/publish.ps1 -ChangeNote "更新说明"
 ```
 
-脚本会构建 Release，把模组打包成 GitHub Release 附件，再交给上传服务处理：第一次运行时创建创意工坊条目（标题、简介、预览图取自 `workshop/`），并把条目 ID 写入 `workshop/publishedfileid.txt`；之后的运行只更新内容。需要环境变量 `STEAM_UPLOADER_TOKEN`，服务地址默认为 `https://api.leisiyu.dev/workshop/steam`，可用 `-Uploader` 或 `STEAM_UPLOADER_URL` 覆盖。加 `-DryRun` 只构建和打包。
+脚本会构建 Release，把模组打包成 GitHub Release 附件，再交给上传服务处理：第一次运行时创建创意工坊条目（标题、简介、预览图取自 `workshop/`），并把条目 ID 写入 `workshop/publishedfileid.txt`；之后的运行只更新内容。需要环境变量 `STEAM_UPLOADER_TOKEN`，服务地址默认为 `https://api.leisiyu.dev/mods/steam/workshop`，可用 `-Uploader` 或 `STEAM_UPLOADER_URL` 覆盖。加 `-DryRun` 只构建和打包。

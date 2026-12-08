@@ -32,5 +32,9 @@ All pipe and rail ports are optional. Every building has automation input, and m
 
 管道和轨道接口都是可选的。所有建筑都有自动化输入，多数带状态输出。所有数值都可在模组设置中修改。
 
+[h2]AI Disclosure / AI 披露[/h2]
+This mod was written with AI (Claude Opus 5.5).
+本模组使用 AI（Claude Opus 5.5）编写。
+
 [h2]Source / 源代码[/h2]
 https://github.com/lsy-404/oni-ranch-plus
