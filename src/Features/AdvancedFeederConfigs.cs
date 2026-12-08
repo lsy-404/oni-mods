@@ -104,7 +104,7 @@ namespace RanchPlus
             def.Floodable = false;
             def.RequiresPowerInput = true;
             def.AddLogicPowerPort = false;
-            def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.RanchIdleWatts + RanchPlusOptions.Instance.FeederFridgeWatts;
+            def.EnergyConsumptionWhenActive = RanchPlusOptions.Instance.RanchIdleWatts + RanchPlusOptions.Instance.FeederCoolingWatts;
             def.SelfHeatKilowattsWhenActive = 0.125f;
             def.ExhaustKilowattsWhenActive = 0f;
             def.PowerInputOffset = new CellOffset(0, 0);

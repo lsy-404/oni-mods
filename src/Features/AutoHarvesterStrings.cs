@@ -30,7 +30,7 @@ namespace RanchPlus
             Option(add, "HARV_SOLID_TILE_WATTS", "Power per solid tile in the way (W)", "Extra power for each other solid tile between the building and the plant.");
             Option(add, "HARV_STORAGE", "Capacity (kg)", "Capacity of the refrigerated internal storage.");
             Option(add, "HARV_COOLING_WATTS", "Refrigeration power, cooling (W)", "Power consumed while stored produce is being cooled. The Refrigerator uses 120 W.");
-            Option(add, "HARV_STEADY_WATTS", "Refrigeration power, steady (W)", "Power consumed once stored produce is cold. The Refrigerator uses 20 W.");
+            Option(add, "HARV_STEADY_WATTS", "Refrigeration power, steady (W)", "Power consumed once stored produce is cold or storage is empty. The Refrigerator uses 20 W.");
         }
 
         private static void Option(System.Action<string, string> add, string key, string name, string tooltip)

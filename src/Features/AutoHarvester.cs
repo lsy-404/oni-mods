@@ -114,7 +114,7 @@ namespace RanchPlus
             if (storage.items.Count == 0)
             {
                 cooling = false;
-                return 0f;
+                return Opt.HarvesterSteadyWatts;
             }
             refreshTimer += dt;
             if (refreshTimer >= RefreshInterval)

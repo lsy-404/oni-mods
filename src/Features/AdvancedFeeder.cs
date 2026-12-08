@@ -12,6 +12,9 @@ namespace RanchPlus
         private const float FridgeTemperature = 274.15f;
         private const float FridgeHeatCapacity = 400f;
         private const float FridgeConductivity = 1000f;
+        private const float StartCoolingBuffer = 2f;
+        private const float StopCoolingBuffer = 0.1f;
+        private const float CoolingHeatKW = 0.375f;
         private const float RefreshInterval = 4f;
 
         [MyCmpReq] private Operational operational;
@@ -23,13 +26,16 @@ namespace RanchPlus
         private readonly List<SimulatedTemperatureAdjuster> adjusters = new List<SimulatedTemperatureAdjuster>();
         private readonly List<Storage> allStorages = new List<Storage>();
         private readonly List<UnityEngine.GameObject> rejected = new List<UnityEngine.GameObject>();
+        private HandleVector<int>.Handle structureTemperature;
         private float sinceRefresh;
+        private bool cooling;
         private bool lowSent;
         private bool lowKnown;
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
+            structureTemperature = GameComps.StructureTemperatures.GetHandle(gameObject);
             GetComponents(allStorages);
             foreach (Storage s in allStorages)
                 adjusters.Add(new SimulatedTemperatureAdjuster(FridgeTemperature, FridgeHeatCapacity, FridgeConductivity, s) { CoolingOnly = true });
@@ -47,7 +53,7 @@ namespace RanchPlus
         public void Sim200ms(float dt)
         {
             bool on = operational.IsOperational;
-            float watts = Opt.RanchIdleWatts + (on ? Opt.FeederFridgeWatts : 0f);
+            float watts = Opt.RanchIdleWatts + (on ? Refrigerate(dt) : 0f);
             if (energyConsumer.BaseWattageRating != watts)
                 energyConsumer.BaseWattageRating = watts;
             operational.SetActive(on);
@@ -65,6 +71,25 @@ namespace RanchPlus
 
             MachineState state = !on ? MachineState.Off : storage.IsFull() ? MachineState.AtLimit : MachineState.Working;
             Visuals.Apply(anim, state);
+        }
+
+        // Like the Refrigerator: full power while any food is warm, energy saver once all of it is cold.
+        private float Refrigerate(float dt)
+        {
+            cooling = cooling ? AnyFoodAbove(StopCoolingBuffer) : AnyFoodAbove(StartCoolingBuffer);
+            if (!cooling)
+                return Opt.FeederSteadyWatts;
+            GameComps.StructureTemperatures.ProduceEnergy(structureTemperature, CoolingHeatKW * dt, STRINGS.BUILDING.STATUSITEMS.OPERATINGENERGY.FOOD_TRANSFER, dt);
+            return Opt.FeederCoolingWatts;
+        }
+
+        private bool AnyFoodAbove(float buffer)
+        {
+            foreach (Storage s in allStorages)
+                foreach (var item in s.items)
+                    if (item != null && item.TryGetComponent(out PrimaryElement element) && element.Temperature >= FridgeTemperature + buffer)
+                        return true;
+            return false;
         }
 
         // The rail consumer ignores the storage filter, and a feeder storage cannot be emptied by hand.

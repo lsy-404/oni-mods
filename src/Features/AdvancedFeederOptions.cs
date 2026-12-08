@@ -21,10 +21,15 @@ namespace RanchPlus
         [JsonProperty]
         public float FishFeederStorageKg { get; set; } = 200f;
 
-        [Option(Prefix + "FEEDER_FRIDGE_WATTS.NAME", Prefix + "FEEDER_FRIDGE_WATTS.TOOLTIP", CatFeeder, Format = "F0")]
+        [Option(Prefix + "FEEDER_COOLING_WATTS.NAME", Prefix + "FEEDER_COOLING_WATTS.TOOLTIP", CatFeeder, Format = "F0")]
         [Limit(0, 1000)]
         [JsonProperty]
-        public float FeederFridgeWatts { get; set; } = 120f;
+        public float FeederCoolingWatts { get; set; } = 120f;
+
+        [Option(Prefix + "FEEDER_STEADY_WATTS.NAME", Prefix + "FEEDER_STEADY_WATTS.TOOLTIP", CatFeeder, Format = "F0")]
+        [Limit(0, 1000)]
+        [JsonProperty]
+        public float FeederSteadyWatts { get; set; } = 20f;
 
         [Option(Prefix + "FEEDER_LOW_PERCENT.NAME", Prefix + "FEEDER_LOW_PERCENT.TOOLTIP", CatFeeder)]
         [Limit(1, 100)]

@@ -101,7 +101,7 @@ msgstr "冷藏功耗，保温中 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEADY_WATTS.TOOLTIP"
 msgid ""
-msgstr "储存的农产品已冷却后消耗的电力。冰箱为 20 W。"
+msgstr "储存的农产品已冷却或储存为空时消耗的电力。冰箱为 20 W。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEP_WATTS.NAME"
 msgid ""

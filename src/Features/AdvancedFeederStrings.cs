@@ -20,7 +20,8 @@ namespace RanchPlus
             Option(add, "FEEDER_PRESERVE", "Food never spoils", "Stored food does not rot. When off, it spoils as usual unless kept cold by refrigeration.");
             Option(add, "FEEDER_CRITTER_STORAGE", "Critter feeder capacity (kg)", "Food capacity of the Advanced Critter Feeder.");
             Option(add, "FEEDER_FISH_STORAGE", "Fish feeder capacity (kg)", "Food capacity of the Advanced Fish Feeder.");
-            Option(add, "FEEDER_FRIDGE_WATTS", "Refrigeration power (W)", "Power consumed for refrigeration while enabled, in addition to standby power. The Refrigerator uses 120 W.");
+            Option(add, "FEEDER_COOLING_WATTS", "Refrigeration power, cooling (W)", "Power consumed while stored food is being cooled, in addition to standby power. The Refrigerator uses 120 W.");
+            Option(add, "FEEDER_STEADY_WATTS", "Refrigeration power, steady (W)", "Power consumed once stored food is cold or the feeder is empty, in addition to standby power. The Refrigerator uses 20 W.");
             Option(add, "FEEDER_LOW_PERCENT", "Food low threshold (%)", "The automation output turns on when stored food falls below this share of the capacity.");
         }
 

@@ -59,13 +59,21 @@ msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FISH_STORAGE.TOOLTIP"
 msgid ""
 msgstr "高级喂鱼器的食物容量。"
 
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FRIDGE_WATTS.NAME"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_COOLING_WATTS.NAME"
 msgid ""
-msgstr "冷藏功耗 (W)"
+msgstr "冷藏功耗，降温中 (W)"
 
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_FRIDGE_WATTS.TOOLTIP"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_COOLING_WATTS.TOOLTIP"
 msgid ""
-msgstr "启用时用于冷藏的电力，另计待机功耗。冰箱为 120 W。"
+msgstr "正在冷却储存的食物时消耗的电力，另计待机功耗。冰箱为 120 W。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_STEADY_WATTS.NAME"
+msgid ""
+msgstr "冷藏功耗，节能 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_STEADY_WATTS.TOOLTIP"
+msgid ""
+msgstr "储存的食物已冷却或喂食器为空时消耗的电力，另计待机功耗。冰箱为 20 W。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_LOW_PERCENT.NAME"
 msgid ""
