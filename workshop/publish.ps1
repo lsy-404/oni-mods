@@ -50,7 +50,7 @@ if ($id) {
     $form.title = (Get-Content (Join-Path $PSScriptRoot "english/title.txt") -Raw -Encoding UTF8).Trim()
     $form.description = Get-Content (Join-Path $PSScriptRoot "english/description.txt") -Raw -Encoding UTF8
     $form.visibility = "0"
-    $form.preview = Get-Item (Join-Path $PSScriptRoot "preview.png")
+    $form.preview = Get-Item (Join-Path $PSScriptRoot "preview.jpg")
 }
 
 $response = Invoke-RestMethod -Method Post -Uri "$($Uploader.TrimEnd('/'))/$endpoint" `
@@ -73,3 +73,8 @@ foreach ($dir in Get-ChildItem $PSScriptRoot -Directory) {
     Invoke-RestMethod -Method Post -Uri "$($Uploader.TrimEnd('/'))/text" `
         -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } -Form $text -TimeoutSec 600 | ConvertTo-Json
 }
+
+# Tags drive the Workshop category and the DLC compatibility list on the item page.
+$tags = @(Get-Content (Join-Path $PSScriptRoot "tags.txt") -Encoding UTF8 | Where-Object { $_.Trim() })
+Invoke-RestMethod -Method Put -Uri "$($Uploader.TrimEnd('/'))/tags/$itemId" `
+    -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } -Form @{ appid = $appId; tags = $tags } -TimeoutSec 600 | ConvertTo-Json -Compress
