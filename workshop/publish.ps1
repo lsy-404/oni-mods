@@ -37,8 +37,11 @@ if ($LASTEXITCODE -eq 0) {
 if ($LASTEXITCODE -ne 0) { throw "GitHub release failed" }
 
 function Invoke-Workshop([hashtable]$Fields) {
-    Invoke-RestMethod -Method Post -Uri $Uploader -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } `
+    $response = Invoke-RestMethod -Method Post -Uri $Uploader -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } `
         -Form $Fields -TimeoutSec 1200
+    # The body's code is 200 only when Steam accepted the operation; otherwise it is Steam's EResult.
+    if ($response.code -ne 200) { throw "$($Fields.action) failed: Steam code $($response.code), $($response.message)" }
+    $response
 }
 
 $nwo = gh repo view --json nameWithOwner --jq .nameWithOwner
