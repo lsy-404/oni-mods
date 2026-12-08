@@ -131,11 +131,6 @@ namespace RanchPlus
         [JsonProperty]
         public float OperateWorkTime { get; set; } = 15f;
 
-        [Option(Prefix + "FERT_BONUS_CYCLES.NAME", Prefix + "FERT_BONUS_CYCLES.TOOLTIP", CatFertilizer)]
-        [Limit(0.1, 10)]
-        [JsonProperty]
-        public float OperatorBonusCycles { get; set; } = 1f;
-
         [Option(Prefix + "FERT_STORAGE.NAME", Prefix + "FERT_STORAGE.TOOLTIP", CatFertilizer)]
         [Limit(10, 10000)]
         [JsonProperty]

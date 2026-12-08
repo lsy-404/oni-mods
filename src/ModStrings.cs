@@ -123,7 +123,7 @@ namespace RanchPlus
                 "An auto fertilizer's range can be viewed at any time by selecting the building.",
                 "Produces " + Link("Micronutrient Fertilizer", "FARMSTATIONTOOLS") + " from " + Link("Fertilizer", "FERTILIZER") + " and applies it to " + Link("Plants", "PLANTS") + " in range to increase their growth rate.\n\n"
                 + "Reaches through walls. " + power + " use rises with distance and with every tile in the way.\n\n"
-                + "A Duplicant with the " + Link("Crop Tending", "FARMING2") + " skill can operate it once to grant an operator bonus for a while, equal to half their Machinery plus half their Agriculture, rounded down. Each dose applied during that time counts as a tend with that much extra Agriculture.\n\n"
+                + "A Duplicant with the " + Link("Crop Tending", "FARMING2") + " skill can operate it once to grant an operator bonus equal to half their Machinery plus half their Agriculture, rounded down. Like an Engie's Tune-Up, the bonus lasts longer the higher the operator's Machinery. Each dose applied during that time counts as a tend with that much extra Agriculture.\n\n"
                 + "Accepts " + Link("Fertilizer", "FERTILIZER") + " and " + Link("Micronutrient Fertilizer", "FARMSTATIONTOOLS") + " by " + Link("Conveyor Rail", "SOLIDCONDUIT") + ".");
 
         }
@@ -196,7 +196,6 @@ namespace RanchPlus
             Option("FERT_TEND_TIME", "Tending time (s)", "Time needed to tend one plant.");
             Option("FERT_MAX_DOSES", "Stored doses", "Doses of Micronutrient Fertilizer kept ready.");
             Option("FERT_OPERATE_TIME", "Operation time (s)", "Base time a Duplicant needs to operate the building. Faster with higher Agriculture.");
-            Option("FERT_BONUS_CYCLES", "Operator bonus duration (cycles)", "How long the operator bonus lasts after one operation.");
             Option("FERT_STORAGE", "Fertilizer capacity (kg)", "Fertilizer storage capacity.");
             Option("FERT_RANGE", "Range (tiles)", "Reach in every direction. A range of 10 covers a 21x21 area.");
             Option("FERT_BASE_WATTS", "Base tending power (W)", "Tending power within the base distance.");

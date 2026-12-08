@@ -9,7 +9,7 @@ msgstr "选中建筑即可随时查看自动施肥机的范围。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.EFFECT"
 msgid ""
-msgstr "用<link=\"FERTILIZER\">肥料</link>生产<link=\"FARMSTATIONTOOLS\">微肥</link>，并施用于范围内的<link=\"PLANTS\">植物</link>以提升其生长速度。\n\n可穿透墙体。距离越远、途经的砖块越多，<link=\"POWER\">电力</link>消耗越高。\n\n具有<link=\"FARMING2\">作物照料</link>技能的复制人操作一次后，它会在一段时间内获得操作者加成，加成为操作者机械属性的一半加农业属性的一半，向下取整。期间施用的每份微肥都按农业属性额外增加该数值计算。\n\n可通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收<link=\"FERTILIZER\">肥料</link>和<link=\"FARMSTATIONTOOLS\">微肥</link>。"
+msgstr "用<link=\"FERTILIZER\">肥料</link>生产<link=\"FARMSTATIONTOOLS\">微肥</link>，并施用于范围内的<link=\"PLANTS\">植物</link>以提升其生长速度。\n\n可穿透墙体。距离越远、途经的砖块越多，<link=\"POWER\">电力</link>消耗越高。\n\n具有<link=\"FARMING2\">作物照料</link>技能的复制人操作一次后，它会获得操作者加成，加成为操作者机械属性的一半加农业属性的一半，向下取整。与工程师的调校相同，操作者的机械属性越高，加成持续越久。期间施用的每份微肥都按农业属性额外增加该数值计算。\n\n可通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收<link=\"FERTILIZER\">肥料</link>和<link=\"FARMSTATIONTOOLS\">微肥</link>。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.NAME"
 msgid ""
@@ -234,14 +234,6 @@ msgstr "基础照料功耗 (W)"
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BASE_WATTS.TOOLTIP"
 msgid ""
 msgstr "基础距离内的照料功耗。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BONUS_CYCLES.NAME"
-msgid ""
-msgstr "操作者加成持续时间 (周期)"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BONUS_CYCLES.TOOLTIP"
-msgid ""
-msgstr "操作一次后加成持续的时间。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_CRAFT_TIME.NAME"
 msgid ""

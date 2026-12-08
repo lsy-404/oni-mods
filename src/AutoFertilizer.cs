@@ -271,10 +271,10 @@ namespace RanchPlus
             chore?.Cancel("Auto Fertilizer operator not needed");
         }
 
-        public void ApplyOperatorBonus(int bonus)
+        public void ApplyOperatorBonus(int bonus, float duration)
         {
             operatorBonus = bonus;
-            bonusRemaining = Opt.OperatorBonusCycles * Constants.SECONDS_PER_CYCLE;
+            bonusRemaining = duration;
             bonusSlot.Set(selectable, BonusActive ? bonusStatus : null, this);
         }
 

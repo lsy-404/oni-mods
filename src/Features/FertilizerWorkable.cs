@@ -15,6 +15,15 @@ namespace RanchPlus
             return Mathf.Max(0, Mathf.FloorToInt(machinery / 2f + agriculture / 2f));
         }
 
+        // Vanilla Engie's Tune-Up duration: base effect duration scaled by the operator's Machinery.
+        public static float DurationFrom(WorkerBase worker)
+        {
+            float machinery = worker.GetAttributes().Get(Db.Get().Attributes.Machinery).GetTotalValue();
+            return Db.Get().effects.Get("PowerTinker").duration * (1f + machinery * MachineryDurationMultiplier);
+        }
+
+        private const float MachineryDurationMultiplier = 0.025f;
+
         protected override void OnPrefabInit()
         {
             base.OnPrefabInit();
@@ -31,7 +40,7 @@ namespace RanchPlus
         protected override void OnCompleteWork(WorkerBase worker)
         {
             base.OnCompleteWork(worker);
-            GetComponent<AutoFertilizer>().ApplyOperatorBonus(BonusFrom(worker));
+            GetComponent<AutoFertilizer>().ApplyOperatorBonus(BonusFrom(worker), DurationFrom(worker));
         }
     }
 }
