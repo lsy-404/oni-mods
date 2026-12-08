@@ -51,8 +51,17 @@ Release 构建会用 ILRepack 把 PLib 合并进 `RanchPlus.dll`，并把它和 
 
 ## 发布到 Steam 创意工坊
 
+首次发布用 SteamCMD 创建条目（按提示输入密码和 Steam 令牌），条目 ID 会写入 `workshop/publishedfileid.txt`：
+
 ```powershell
-./workshop/upload.ps1 -SteamUser <Steam 用户名> -ChangeNote "更新说明"
+./workshop/upload.ps1 -SteamUser <Steam 用户名> -ChangeNote "首次发布"
 ```
 
-脚本会构建 Release、只暂存要发布的文件，再用 SteamCMD 上传（首次运行时按提示输入密码和 Steam 令牌）。首次上传会创建条目并把 ID 写入 `workshop/publishedfileid.txt`，之后只更新内容和更新说明。加 `-DryRun` 只生成配置不上传。
+之后的更新走上传服务：脚本构建 Release、打包成 GitHub Release 附件，再让服务从该地址拉取并更新条目。需要环境变量 `STEAM_UPLOADER_TOKEN`，服务地址可用 `-Uploader` 或 `STEAM_UPLOADER_URL` 覆盖。
+
+```powershell
+./workshop/publish.ps1 -ChangeNote "更新说明"
+```
+
+两个脚本都支持 `-DryRun`，只构建和打包，不上传。
+
