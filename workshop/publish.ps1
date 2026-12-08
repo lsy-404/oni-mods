@@ -47,8 +47,8 @@ if ($id) {
     $form.publishedfileid = $id
 } else {
     $endpoint = "create"
-    $form.title = (Get-Content (Join-Path $PSScriptRoot "title.txt") -Raw -Encoding UTF8).Trim()
-    $form.description = Get-Content (Join-Path $PSScriptRoot "description.txt") -Raw -Encoding UTF8
+    $form.title = (Get-Content (Join-Path $PSScriptRoot "english/title.txt") -Raw -Encoding UTF8).Trim()
+    $form.description = Get-Content (Join-Path $PSScriptRoot "english/description.txt") -Raw -Encoding UTF8
     $form.visibility = "0"
     $form.preview = Get-Item (Join-Path $PSScriptRoot "preview.png")
 }
