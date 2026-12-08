@@ -1,6 +1,6 @@
 param(
     [string]$ChangeNote = "",
-    [string]$Uploader = $(if ($env:STEAM_UPLOADER_URL) { $env:STEAM_UPLOADER_URL } else { "https://steam.leisiyu.dev" }),
+    [string]$Uploader = $(if ($env:STEAM_UPLOADER_URL) { $env:STEAM_UPLOADER_URL } else { "https://api.leisiyu.dev/workshop/steam" }),
     [switch]$DryRun
 )
 $ErrorActionPreference = "Stop"
@@ -43,10 +43,10 @@ $form = @{
     changenote = $(if ($ChangeNote) { $ChangeNote } else { $tag })
 }
 if ($id) {
-    $endpoint = "workshop/upload"
+    $endpoint = "upload"
     $form.publishedfileid = $id
 } else {
-    $endpoint = "workshop/create"
+    $endpoint = "create"
     $form.title = (Get-Content (Join-Path $PSScriptRoot "title.txt") -Raw -Encoding UTF8).Trim()
     $form.description = Get-Content (Join-Path $PSScriptRoot "description.txt") -Raw -Encoding UTF8
     $form.visibility = "0"
