@@ -1,6 +1,6 @@
 param(
     [string]$ChangeNote = "",
-    [string]$Uploader = $(if ($env:STEAM_UPLOADER_URL) { $env:STEAM_UPLOADER_URL } else { "https://api.leisiyu.dev/workshop/steam" }),
+    [string]$Uploader = $(if ($env:STEAM_UPLOADER_URL) { $env:STEAM_UPLOADER_URL } else { "https://api.leisiyu.dev/mods/steam/workshop" }),
     [switch]$DryRun
 )
 $ErrorActionPreference = "Stop"
