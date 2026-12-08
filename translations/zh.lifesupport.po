@@ -111,3 +111,10 @@ msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.TOOLTIP"
 msgid ""
 msgstr "每个被维持对象消耗的电力，另计待机功耗。"
 
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_PREVENT_LETHAL.NAME"
+msgid ""
+msgstr "免受致命温度伤害"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_PREVENT_LETHAL.TOOLTIP"
+msgid ""
+msgstr "维持范围内的植物、小动物和复制人不受致命温度伤害。"

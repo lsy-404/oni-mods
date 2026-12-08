@@ -479,3 +479,66 @@ msgctxt "STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.NAME"
 msgid ""
 msgstr "<link=\"RANCHPLUSAUTOMATION\">自动化养殖</link>"
 
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_BUILDINGS"
+msgid ""
+msgstr "建筑"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_BUILDING.TOOLTIP"
+msgid ""
+msgstr "取消勾选后，该建筑不再出现在建造菜单和研究中。已建好的建筑继续工作。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_CRITTER_EXPANDER.NAME"
+msgid ""
+msgstr "畜牧空间仪"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_ROOM_EXPANDER.NAME"
+msgid ""
+msgstr "弹性空间仪"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_GROOMER.NAME"
+msgid ""
+msgstr "自动梳理站"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_GROOMER_AQUATIC.NAME"
+msgid ""
+msgstr "自动水生梳理站"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_SHEARER.NAME"
+msgid ""
+msgstr "自动修剪站"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_SHEARER_AQUATIC.NAME"
+msgid ""
+msgstr "自动水生修剪站"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_MILKER.NAME"
+msgid ""
+msgstr "自动挤奶站"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_MILKER_AQUATIC.NAME"
+msgid ""
+msgstr "自动水生挤奶站"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_FERTILIZER.NAME"
+msgid ""
+msgstr "自动施肥机"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_CRITTER_FEEDER.NAME"
+msgid ""
+msgstr "高级小动物喂食器"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_FISH_FEEDER.NAME"
+msgid ""
+msgstr "高级喂鱼器"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_INCUBATOR.NAME"
+msgid ""
+msgstr "高级孵化器"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_HARVESTER.NAME"
+msgid ""
+msgstr "自动收获机"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.ENABLE_LIFESUPPORT.NAME"
+msgid ""
+msgstr "生命特征维持仪"

@@ -126,12 +126,10 @@ namespace RanchPlus
             storage.showDescriptor = true;
             storage.allowItemRemoval = false;
             storage.allowSettingOnlyFetchMarkedItems = false;
-            storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>
-            {
-                Storage.StoredItemModifier.Hide,
-                Storage.StoredItemModifier.Seal,
-                Storage.StoredItemModifier.Preserve,
-            });
+            var modifiers = new List<Storage.StoredItemModifier> { Storage.StoredItemModifier.Hide, Storage.StoredItemModifier.Seal };
+            if (RanchPlusOptions.Instance.FeederPreserve)
+                modifiers.Add(Storage.StoredItemModifier.Preserve);
+            storage.SetDefaultStoredItemModifiers(modifiers);
             if (main)
             {
                 storage.showCapacityStatusItem = true;

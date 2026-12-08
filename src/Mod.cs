@@ -23,7 +23,7 @@ namespace RanchPlus
     {
         private static void Prefix()
         {
-            foreach (var (type, attr) in ModBuildings.All())
+            foreach (var (type, attr) in ModBuildings.Enabled())
             {
                 string id = (string)type.GetField("ID").GetValue(null);
                 AddToPlan(attr.Category, id, attr.Subcategory, attr.After);
@@ -44,7 +44,7 @@ namespace RanchPlus
         private static void Prefix()
         {
             ModStrings.Register();
-            foreach (var (type, attr) in ModBuildings.All())
+            foreach (var (type, attr) in ModBuildings.Enabled())
                 if (attr.Tech == ModTech.ID)
                     ModTech.Unlocks.Add((string)type.GetField("ID").GetValue(null));
         }
@@ -52,7 +52,7 @@ namespace RanchPlus
         private static void Postfix()
         {
             Db db = Db.Get();
-            foreach (var (type, attr) in ModBuildings.All())
+            foreach (var (type, attr) in ModBuildings.Enabled())
             {
                 if (attr.Tech == ModTech.ID)
                     continue;
@@ -72,6 +72,13 @@ namespace RanchPlus
 
     internal static class ModBuildings
     {
+        public static IEnumerable<(System.Type, ModBuildingAttribute)> Enabled()
+        {
+            foreach (var (type, attr) in All())
+                if (RanchPlusOptions.Instance.IsBuildingEnabled((string)type.GetField("ID").GetValue(null)))
+                    yield return (type, attr);
+        }
+
         public static IEnumerable<(System.Type, ModBuildingAttribute)> All()
         {
             foreach (var type in typeof(RanchPlusMod).Assembly.GetTypes())

@@ -7,18 +7,22 @@ namespace RanchPlus
     {
         private const string CatFeeder = Prefix + "CAT_FEEDER";
 
-        [Option(Prefix + "FEEDER_CRITTER_STORAGE.NAME", Prefix + "FEEDER_CRITTER_STORAGE.TOOLTIP", CatFeeder)]
-        [Limit(100, 100000)]
+        [Option(Prefix + "FEEDER_PRESERVE.NAME", Prefix + "FEEDER_PRESERVE.TOOLTIP", CatFeeder)]
+        [JsonProperty]
+        public bool FeederPreserve { get; set; } = true;
+
+        [Option(Prefix + "FEEDER_CRITTER_STORAGE.NAME", Prefix + "FEEDER_CRITTER_STORAGE.TOOLTIP", CatFeeder, Format = "F0")]
+        [Limit(100, 10000)]
         [JsonProperty]
         public float CritterFeederStorageKg { get; set; } = 2000f;
 
-        [Option(Prefix + "FEEDER_FISH_STORAGE.NAME", Prefix + "FEEDER_FISH_STORAGE.TOOLTIP", CatFeeder)]
-        [Limit(50, 100000)]
+        [Option(Prefix + "FEEDER_FISH_STORAGE.NAME", Prefix + "FEEDER_FISH_STORAGE.TOOLTIP", CatFeeder, Format = "F0")]
+        [Limit(50, 2000)]
         [JsonProperty]
         public float FishFeederStorageKg { get; set; } = 200f;
 
-        [Option(Prefix + "FEEDER_FRIDGE_WATTS.NAME", Prefix + "FEEDER_FRIDGE_WATTS.TOOLTIP", CatFeeder)]
-        [Limit(0, 10000)]
+        [Option(Prefix + "FEEDER_FRIDGE_WATTS.NAME", Prefix + "FEEDER_FRIDGE_WATTS.TOOLTIP", CatFeeder, Format = "F0")]
+        [Limit(0, 1000)]
         [JsonProperty]
         public float FeederFridgeWatts { get; set; } = 120f;
 

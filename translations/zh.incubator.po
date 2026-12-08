@@ -99,3 +99,26 @@ msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.TOOLTIP"
 msgid ""
 msgstr "每枚正在孵化的蛋消耗的电力，另计待机功耗。孵化器为 240 W。"
 
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_LULLABY.NAME"
+msgid ""
+msgstr "永久摇篮曲"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_LULLABY.TOOLTIP"
+msgid ""
+msgstr "孵化中的蛋始终带有摇篮曲效果，如同复制人为它们唱过歌。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STASIS.NAME"
+msgid ""
+msgstr "等待中的蛋不掉活性"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STASIS.TOOLTIP"
+msgid ""
+msgstr "等待空闲孵化位的蛋不会损失活性。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_HIDE_EGGS.NAME"
+msgid ""
+msgstr "对小动物隐藏储存的蛋"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_HIDE_EGGS.TOOLTIP"
+msgid ""
+msgstr "储存的蛋不计入小动物空间，也不会被成年小动物守护。"

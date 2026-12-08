@@ -75,3 +75,10 @@ msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_LOW_PERCENT.TOOLTIP"
 msgid ""
 msgstr "储存的食物低于容量的这一比例时，自动化输出开启。"
 
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_PRESERVE.NAME"
+msgid ""
+msgstr "食物不腐坏"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FEEDER_PRESERVE.TOOLTIP"
+msgid ""
+msgstr "储存的食物不会腐烂。关闭后照常腐坏，除非通电冷藏。"

@@ -167,6 +167,22 @@ namespace RanchPlus
         private static void DefineOptions()
         {
             Add("STRINGS.RANCHPLUS.OPTIONS.CAT_GENERAL", "General");
+            Add("STRINGS.RANCHPLUS.OPTIONS.CAT_BUILDINGS", "Buildings");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_BUILDING.TOOLTIP", "Uncheck to remove this building from the build menu and research. Buildings already placed keep working.");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_CRITTER_EXPANDER.NAME", "Ranch Space Instrument");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_ROOM_EXPANDER.NAME", "Elastic Space Instrument");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_GROOMER.NAME", "Auto Grooming Station");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_GROOMER_AQUATIC.NAME", "Auto Aquatic Grooming Station");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_SHEARER.NAME", "Auto Shearing Station");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_SHEARER_AQUATIC.NAME", "Auto Aquatic Shearing Station");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_MILKER.NAME", "Auto Milking Station");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_MILKER_AQUATIC.NAME", "Auto Aquatic Milking Station");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_FERTILIZER.NAME", "Auto Fertilizer");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_CRITTER_FEEDER.NAME", "Advanced Critter Feeder");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_FISH_FEEDER.NAME", "Advanced Fish Feeder");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_INCUBATOR.NAME", "Advanced Incubator");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_HARVESTER.NAME", "Auto Harvester");
+            Add("STRINGS.RANCHPLUS.OPTIONS.ENABLE_LIFESUPPORT.NAME", "Vital Signs Sustainer");
             Add("STRINGS.RANCHPLUS.OPTIONS.CAT_EXPANDER", "Space Instruments");
             Add("STRINGS.RANCHPLUS.OPTIONS.CAT_RANCHER", "Auto Ranching Stations");
             Add("STRINGS.RANCHPLUS.OPTIONS.CAT_FERTILIZER", "Auto Fertilizer");

@@ -28,6 +28,9 @@ namespace RanchPlus
             ModStrings.Logic(add, "INCUBATOR", "Slot Available", "while at least one incubation slot is free");
 
             add("STRINGS.RANCHPLUS.OPTIONS.CAT_INCUBATOR", "Advanced Incubator");
+            Option(add, "INCUBATOR_LULLABY", "Permanent lullaby", "Incubating eggs always have the lullaby effect, as if a Duplicant had sung to them.");
+            Option(add, "INCUBATOR_STASIS", "Waiting eggs keep viability", "Eggs waiting for a free incubation slot lose no viability.");
+            Option(add, "INCUBATOR_HIDE_EGGS", "Hide stored eggs from critters", "Stored eggs do not count toward critter space and are not guarded by adult critters.");
             Option(add, "INCUBATOR_MAX_EGGS", "Incubation slots", "Maximum value of the Eggs Incubated at Once slider.");
             Option(add, "INCUBATOR_STORAGE", "Egg capacity (kg)", "Egg storage of the Advanced Incubator, including eggs waiting for a slot.");
             Option(add, "INCUBATOR_WATTS_PER_EGG", "Power per egg (W)", "Power consumed for each egg being incubated, in addition to standby power. The Incubator uses 240 W.");

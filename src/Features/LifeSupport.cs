@@ -11,7 +11,8 @@ namespace RanchPlus
     {
         private static readonly Dictionary<GameObject, int> Counts = new Dictionary<GameObject, int>(IdentityComparer<GameObject>.Instance);
 
-        public static bool IsProtected(GameObject go) => go != null && Counts.ContainsKey(go);
+        public static bool IsProtected(GameObject go) =>
+            RanchPlusOptions.Instance.LifeSupportPreventLethal && go != null && Counts.ContainsKey(go);
 
         public static void Add(GameObject go)
         {

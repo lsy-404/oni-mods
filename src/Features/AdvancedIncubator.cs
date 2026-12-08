@@ -57,6 +57,9 @@ namespace RanchPlus
         public static bool Holds(KPrefabID egg) =>
             egg != null && egg.transform.parent != null && egg.transform.parent.TryGetComponent(out AdvancedIncubator _);
 
+        // Held eggs are left out of critter space and egg guarding unless that option is off.
+        public static bool HidesFromCritters(KPrefabID egg) => RanchPlusOptions.Instance.IncubatorHideEggs && Holds(egg);
+
         protected override void OnSpawn()
         {
             base.OnSpawn();
@@ -98,7 +101,7 @@ namespace RanchPlus
                 if (smi.incubation.value < max)
                     incubating++;
                 // Replaces the duplicant song chore of the original incubator.
-                if (on && !smi.HasSongBuff())
+                if (on && RanchPlusOptions.Instance.IncubatorLullaby && !smi.HasSongBuff())
                     smi.ApplySongBuff();
             }
             averageProgress = active.Count > 0 ? progressSum / active.Count : 0f;
@@ -193,6 +196,7 @@ namespace RanchPlus
         {
             if (egg == null || !egg.TryGetComponent(out Effects effects))
                 return;
+            on &= RanchPlusOptions.Instance.IncubatorStasis;
             bool has = effects.HasEffect(stasisEffect.Id);
             if (on && !has)
                 effects.Add(stasisEffect, false);

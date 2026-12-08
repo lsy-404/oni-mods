@@ -26,6 +26,7 @@ namespace RanchPlus
             ModStrings.Logic(add, "LIFESUPPORT", "Sustaining/Idle", "while sustaining at least one entity");
 
             add("STRINGS.RANCHPLUS.OPTIONS.CAT_LIFESUPPORT", "Vital Signs Sustainer");
+            Option(add, "LIFE_PREVENT_LETHAL", "Prevent lethal temperature damage", "Sustained plants, critters and Duplicants take no damage from deadly temperatures.");
             Option(add, "LIFE_RADIUS", "Range (tiles)", "Reach in Standard Mode, measured from the building's edges. Blocked by walls.");
             Option(add, "LIFE_WATTS", "Power per entity (W)", "Power consumed for each sustained entity, in addition to standby power.");
             Option(add, "LIFE_HEAL", "Health per cycle", "Health restored per cycle by Vital Signs Stabilized.");

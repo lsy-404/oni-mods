@@ -17,6 +17,7 @@ namespace RanchPlus
             ModStrings.Logic(add, "FEEDER_LOW", "Food Low", "when stored food falls below the threshold");
 
             add("STRINGS.RANCHPLUS.OPTIONS.CAT_FEEDER", "Advanced Feeders");
+            Option(add, "FEEDER_PRESERVE", "Food never spoils", "Stored food does not rot. When off, it spoils as usual unless kept cold by refrigeration.");
             Option(add, "FEEDER_CRITTER_STORAGE", "Critter feeder capacity (kg)", "Food capacity of the Advanced Critter Feeder.");
             Option(add, "FEEDER_FISH_STORAGE", "Fish feeder capacity (kg)", "Food capacity of the Advanced Fish Feeder.");
             Option(add, "FEEDER_FRIDGE_WATTS", "Refrigeration power (W)", "Power consumed for refrigeration while enabled, in addition to standby power. The Refrigerator uses 120 W.");

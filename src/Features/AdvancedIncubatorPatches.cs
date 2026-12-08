@@ -44,7 +44,7 @@ namespace RanchPlus
     {
         private static bool Prefix(OvercrowdingMonitor.Instance smi)
         {
-            if (!smi.IsEgg || !AdvancedIncubator.Holds(smi.kpid))
+            if (!smi.IsEgg || !AdvancedIncubator.HidesFromCritters(smi.kpid))
                 return true;
             if (smi.cavity != null)
             {
@@ -73,7 +73,7 @@ namespace RanchPlus
         private static void Postfix(FishOvercrowingManager __instance)
         {
             foreach (FishOvercrowingManager.Pond pond in Ponds(__instance))
-                if (pond.eggs.RemoveAll(AdvancedIncubator.Holds) > 0)
+                if (pond.eggs.RemoveAll(AdvancedIncubator.HidesFromCritters) > 0)
                     pond.occupancy.dirty = true;
         }
     }
@@ -84,7 +84,7 @@ namespace RanchPlus
     {
         private static void Prefix(ref GameObject egg)
         {
-            if (egg != null && egg.TryGetComponent(out KPrefabID id) && AdvancedIncubator.Holds(id))
+            if (egg != null && egg.TryGetComponent(out KPrefabID id) && AdvancedIncubator.HidesFromCritters(id))
                 egg = null;
         }
     }
@@ -95,7 +95,7 @@ namespace RanchPlus
         private static void Postfix(EggProtectionMonitor.Instance __instance)
         {
             GameObject egg = __instance.eggToProtect;
-            if (egg != null && egg.TryGetComponent(out KPrefabID id) && AdvancedIncubator.Holds(id))
+            if (egg != null && egg.TryGetComponent(out KPrefabID id) && AdvancedIncubator.HidesFromCritters(id))
                 __instance.SetEggToGuard(null);
         }
     }

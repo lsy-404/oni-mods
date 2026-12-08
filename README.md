@@ -35,7 +35,7 @@
 
 “自动化养殖”位于农业与养殖之后；眼冒金星下另需应用科学研究点数。除弹性空间仪（精致翻修）外的建筑都由它解锁。
 
-所有数值都可在模组设置中修改，修改后需重启游戏。界面支持英文和简体中文。
+所有数值都可在模组设置中修改；每个建筑都可单独禁用，免受致命温度伤害、永久摇篮曲、等待中的蛋不掉活性、储存的蛋对小动物隐藏、喂食器食物不腐坏这些效果也都有开关。修改后需重启游戏。界面支持英文和简体中文。
 
 ## 构建
 
@@ -43,7 +43,7 @@
 dotnet build -c Release
 ```
 
-Release 构建会用 ILRepack 把 PLib 合并进 `RanchPlus.dll`，并把它和 `mod.yaml`、`mod_info.yaml`、`translations/` 复制到 `Documents\Klei\OxygenNotIncluded\mods\Dev\RanchPlus`。游戏安装路径不同时用 `-p:GameDir=...` 指定。
+Release 构建会用 ILRepack 把 PLib 合并进 `bin/Release/RanchPlus.dll`。游戏安装路径不同时用 `-p:GameDir=...` 指定。
 
 ## AI 披露
 
