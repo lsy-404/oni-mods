@@ -1,5 +1,9 @@
 [h1]Ranching Revolution[/h1]
 
+Tired of building elaborate ranching setups, with Duplicants running back and forth between every step and food rotting on the floor and in the feeders? Ranching Revolution is what you need: one simple room is all it takes to ranch freely.
+
+To partly offset how overpowered this is, I added a mild penalty, mostly in power use, so you will need a stronger power grid to keep it running. You can turn it off or raise the power penalty in the mod options.
+
 Automated husbandry and farming for Oxygen Not Included. A new technology, [b]Automated Husbandry[/b], unlocks stations, feeders, an incubator, a fertilizer, a harvester and instruments that run without Duplicants.
 
 Works with the base game and every DLC combination. Available in English and Simplified Chinese.
