@@ -44,3 +44,7 @@ dotnet build -c Release
 ```
 
 Release 构建会用 ILRepack 把 PLib 合并进 `RanchPlus.dll`，并把它和 `mod.yaml`、`mod_info.yaml`、`translations/` 复制到 `Documents\Klei\OxygenNotIncluded\mods\Dev\RanchPlus`。游戏安装路径不同时用 `-p:GameDir=...` 指定。
+
+## 许可证
+
+[GPL-3.0](LICENSE)。打包进 `RanchPlus.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

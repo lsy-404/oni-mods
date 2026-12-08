@@ -1,0 +1,36 @@
+[h1]养殖革命 Ranching Revolution[/h1]
+
+Automated husbandry and farming for Oxygen Not Included. A new technology, [b]Automated Husbandry[/b], unlocks stations, feeders, an incubator, a fertilizer, a harvester and instruments that run without Duplicants.
+
+Works with the base game and every DLC combination. English and Simplified Chinese.
+
+[h2]Buildings[/h2]
+[list]
+[*][b]Ranch Space Instrument[/b]: expands the space critters perceive in its room or pond until they are no longer cramped.
+[*][b]Elastic Space Instrument[/b]: when a room only misses its size requirement, adjusts the counted size to the nearest valid value.
+[*][b]Auto Grooming / Shearing / Milking Stations[/b] (and aquatic versions): groom, shear and milk critters automatically. Space Mode handles up to 16 critters anywhere in the Stable or pond.
+[*][b]Advanced Critter Feeder / Fish Feeder[/b]: rail input, sealed food that never spoils, refrigerated when powered.
+[*][b]Advanced Incubator[/b]: 1000 kg egg storage, several eggs incubating at once with a permanent lullaby; waiting eggs keep their viability and are hidden from critter space and egg guarding.
+[*][b]Auto Fertilizer[/b]: makes Micronutrient Fertilizer from Fertilizer and tends plants in range through walls. A Crop Tending Duplicant can operate it to add an operator bonus, timed like an Engie's Tune-Up.
+[*][b]Auto Harvester[/b]: harvests marked plants in range through walls and keeps produce sealed and chilled.
+[*][b]Vital Signs Sustainer[/b]: within 10 tiles, plants, critters and Duplicants take no lethal temperature damage, recover 25 HP per cycle and slowly return to a comfortable temperature.
+[/list]
+
+All pipe and rail ports are optional. Every building has automation input, and most have a status output. All values can be changed in the mod options.
+
+[h2]建筑[/h2]
+[list]
+[*][b]畜牧空间仪[/b]：扩大本房间或水域内小动物感知的空间，直到不再拥挤。
+[*][b]弹性空间仪[/b]：房间只差面积就能成立时，把判定面积调整到最接近的合格值。
+[*][b]自动梳理站 / 修剪站 / 挤奶站[/b]（含水生版）：自动梳理、修剪、挤奶；空间模式下同时处理畜舍或水域内最多 16 只小动物。
+[*][b]高级小动物喂食器 / 高级喂鱼器[/b]：运输轨道输入，食物密封不腐坏，通电冷藏。
+[*][b]高级孵化器[/b]：1000 kg 蛋储存，多枚蛋同时孵化并始终带摇篮曲；等待中的蛋不掉活性，不计入小动物空间，也不被成年个体守护。
+[*][b]自动施肥机[/b]：用肥料生产微肥，隔墙为范围内的植物施用；具有作物照料技能的复制人操作一次可获得操作者加成，持续时间同工程师的调校。
+[*][b]自动收获机[/b]：隔墙收获范围内标记收获的植物，农产品密封冷藏。
+[*][b]生命特征维持仪[/b]：10 格内的植物、小动物和复制人免受致命温度伤害，每周期恢复 25 生命值，体温缓慢回到舒适范围。
+[/list]
+
+管道和轨道接口都是可选的。所有建筑都有自动化输入，多数带状态输出。所有数值都可在模组设置中修改。
+
+[h2]Source / 源代码[/h2]
+https://github.com/lsy-404/oni-ranch-plus
