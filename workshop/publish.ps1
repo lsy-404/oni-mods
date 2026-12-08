@@ -1,6 +1,6 @@
 param(
     [string]$ChangeNote = "",
-    [string]$Uploader = $(if ($env:STEAM_UPLOADER_URL) { $env:STEAM_UPLOADER_URL } else { "https://api.leisiyu.dev/mods/steam/workshop" }),
+    [string]$Uploader = $(if ($env:STEAM_UPLOADER_URL) { $env:STEAM_UPLOADER_URL } else { "https://api.leisiyu.dev/platform/steam/workshop" }),
     [switch]$DryRun
 )
 $ErrorActionPreference = "Stop"
@@ -36,6 +36,11 @@ if ($LASTEXITCODE -eq 0) {
 }
 if ($LASTEXITCODE -ne 0) { throw "GitHub release failed" }
 
+function Invoke-Workshop([hashtable]$Fields) {
+    Invoke-RestMethod -Method Post -Uri $Uploader -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } `
+        -Form $Fields -TimeoutSec 1200
+}
+
 $nwo = gh repo view --json nameWithOwner --jq .nameWithOwner
 $form = @{
     appid = $appId
@@ -43,19 +48,18 @@ $form = @{
     changenote = $(if ($ChangeNote) { $ChangeNote } else { $tag })
 }
 if ($id) {
-    $endpoint = "upload"
+    $form.action = "upload"
     $form.publishedfileid = $id
 } else {
-    $endpoint = "create"
+    $form.action = "create"
     $form.title = (Get-Content (Join-Path $PSScriptRoot "english/title.txt") -Raw -Encoding UTF8).Trim()
     $form.description = Get-Content (Join-Path $PSScriptRoot "english/description.txt") -Raw -Encoding UTF8
     $form.visibility = "0"
     $form.preview = Get-Item (Join-Path $PSScriptRoot "preview.jpg")
 }
 
-$response = Invoke-RestMethod -Method Post -Uri "$($Uploader.TrimEnd('/'))/$endpoint" `
-    -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } -Form $form -TimeoutSec 1200
-$response | ConvertTo-Json
+$response = Invoke-Workshop $form
+$response | ConvertTo-Json -Compress
 if (-not $id) {
     Set-Content $idFile $response.publishedfileid -NoNewline
     Write-Host "Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=$($response.publishedfileid)"
@@ -64,17 +68,15 @@ if (-not $id) {
 # Each workshop/<steam language>/ folder sets the text Steam shows viewers using that language.
 $itemId = $(if ($id) { $id } else { $response.publishedfileid })
 foreach ($dir in Get-ChildItem $PSScriptRoot -Directory) {
-    $text = @{
+    Invoke-Workshop @{
+        action = "set_text"
         publishedfileid = $itemId
         language = $dir.Name
         title = (Get-Content (Join-Path $dir.FullName "title.txt") -Raw -Encoding UTF8).Trim()
         description = Get-Content (Join-Path $dir.FullName "description.txt") -Raw -Encoding UTF8
-    }
-    Invoke-RestMethod -Method Post -Uri "$($Uploader.TrimEnd('/'))/text" `
-        -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } -Form $text -TimeoutSec 600 | ConvertTo-Json
+    } | ConvertTo-Json -Compress
 }
 
 # Tags drive the Workshop category and the DLC compatibility list on the item page.
 $tags = @(Get-Content (Join-Path $PSScriptRoot "tags.txt") -Encoding UTF8 | Where-Object { $_.Trim() })
-Invoke-RestMethod -Method Put -Uri "$($Uploader.TrimEnd('/'))/tags/$itemId" `
-    -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } -Form @{ appid = $appId; tags = $tags } -TimeoutSec 600 | ConvertTo-Json -Compress
+Invoke-Workshop @{ action = "set_tags"; appid = $appId; publishedfileid = $itemId; tags = $tags } | ConvertTo-Json -Compress
