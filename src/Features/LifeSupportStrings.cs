@@ -6,31 +6,31 @@ namespace RanchPlus
         public static void Define(System.Action<string, string> add)
         {
             string prefix = "STRINGS.BUILDINGS.PREFABS." + LifeSupportConfig.ID.ToUpperInvariant();
-            add(prefix + ".NAME", STRINGS.UI.FormatAsLink("Vital Signs Sustainer", LifeSupportConfig.ID));
-            add(prefix + ".DESC", "Keeps nearby plants, critters and Duplicants alive through temperature extremes.");
-            add(prefix + ".EFFECT", "Plants, critters and Duplicants within 10 tiles of the building edges (measured like the auto-sweeper, blocked by walls) take no lethal temperature damage, plants included, and gain Vital Signs Stabilized (+25 HP per cycle). Entities outside their comfort range (livable range shrunk on each side) are slowly nudged back toward it, the heat being moved into or out of the liquid (preferred) or gas passing through, or the building itself when nothing flows. Space mode covers the whole room at higher power.");
+            add(prefix + ".NAME", ModStrings.Link("Vital Signs Sustainer", LifeSupportConfig.ID));
+            add(prefix + ".DESC", "Whatever the thermometer says, nobody in range is going anywhere.");
+            add(prefix + ".EFFECT", "Protects " + ModStrings.Link("Plants", "PLANTS") + ", " + ModStrings.Link("Critters", "CREATURES") + " and Duplicants in range from lethal " + ModStrings.Link("Temperature", "HEAT") + " damage and slowly restores their " + ModStrings.Link("Health", "HEALTH") + ". Attacks and drowning are not prevented.\n\n"
+                + "Gradually brings body temperatures back into a comfortable range, moving the " + ModStrings.Link("Heat", "HEAT") + " into or out of the " + ModStrings.Link("Liquid", "ELEMENTSLIQUID") + " or " + ModStrings.Link("Gas", "ELEMENTSGAS") + " piped through it, or the building itself when nothing flows.\n\n"
+                + "Range is measured from the building's edges and blocked by walls. In Space Mode, covers the whole room at a higher " + ModStrings.Link("Power", "POWER") + " cost.");
 
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS", "Sustaining {0} ({1}), heat {2}");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP", "Entities in reach take no lethal temperature damage. Power grows with the number of sustained entities.");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS", "Sustaining: {0} ({1}, Heat {2})");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP", "Everything in range is protected from lethal temperature damage\n\nPower consumption rises with the number of sustained entities");
             add("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED", "Vital Signs Stabilized");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_TOOLTIP", "Kept alive by a Vital Signs Sustainer: slowly regains health and takes no lethal temperature damage.");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_STATUS_TOOLTIP", "A Vital Signs Sustainer protects this from lethal temperature damage and restores {0} HP per cycle.");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_SELF", "via building");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_NONE", "idle");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_LIQUID", "via liquid");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_GAS", "via gas");
-            add("STRINGS.RANCHPLUS.LIFESUPPORT.SPACEMODE_TOOLTIP", "Sustain everything in this room instead of within the radius. Total power is multiplied.");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_TOOLTIP", "A Vital Signs Sustainer is keeping this alive\n\nIt slowly regains health and takes no lethal temperature damage");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_STATUS_TOOLTIP", "Protected from lethal temperature damage by a Vital Signs Sustainer\n\nRegains <b>{0}</b> HP per cycle");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_SELF", "via Building");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_NONE", "Idle");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_LIQUID", "via Liquid");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.VIA_GAS", "via Gas");
+            add("STRINGS.RANCHPLUS.LIFESUPPORT.SPACEMODE_TOOLTIP", "Sustain everything in this room instead of within range\n\nTotal power consumption is increased");
 
-            add("STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.DESC", "Sustaining status");
-            add("STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.ACTIVE", "Green when at least one entity is being sustained");
-            add("STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.INACTIVE", "Red when nothing is being sustained");
+            ModStrings.Logic(add, "LIFESUPPORT", "Sustaining/Idle", "while sustaining at least one entity");
 
             add("STRINGS.RANCHPLUS.OPTIONS.CAT_LIFESUPPORT", "Vital Signs Sustainer");
-            Option(add, "LIFE_RADIUS", "Sustainer range (tiles)", "Reach in standard mode from the edges of the building, measured like the auto-sweeper and blocked by walls.");
-            Option(add, "LIFE_WATTS", "Sustainer W per entity", "Power per sustained entity on top of the standby penalty.");
-            Option(add, "LIFE_HEAL", "Heal per cycle", "Hit points restored per cycle by Vital Signs Stabilized.");
-            Option(add, "LIFE_TEMP_RATE", "Temperature adjust rate (K/s)", "Largest temperature change per second applied to each entity; needs flowing fluid.");
-            Option(add, "LIFE_MARGIN", "Comfort margin (K)", "The livable range is shrunk by this much on each side to form the target band.");
+            Option(add, "LIFE_RADIUS", "Range (tiles)", "Reach in Standard Mode, measured from the building's edges. Blocked by walls.");
+            Option(add, "LIFE_WATTS", "Power per entity (W)", "Power consumed for each sustained entity, in addition to standby power.");
+            Option(add, "LIFE_HEAL", "Health per cycle", "Health restored per cycle by Vital Signs Stabilized.");
+            Option(add, "LIFE_TEMP_RATE", "Temperature adjustment rate (K/s)", "Largest body temperature change applied to each entity per second.");
+            Option(add, "LIFE_MARGIN", "Comfort margin (K)", "The livable temperature range is narrowed by this much on each side to form the target range.");
         }
 
         private static void Option(System.Action<string, string> add, string key, string name, string tooltip)

@@ -5,83 +5,15 @@ msgstr ""
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDINCUBATOR.DESC"
 msgid ""
-msgstr "无需复制人唱歌，同时孵化多枚蛋。"
+msgstr "一整窝蛋，不用唱一句摇篮曲也能保持温暖。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDINCUBATOR.EFFECT"
 msgid ""
-msgstr "可同时容纳多枚蛋，并自动为每枚蛋施加原版孵化器的歌声加成。蛋可由复制人按蛋种过滤配送，也可经固体传送轨道输入（任意蛋）。内部的蛋不占用小动物空间，也不会引来附近成年动物的护蛋攻击。空间模式会把本房间或水域内任何位置（含水下）符合过滤的蛋收入孵化器。耗电为待机功耗加每枚孵化中的蛋一台原版孵化器的功耗。有空位时逻辑输出激活。"
+msgstr "同时温育多枚<link=\"CREATURES\">小动物</link>蛋直至孵化，并始终具有摇篮曲效果。\n\n等待空位的蛋会被保存，活性不会下降。孵化器内的蛋不计入<link=\"CREATURES\">小动物</link>空间，也不会被成年个体守护。\n\n可由复制人运送或通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收蛋。空间模式下会从本房间收取蛋，浸入水中时则从本水域收取。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDINCUBATOR.NAME"
 msgid ""
 msgstr "<link=\"RANCHPLUSADVANCEDINCUBATOR\">高级孵化器</link>"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.NO_FILTER"
-msgid ""
-msgstr "未选择蛋种"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.NO_FILTER_TOOLTIP"
-msgid ""
-msgstr "请在过滤器中选择蛋种，复制人才会配送、空间模式才会收取。传送轨道输入接受任意蛋。"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SPACEMODE_TOOLTIP"
-msgid ""
-msgstr "从本房间（建筑浸入水中时为本水域）收取符合筛选的蛋，直到储存装满。总功耗按倍率增加。"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS"
-msgid ""
-msgstr "孵化中 {0} / {1}，等待 {2}（进度 {3}，{4}）"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS_TOOLTIP"
-msgid ""
-msgstr "正在孵化的蛋："
-
-msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.ACTIVE"
-msgid ""
-msgstr "至少有一个孵化位空闲时输出绿色信号"
-
-msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.DESC"
-msgid ""
-msgstr "空闲蛋槽"
-
-msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.INACTIVE"
-msgid ""
-msgstr "槽位全满或建筑关闭时输出红色信号"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_INCUBATOR"
-msgid ""
-msgstr "高级孵化器"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_MAX_EGGS.NAME"
-msgid ""
-msgstr "孵化器蛋槽数"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_MAX_EGGS.TOOLTIP"
-msgid ""
-msgstr "每台高级孵化器孵化数量滑块的上限。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.NAME"
-msgid ""
-msgstr "孵化器每枚蛋功耗（W）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.TOOLTIP"
-msgid ""
-msgstr "每枚孵化中的蛋的耗电（原版孵化器：240 W），叠加在待机功耗之上。"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TITLE"
-msgid ""
-msgstr "孵化数量"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP"
-msgid ""
-msgstr "最多同时孵化 {0} 个蛋。其余储存的蛋等待孵化，活性不会下降。"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS"
-msgid ""
-msgstr "孵化器保存"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS_TOOLTIP"
-msgid ""
-msgstr "等待空出孵化位；活性不会下降。"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.MODE_ROOM"
 msgid ""
@@ -91,10 +23,79 @@ msgctxt "STRINGS.RANCHPLUS.INCUBATOR.MODE_WATER"
 msgid ""
 msgstr "水域"
 
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.NO_FILTER"
+msgid ""
+msgstr "未选择蛋的种类"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.NO_FILTER_TOOLTIP"
+msgid ""
+msgstr "在筛选项中选择蛋的种类，复制人才会运送，空间模式才会收取\n\n运输轨道输入口接受任何蛋"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TITLE"
+msgid ""
+msgstr "同时孵化数量"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP"
+msgid ""
+msgstr "最多同时孵化<b>{0}</b>枚蛋\n\n其余储存的蛋会等待，活性不会下降"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SPACEMODE_TOOLTIP"
+msgid ""
+msgstr "从本房间（浸入水中时为本水域）收取符合筛选的蛋，直到储存装满\n\n总电力消耗会增加"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS"
+msgid ""
+msgstr "孵化器保存"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS_TOOLTIP"
+msgid ""
+msgstr "这枚蛋正在等待空出的孵化位\n\n它的活性不会下降"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS"
+msgid ""
+msgstr "孵化中：{0}/{1}，等待 {2}（{3}，{4}）"
+
+msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS_TOOLTIP"
+msgid ""
+msgstr "正在孵化的蛋："
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.ACTIVE"
+msgid ""
+msgstr "至少有一个孵化位空闲时，输出<b><style=\"logic_on\">绿色信号</style></b>"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.DESC"
+msgid ""
+msgstr "有空位"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.INCUBATOR.INACTIVE"
+msgid ""
+msgstr "否则，输出<b><style=\"logic_off\">红色信号</style></b>"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_INCUBATOR"
+msgid ""
+msgstr "高级孵化器"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_MAX_EGGS.NAME"
+msgid ""
+msgstr "孵化位数量"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_MAX_EGGS.TOOLTIP"
+msgid ""
+msgstr "“同时孵化数量”滑块的最大值。"
+
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STORAGE.NAME"
 msgid ""
-msgstr "孵化器储量 (kg)"
+msgstr "蛋容量 (kg)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STORAGE.TOOLTIP"
 msgid ""
 msgstr "高级孵化器的蛋储存空间，包括等待孵化的蛋。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.NAME"
+msgid ""
+msgstr "每枚蛋功耗 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_WATTS_PER_EGG.TOOLTIP"
+msgid ""
+msgstr "每枚正在孵化的蛋消耗的电力，另计待机功耗。孵化器为 240 W。"
+

@@ -3,90 +3,81 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh\n"
 
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.DESC"
+msgid ""
+msgstr "不管温度计怎么说，范围内谁也别想走。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.EFFECT"
+msgid ""
+msgstr "保护范围内的<link=\"PLANTS\">植物</link>、<link=\"CREATURES\">小动物</link>和复制人免受致命<link=\"HEAT\">温度</link>伤害，并缓慢恢复其<link=\"HEALTH\">生命值</link>。不能防止攻击和溺水。\n\n逐渐把体温调回舒适范围，<link=\"HEAT\">热量</link>会转入或取自流经的<link=\"ELEMENTSLIQUID\">液体</link>或<link=\"ELEMENTSGAS\">气体</link>，没有流体时则由建筑自身承担。\n\n范围从建筑边缘算起，受墙壁阻挡。空间模式下覆盖整个房间，<link=\"POWER\">电力</link>消耗更高。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.NAME"
 msgid ""
 msgstr "<link=\"RANCHPLUSLIFESUPPORT\">生命特征维持仪</link>"
 
-msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.DESC"
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.SPACEMODE_TOOLTIP"
 msgid ""
-msgstr "让附近的植物、小动物和复制人在极端温度下存活。"
+msgstr "维持本房间内的一切，而不限于作用范围\n\n总电力消耗会增加"
 
-msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSLIFESUPPORT.EFFECT"
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED"
 msgid ""
-msgstr "建筑边缘向外 10 格方形范围内（计算方式同清扫机，受墙壁阻挡）的植物、小动物和复制人不会受到致命温度伤害（植物不会因此被拔除），并获得“生命体征稳定”（每周期 +25 生命值）。体温超出舒适范围（宜居范围两侧各收窄一段）的对象会被缓慢调回，热量转入或取自流经的液体（优先）或气体；没有流体时与建筑自身交换。空间模式覆盖整个房间，功耗更高。"
+msgstr "生命体征稳定"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_STATUS_TOOLTIP"
+msgid ""
+msgstr "受生命特征维持仪保护，不会受到致命温度伤害\n\n每周期恢复<b>{0}</b>生命值"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_TOOLTIP"
+msgid ""
+msgstr "生命特征维持仪正在维持它的生命\n\n它会缓慢恢复生命值，并且不会受到致命温度伤害"
 
 msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STATUS"
 msgid ""
-msgstr "维持中 {0}（{1}），热量 {2}"
+msgstr "维持中：{0}（{1}，热量{2}）"
 
 msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STATUS_TOOLTIP"
 msgid ""
-msgstr "范围内的对象不会受到致命温度伤害。功耗随维持对象数量增加。"
-
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_NONE"
-msgid ""
-msgstr "空闲"
-
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_LIQUID"
-msgid ""
-msgstr "经由液体"
+msgstr "范围内的一切都不会受到致命温度伤害\n\n电力消耗随维持对象的数量增加"
 
 msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_GAS"
 msgid ""
 msgstr "经由气体"
 
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.SPACEMODE_TOOLTIP"
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_LIQUID"
 msgid ""
-msgstr "维持本房间内的所有对象，而不限于半径范围。总功耗按倍率增加。"
+msgstr "经由液体"
 
-msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.DESC"
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_NONE"
 msgid ""
-msgstr "维持状态"
+msgstr "空闲"
+
+msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_SELF"
+msgid ""
+msgstr "经由建筑"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.ACTIVE"
 msgid ""
-msgstr "至少维持一个对象时输出绿色信号"
+msgstr "至少维持一个对象时，输出<b><style=\"logic_on\">绿色信号</style></b>"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.DESC"
+msgid ""
+msgstr "维持/空闲"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.LIFESUPPORT.INACTIVE"
 msgid ""
-msgstr "没有维持对象时输出红色信号"
+msgstr "否则，输出<b><style=\"logic_off\">红色信号</style></b>"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_LIFESUPPORT"
 msgid ""
 msgstr "生命特征维持仪"
 
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_RADIUS.NAME"
-msgid ""
-msgstr "维持范围（格）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_RADIUS.TOOLTIP"
-msgid ""
-msgstr "标准模式下从建筑边缘算起的作用范围，计算方式同清扫机，受墙壁阻挡。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.NAME"
-msgid ""
-msgstr "每个对象功耗 (W)"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.TOOLTIP"
-msgid ""
-msgstr "在待机惩罚之外，每个被维持对象增加的功耗。"
-
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_HEAL.NAME"
 msgid ""
-msgstr "每周期治疗量"
+msgstr "每周期恢复生命值"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_HEAL.TOOLTIP"
 msgid ""
 msgstr "“生命体征稳定”每周期恢复的生命值。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_TEMP_RATE.NAME"
-msgid ""
-msgstr "体温调节速率 (K/s)"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_TEMP_RATE.TOOLTIP"
-msgid ""
-msgstr "每个对象每秒最大的体温变化；需要有流动的流体。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_MARGIN.NAME"
 msgid ""
@@ -94,20 +85,29 @@ msgstr "舒适余量 (K)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_MARGIN.TOOLTIP"
 msgid ""
-msgstr "宜居范围两侧各收窄该数值，作为目标体温区间。"
+msgstr "宜居温度范围两侧各收窄此数值，作为目标范围。"
 
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_RADIUS.NAME"
 msgid ""
-msgstr "生命体征稳定"
+msgstr "范围 (格)"
 
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_TOOLTIP"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_RADIUS.TOOLTIP"
 msgid ""
-msgstr "受生命特征维持仪保护：缓慢恢复生命值，不会受到致命温度伤害。"
+msgstr "标准模式下的作用距离，从建筑边缘算起，受墙壁阻挡。"
 
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.STABILIZED_STATUS_TOOLTIP"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_TEMP_RATE.NAME"
 msgid ""
-msgstr "受生命特征维持仪保护：不会受到致命温度伤害，每周期恢复 {0} 生命值。"
+msgstr "体温调节速率 (K/秒)"
 
-msgctxt "STRINGS.RANCHPLUS.LIFESUPPORT.VIA_SELF"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_TEMP_RATE.TOOLTIP"
 msgid ""
-msgstr "经由建筑自身"
+msgstr "每个对象每秒最大的体温变化。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.NAME"
+msgid ""
+msgstr "每个对象功耗 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.LIFE_WATTS.TOOLTIP"
+msgid ""
+msgstr "每个被维持对象消耗的电力，另计待机功耗。"
+

@@ -3,25 +3,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh\n"
 
-msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOHARVESTER.NAME"
-msgid ""
-msgstr "<link=\"RANCHPLUSAUTOHARVESTER\">自动收获机</link>"
-
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOHARVESTER.DESC"
 msgid ""
-msgstr "隔墙收获成熟的作物，并将产物冷藏保存。"
+msgstr "选中建筑即可随时查看自动收获机的范围。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOHARVESTER.EFFECT"
 msgid ""
-msgstr "无视墙体，收获范围内已标记收获的作物，产物存入密闭的冷藏仓，并通过固体传送轨道输出。仓满时产物会掉落在地上。收获功耗随距离和路径上的墙体增加；仓内有产物时需要额外的冷藏功耗。"
+msgstr "收获范围内已成熟且标记为收获的<link=\"PLANTS\">植物</link>。\n\n可穿透墙体。距离越远、途经的砖块越多，<link=\"POWER\">电力</link>消耗越高。\n\n农产品密封冷藏在内部储存中，连接<link=\"SOLIDCONDUIT\">运输轨道</link>时会被送出。储存满后农产品会掉落在地上。"
 
-msgctxt "STRINGS.RANCHPLUS.HARVESTER.WORKING"
+msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOHARVESTER.NAME"
 msgid ""
-msgstr "正在收获 {0}（{1} W）"
-
-msgctxt "STRINGS.RANCHPLUS.HARVESTER.WORKING_TOOLTIP"
-msgid ""
-msgstr "基础距离内为基础功耗，每超出一段距离及路径上每块墙体都会增加功耗。"
+msgstr "<link=\"RANCHPLUSAUTOHARVESTER\">自动收获机</link>"
 
 msgctxt "STRINGS.RANCHPLUS.HARVESTER.FULL"
 msgid ""
@@ -29,100 +21,109 @@ msgstr "储存已满"
 
 msgctxt "STRINGS.RANCHPLUS.HARVESTER.FULL_TOOLTIP"
 msgid ""
-msgstr "清空储存之前，产物会掉落在地上。"
+msgstr "在储存清空前，农产品会掉落在地上"
 
-msgctxt "STRINGS.RANCHPLUS.LOGIC.HARVESTER_FULL.DESC"
+msgctxt "STRINGS.RANCHPLUS.HARVESTER.WORKING"
 msgid ""
-msgstr "储存状态"
+msgstr "收获 {0}：{1} W"
+
+msgctxt "STRINGS.RANCHPLUS.HARVESTER.WORKING_TOOLTIP"
+msgid ""
+msgstr "距离越远、建筑与植物之间的砖块越多，电力消耗越高"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.HARVESTER_FULL.ACTIVE"
 msgid ""
-msgstr "内部储存已满时发送绿色信号"
+msgstr "当内部储存已满时，输出<b><style=\"logic_on\">绿色信号</style></b>"
+
+msgctxt "STRINGS.RANCHPLUS.LOGIC.HARVESTER_FULL.DESC"
+msgid ""
+msgstr "满/未满"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.HARVESTER_FULL.INACTIVE"
 msgid ""
-msgstr "否则发送红色信号"
+msgstr "否则，输出<b><style=\"logic_off\">红色信号</style></b>"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_HARVESTER"
 msgid ""
 msgstr "自动收获机"
 
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_TIME.NAME"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_BASE_DISTANCE.NAME"
 msgid ""
-msgstr "收获时间（秒）"
+msgstr "基础距离 (格)"
 
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_TIME.TOOLTIP"
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_BASE_DISTANCE.TOOLTIP"
 msgid ""
-msgstr "收获一株作物所需的秒数。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_RANGE.NAME"
-msgid ""
-msgstr "范围（格）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_RANGE.TOOLTIP"
-msgid ""
-msgstr "向各个方向的收获距离；10 表示 21x21 的区域。"
+msgstr "基础功耗覆盖的距离，也是之后每一段的长度。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_BASE_WATTS.NAME"
 msgid ""
-msgstr "收获基础功耗（W）"
+msgstr "基础收获功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_BASE_WATTS.TOOLTIP"
 msgid ""
 msgstr "基础距离内的收获功耗。"
 
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_BASE_DISTANCE.NAME"
-msgid ""
-msgstr "基础距离（格）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_BASE_DISTANCE.TOOLTIP"
-msgid ""
-msgstr "基础功耗覆盖的距离，也是每一段额外距离的长度。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEP_WATTS.NAME"
-msgid ""
-msgstr "每段额外距离功耗（W）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEP_WATTS.TOOLTIP"
-msgid ""
-msgstr "每多一段距离增加的功耗。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_FARM_TILE_WATTS.NAME"
-msgid ""
-msgstr "路径上每块农田砖功耗（W）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_FARM_TILE_WATTS.TOOLTIP"
-msgid ""
-msgstr "机器与作物之间每块农田砖增加的功耗。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_SOLID_TILE_WATTS.NAME"
-msgid ""
-msgstr "路径上每块实心砖功耗（W）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_SOLID_TILE_WATTS.TOOLTIP"
-msgid ""
-msgstr "机器与作物之间每块其他实心砖增加的功耗。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STORAGE.NAME"
-msgid ""
-msgstr "收获机储存量（千克）"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STORAGE.TOOLTIP"
-msgid ""
-msgstr "内部冷藏仓的容量。"
-
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_COOLING_WATTS.NAME"
 msgid ""
-msgstr "冷藏功耗：降温中（W）"
+msgstr "冷藏功耗，降温中 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_COOLING_WATTS.TOOLTIP"
 msgid ""
-msgstr "正在冷却产物时的功耗（原版冰箱：120 W）。"
+msgstr "正在冷却储存的农产品时消耗的电力。冰箱为 120 W。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_FARM_TILE_WATTS.NAME"
+msgid ""
+msgstr "途经土培砖功耗 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_FARM_TILE_WATTS.TOOLTIP"
+msgid ""
+msgstr "建筑与植物之间每块土培砖增加的电力。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_RANGE.NAME"
+msgid ""
+msgstr "范围 (格)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_RANGE.TOOLTIP"
+msgid ""
+msgstr "向各方向的作用距离。范围 10 覆盖 21x21 的区域。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_SOLID_TILE_WATTS.NAME"
+msgid ""
+msgstr "途经固体砖块功耗 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_SOLID_TILE_WATTS.TOOLTIP"
+msgid ""
+msgstr "建筑与植物之间每块其他固体砖块增加的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEADY_WATTS.NAME"
 msgid ""
-msgstr "冷藏功耗：保温中（W）"
+msgstr "冷藏功耗，保温中 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEADY_WATTS.TOOLTIP"
 msgid ""
-msgstr "产物已冷却时的功耗（原版冰箱：20 W）。"
+msgstr "储存的农产品已冷却后消耗的电力。冰箱为 20 W。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEP_WATTS.NAME"
+msgid ""
+msgstr "每段功耗 (W)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STEP_WATTS.TOOLTIP"
+msgid ""
+msgstr "超出基础距离后每多一段增加的电力。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STORAGE.NAME"
+msgid ""
+msgstr "容量 (kg)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_STORAGE.TOOLTIP"
+msgid ""
+msgstr "冷藏内部储存的容量。"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_TIME.NAME"
+msgid ""
+msgstr "收获时间 (秒)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.HARV_TIME.TOOLTIP"
+msgid ""
+msgstr "收获一株植物所需的时间。"
+

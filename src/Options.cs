@@ -21,6 +21,7 @@ namespace RanchPlus
         public static void Load() => instance = POptions.ReadSettings<RanchPlusOptions>() ?? new RanchPlusOptions();
 
         [Option(Prefix + "NUCLEAR_COST.NAME", Prefix + "NUCLEAR_COST.TOOLTIP", CatGeneral)]
+        [RequireDLC(DlcManager.EXPANSION1_ID)]
         [Limit(0, 1000)]
         [JsonProperty]
         public float NuclearResearchCost { get; set; } = 20f;

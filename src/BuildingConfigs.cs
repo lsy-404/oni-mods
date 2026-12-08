@@ -227,6 +227,9 @@ namespace RanchPlus
     [ModBuilding("Farm", "ranchingaquatic", "UnderwaterShearingStation")]
     public class AutoShearerAquaticConfig : AutoRanchConfigBase
     {
+        // The station animations ship with the Aquatic Planet Pack.
+        public override string[] GetRequiredDlcIds() => DlcManager.DLC5;
+
         public const string ID = "RanchPlusAutoShearerAquatic";
         protected override string Id => ID;
         protected override string Anim => "shearing_station_aquatic_kanim";
@@ -255,6 +258,9 @@ namespace RanchPlus
     [ModBuilding("Farm", "ranchingaquatic", "UnderwaterMilkingStation")]
     public class AutoMilkerAquaticConfig : AutoRanchConfigBase
     {
+        // The station animations ship with the Aquatic Planet Pack.
+        public override string[] GetRequiredDlcIds() => DlcManager.DLC5;
+
         public const string ID = "RanchPlusAutoMilkerAquatic";
         protected override string Id => ID;
         protected override string Anim => "milking_station_aquatic_kanim";

@@ -5,11 +5,11 @@ msgstr ""
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.DESC"
 msgid ""
-msgstr "把化肥合成微量营养肥，并隔墙为附近作物施肥。"
+msgstr "选中建筑即可随时查看自动施肥机的范围。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.EFFECT"
 msgid ""
-msgstr "用化肥（复制人运送或轨道输入）合成微量营养肥，为范围内的作物施肥，无视墙体。施肥功耗随距离和路径上的墙体增加。化肥不足时逻辑输出绿色信号。"
+msgstr "用<link=\"FERTILIZER\">肥料</link>生产<link=\"FARMSTATIONTOOLS\">微肥</link>，并施用于范围内的<link=\"PLANTS\">植物</link>以提升其生长速度。\n\n可穿透墙体。距离越远、途经的砖块越多，<link=\"POWER\">电力</link>消耗越高。\n\n可通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收<link=\"FERTILIZER\">肥料</link>和<link=\"FARMSTATIONTOOLS\">微肥</link>。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.NAME"
 msgid ""
@@ -17,11 +17,11 @@ msgstr "<link=\"RANCHPLUSAUTOFERTILIZER\">自动施肥机</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOGROOMER.DESC"
 msgid ""
-msgstr "无需复制人即可照料陆地小动物。"
+msgstr "精心打扮的小动物是快乐、健康、多产的小动物，不管是谁打扮的。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOGROOMER.EFFECT"
 msgid ""
-msgstr "可满足畜舍的畜牧建筑要求。标准模式：小动物自行走到站点前，逐只处理。空间模式：远程处理畜舍（或水域）内任意位置的小动物，可同时处理多只，功耗更高。功耗 = 待机惩罚 + 每只正在处理的小动物按原版站点功耗计。工作时逻辑输出绿色信号。"
+msgstr "无需<link=\"RANCHER\">养殖员</link>即可照顾并逐渐驯化<link=\"CREATURES\">小动物</link>。\n\n<b>标准模式：</b><link=\"CREATURES\">小动物</link>前来站点，逐只处理。\n<b>空间模式：</b>同时处理<link=\"CREATUREPEN\">畜舍</link>或水域内任意位置的多只<link=\"CREATURES\">小动物</link>，<link=\"POWER\">电力</link>消耗更高。\n\n可作为<link=\"CREATUREPEN\">畜舍</link>的养殖建筑。无需复制人操作。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOGROOMER.NAME"
 msgid ""
@@ -29,11 +29,11 @@ msgstr "<link=\"RANCHPLUSAUTOGROOMER\">自动梳理站</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOGROOMERAQUATIC.DESC"
 msgid ""
-msgstr "无需复制人即可照料水生小动物。"
+msgstr "再也不用让复制人下水去哄鱼开心了。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOGROOMERAQUATIC.EFFECT"
 msgid ""
-msgstr "可满足畜舍的畜牧建筑要求。标准模式：小动物自行走到站点前，逐只处理。空间模式：远程处理畜舍（或水域）内任意位置的小动物，可同时处理多只，功耗更高。功耗 = 待机惩罚 + 每只正在处理的小动物按原版站点功耗计。工作时逻辑输出绿色信号。"
+msgstr "无需<link=\"RANCHER\">养殖员</link>即可照顾并逐渐驯化水生<link=\"CREATURES\">小动物</link>。\n\n<b>标准模式：</b><link=\"CREATURES\">小动物</link>前来站点，逐只处理。\n<b>空间模式：</b>同时处理<link=\"CREATUREPEN\">畜舍</link>或水域内任意位置的多只<link=\"CREATURES\">小动物</link>，<link=\"POWER\">电力</link>消耗更高。\n\n可作为<link=\"CREATUREPEN\">畜舍</link>的养殖建筑。无需复制人操作。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOGROOMERAQUATIC.NAME"
 msgid ""
@@ -41,11 +41,11 @@ msgstr "<link=\"RANCHPLUSAUTOGROOMERAQUATIC\">自动水生梳理站</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOMILKER.DESC"
 msgid ""
-msgstr "无需复制人即可为陆地小动物挤奶。"
+msgstr "海牛对机器出奇地配合。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOMILKER.EFFECT"
 msgid ""
-msgstr "可满足畜舍的畜牧建筑要求。标准模式：小动物自行走到站点前，逐只处理。空间模式：远程处理畜舍（或水域）内任意位置的小动物，可同时处理多只，功耗更高。功耗 = 待机惩罚 + 每只正在处理的小动物按原版站点功耗计。工作时逻辑输出绿色信号。"
+msgstr "为符合条件的<link=\"CREATURES\">小动物</link>挤奶并储存所得的<link=\"ELEMENTSLIQUID\">液体</link>，连接<link=\"LIQUIDPIPING\">液体管道</link>时会被泵出。\n\n<b>标准模式：</b><link=\"CREATURES\">小动物</link>前来站点，逐只处理。\n<b>空间模式：</b>同时处理<link=\"CREATUREPEN\">畜舍</link>或水域内任意位置的多只<link=\"CREATURES\">小动物</link>，<link=\"POWER\">电力</link>消耗更高。\n\n可作为<link=\"CREATUREPEN\">畜舍</link>的养殖建筑。无需复制人操作。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOMILKER.NAME"
 msgid ""
@@ -53,11 +53,11 @@ msgstr "<link=\"RANCHPLUSAUTOMILKER\">自动挤奶站</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOMILKERAQUATIC.DESC"
 msgid ""
-msgstr "无需复制人即可为水生小动物挤奶。"
+msgstr "收集小动物的未受精卵会减缓其繁殖速度。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOMILKERAQUATIC.EFFECT"
 msgid ""
-msgstr "可满足畜舍的畜牧建筑要求。标准模式：小动物自行走到站点前，逐只处理。空间模式：远程处理畜舍（或水域）内任意位置的小动物，可同时处理多只，功耗更高。功耗 = 待机惩罚 + 每只正在处理的小动物按原版站点功耗计。工作时逻辑输出绿色信号。"
+msgstr "从符合条件的水生<link=\"CREATURES\">小动物</link>提取<link=\"ELEMENTSLIQUID\">液体</link>并储存，连接<link=\"LIQUIDPIPING\">液体管道</link>时会被泵出。\n\n<b>标准模式：</b><link=\"CREATURES\">小动物</link>前来站点，逐只处理。\n<b>空间模式：</b>同时处理<link=\"CREATUREPEN\">畜舍</link>或水域内任意位置的多只<link=\"CREATURES\">小动物</link>，<link=\"POWER\">电力</link>消耗更高。\n\n可作为<link=\"CREATUREPEN\">畜舍</link>的养殖建筑。无需复制人操作。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOMILKERAQUATIC.NAME"
 msgid ""
@@ -65,11 +65,11 @@ msgstr "<link=\"RANCHPLUSAUTOMILKERAQUATIC\">自动水生挤奶站</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOSHEARER.DESC"
 msgid ""
-msgstr "无需复制人即可为陆地小动物剪毛。"
+msgstr "那些小动物还是不会自己修剪自己，不过现在也不用别人动手了。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOSHEARER.EFFECT"
 msgid ""
-msgstr "可满足畜舍的畜牧建筑要求。标准模式：小动物自行走到站点前，逐只处理。空间模式：远程处理畜舍（或水域）内任意位置的小动物，可同时处理多只，功耗更高。功耗 = 待机惩罚 + 每只正在处理的小动物按原版站点功耗计。工作时逻辑输出绿色信号。"
+msgstr "修剪符合条件的<link=\"CREATURES\">小动物</link>以获得有用的原材料。产物存放在内部储存中，连接<link=\"SOLIDCONDUIT\">运输轨道</link>时会被送出。\n\n<b>标准模式：</b><link=\"CREATURES\">小动物</link>前来站点，逐只处理。\n<b>空间模式：</b>同时处理<link=\"CREATUREPEN\">畜舍</link>或水域内任意位置的多只<link=\"CREATURES\">小动物</link>，<link=\"POWER\">电力</link>消耗更高。\n\n可作为<link=\"CREATUREPEN\">畜舍</link>的养殖建筑。无需复制人操作。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOSHEARER.NAME"
 msgid ""
@@ -77,11 +77,11 @@ msgstr "<link=\"RANCHPLUSAUTOSHEARER\">自动修剪站</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOSHEARERAQUATIC.DESC"
 msgid ""
-msgstr "无需复制人即可为水生小动物剪毛。"
+msgstr "在水下修剪，谁也不用憋气。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOSHEARERAQUATIC.EFFECT"
 msgid ""
-msgstr "可满足畜舍的畜牧建筑要求。标准模式：小动物自行走到站点前，逐只处理。空间模式：远程处理畜舍（或水域）内任意位置的小动物，可同时处理多只，功耗更高。功耗 = 待机惩罚 + 每只正在处理的小动物按原版站点功耗计。工作时逻辑输出绿色信号。"
+msgstr "修剪符合条件的水生<link=\"CREATURES\">小动物</link>以获得有用的原材料。产物存放在内部储存中，连接<link=\"SOLIDCONDUIT\">运输轨道</link>时会被送出。\n\n<b>标准模式：</b><link=\"CREATURES\">小动物</link>前来站点，逐只处理。\n<b>空间模式：</b>同时处理<link=\"CREATUREPEN\">畜舍</link>或水域内任意位置的多只<link=\"CREATURES\">小动物</link>，<link=\"POWER\">电力</link>消耗更高。\n\n可作为<link=\"CREATUREPEN\">畜舍</link>的养殖建筑。无需复制人操作。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOSHEARERAQUATIC.NAME"
 msgid ""
@@ -89,11 +89,11 @@ msgstr "<link=\"RANCHPLUSAUTOSHEARERAQUATIC\">自动水生修剪站</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSCRITTERSPACEEXPANDER.DESC"
 msgid ""
-msgstr "改写所在空腔的空间判定，让小动物感觉空间充裕。"
+msgstr "小动物永远不会察觉到，墙壁其实比看上去要近。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSCRITTERSPACEEXPANDER.EFFECT"
 msgid ""
-msgstr "按当前小动物所需，自动补足陆地空间和水域空间判定。按拓展格数计电（取两者较大值），有功耗上限。"
+msgstr "扩大本房间和水域内<link=\"CREATURES\">小动物</link>所感知的空间，直到它们不再感到<link=\"CREATURES\">拥挤</link>。\n\n每增加一格空间都会消耗<link=\"POWER\">电力</link>，有上限。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSCRITTERSPACEEXPANDER.NAME"
 msgid ""
@@ -101,11 +101,11 @@ msgstr "<link=\"RANCHPLUSCRITTERSPACEEXPANDER\">畜牧空间仪</link>"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSROOMSPACEEXPANDER.DESC"
 msgid ""
-msgstr "拉伸或压缩房间被判定的大小。"
+msgstr "房间有多大，全看怎么量。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSROOMSPACEEXPANDER.EFFECT"
 msgid ""
-msgstr "若房间满足某种房间（或其升级房间）除面积外的全部条件，就把面积判定扩大或缩小到刚好满足的最小变化量。扩大和缩小都按格计电，有功耗上限。"
+msgstr "当房间只差面积就能满足某种房间或其升级房间的全部要求时，把房间的判定面积调整到最接近的合格值。\n\n每增加或减少一格都会消耗<link=\"POWER\">电力</link>，有上限。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSROOMSPACEEXPANDER.NAME"
 msgid ""
@@ -113,59 +113,59 @@ msgstr "<link=\"RANCHPLUSROOMSPACEEXPANDER\">弹性空间仪</link>"
 
 msgctxt "STRINGS.RANCHPLUS.EXPANDER.CRITTER_STATUS"
 msgid ""
-msgstr "拓展中：陆地 +{0} / 水域 +{1}（{2}）"
+msgstr "扩展空间：陆地 +{0}，水域 +{1}（{2}）"
 
 msgctxt "STRINGS.RANCHPLUS.EXPANDER.ROOM_STATUS"
 msgid ""
-msgstr "房间面积 {0}（{1}，{2}）"
+msgstr "房间面积：{0}（{1}，{2}）"
 
 msgctxt "STRINGS.RANCHPLUS.EXPANDER.STANDBY"
 msgid ""
-msgstr "待机：本空腔已有同类空间仪生效"
+msgstr "待机：本房间已由另一台空间仪负责"
 
 msgctxt "STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP"
 msgid ""
-msgstr "按调整的格数计电，有功耗上限。"
+msgstr "每调整一格空间都会消耗电力，有上限"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.STATUS"
 msgid ""
-msgstr "微量营养肥：{0} / {1}"
+msgstr "微肥：{0}/{1}"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP"
 msgid ""
-msgstr "建筑内储存的微量营养肥（游戏内物品），可在此合成或由轨道送入。每份照料一株作物。"
+msgstr "在此生产或由运输轨道送入的微肥\n\n每份照料一株植物"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.TENDING"
 msgid ""
-msgstr "正在施肥：{0}（{1} W）"
+msgstr "照料 {0}：{1} W"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP"
 msgid ""
-msgstr "基础距离内为基础功耗，每远一段加功耗，路径上每格墙体加功耗。"
+msgstr "距离越远、建筑与植物之间的砖块越多，电力消耗越高"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.FERTILIZER.ACTIVE"
 msgid ""
-msgstr "储存的化肥低于 20% 时输出绿色信号"
+msgstr "当储存的肥料低于 20% 时，输出<b><style=\"logic_on\">绿色信号</style></b>"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.FERTILIZER.DESC"
 msgid ""
-msgstr "化肥不足"
+msgstr "肥料不足"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.FERTILIZER.INACTIVE"
 msgid ""
-msgstr "否则输出红色信号"
+msgstr "否则，输出<b><style=\"logic_off\">红色信号</style></b>"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.RANCHER.ACTIVE"
 msgid ""
-msgstr "正在处理小动物时输出绿色信号"
+msgstr "正在处理小动物时，输出<b><style=\"logic_on\">绿色信号</style></b>"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.RANCHER.DESC"
 msgid ""
-msgstr "工作中"
+msgstr "工作/空闲"
 
 msgctxt "STRINGS.RANCHPLUS.LOGIC.RANCHER.INACTIVE"
 msgid ""
-msgstr "空闲时输出红色信号"
+msgstr "否则，输出<b><style=\"logic_off\">红色信号</style></b>"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_EXPANDER"
 msgid ""
@@ -181,23 +181,23 @@ msgstr "通用"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CAT_RANCHER"
 msgid ""
-msgstr "照料机器"
+msgstr "自动养殖站"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CRITTER_MAX_WATTS.NAME"
 msgid ""
-msgstr "畜牧拓展器功耗上限"
+msgstr "畜牧空间仪功耗上限 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CRITTER_MAX_WATTS.TOOLTIP"
 msgid ""
-msgstr "自动畜牧拓展器的最大功耗。"
+msgstr "畜牧空间仪的最大电力消耗。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CRITTER_WATTS_PER_CELL.NAME"
 msgid ""
-msgstr "畜牧拓展器 W/格"
+msgstr "畜牧空间仪每格功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.CRITTER_WATTS_PER_CELL.TOOLTIP"
 msgid ""
-msgstr "每拓展一格陆地/水域空间的功耗。"
+msgstr "每增加一格小动物空间消耗的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BASE_DISTANCE.NAME"
 msgid ""
@@ -205,55 +205,55 @@ msgstr "基础距离 (格)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BASE_DISTANCE.TOOLTIP"
 msgid ""
-msgstr "基础功耗覆盖的距离，也是每段加价的步长。"
+msgstr "基础功耗覆盖的距离，也是之后每一段的长度。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BASE_WATTS.NAME"
 msgid ""
-msgstr "施肥基础功耗 (W)"
+msgstr "基础照料功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_BASE_WATTS.TOOLTIP"
 msgid ""
-msgstr "基础距离内的施肥功耗。"
+msgstr "基础距离内的照料功耗。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_CRAFT_TIME.NAME"
 msgid ""
-msgstr "合成时间 (秒)"
+msgstr "生产时间 (秒)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_CRAFT_TIME.TOOLTIP"
 msgid ""
-msgstr "合成一份所需秒数。"
+msgstr "生产一份微肥所需的时间。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_CRAFT_WATTS.NAME"
 msgid ""
-msgstr "合成功耗 (W)"
+msgstr "生产功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_CRAFT_WATTS.TOOLTIP"
 msgid ""
-msgstr "合成时的功耗。"
+msgstr "生产微肥时消耗的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_FARM_TILE_WATTS.NAME"
 msgid ""
-msgstr "每格农田加价 (W)"
+msgstr "途经土培砖功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_FARM_TILE_WATTS.TOOLTIP"
 msgid ""
-msgstr "机器与作物之间每格农田砖增加的功耗。"
+msgstr "建筑与植物之间每块土培砖增加的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_MAX_DOSES.NAME"
 msgid ""
-msgstr "最多储存份数"
+msgstr "储备份数"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_MAX_DOSES.TOOLTIP"
 msgid ""
-msgstr "预先合成备用的份数上限。"
+msgstr "预先备好的微肥份数。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_PER_DOSE.NAME"
 msgid ""
-msgstr "每份化肥量 (kg)"
+msgstr "每份肥料用量 (kg)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_PER_DOSE.TOOLTIP"
 msgid ""
-msgstr "合成一份微量营养肥消耗的化肥。"
+msgstr "生产一份微肥消耗的肥料。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_RANGE.NAME"
 msgid ""
@@ -261,71 +261,71 @@ msgstr "范围 (格)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_RANGE.TOOLTIP"
 msgid ""
-msgstr "向各方向的施肥距离；10 即 21x21。"
+msgstr "向各方向的作用距离。范围 10 覆盖 21x21 的区域。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_SOLID_TILE_WATTS.NAME"
 msgid ""
-msgstr "每格墙体加价 (W)"
+msgstr "途经固体砖块功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_SOLID_TILE_WATTS.TOOLTIP"
 msgid ""
-msgstr "机器与作物之间每格其他实心砖增加的功耗。"
+msgstr "建筑与植物之间每块其他固体砖块增加的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_STEP_WATTS.NAME"
 msgid ""
-msgstr "每段加价 (W)"
+msgstr "每段功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_STEP_WATTS.TOOLTIP"
 msgid ""
-msgstr "每多一段距离增加的功耗。"
+msgstr "超出基础距离后每多一段增加的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_STORAGE.NAME"
 msgid ""
-msgstr "化肥储量 (kg)"
+msgstr "肥料容量 (kg)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_STORAGE.TOOLTIP"
 msgid ""
-msgstr "化肥储存容量。"
+msgstr "肥料储存容量。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_TEND_TIME.NAME"
 msgid ""
-msgstr "施肥时间 (秒)"
+msgstr "照料时间 (秒)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_TEND_TIME.TOOLTIP"
 msgid ""
-msgstr "为一株作物施肥所需秒数。"
+msgstr "照料一株植物所需的时间。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.GROOM_TIME.NAME"
 msgid ""
-msgstr "抚摸时间 (秒)"
+msgstr "梳理时间 (秒)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.GROOM_TIME.TOOLTIP"
 msgid ""
-msgstr "照料一只所需秒数。"
+msgstr "梳理一只小动物所需的时间。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.GROOM_WATTS.NAME"
 msgid ""
-msgstr "抚摸机每只功耗"
+msgstr "每只梳理功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.GROOM_WATTS.TOOLTIP"
 msgid ""
-msgstr "每只正在照料的小动物的功耗（原版梳理站 0 W）。"
+msgstr "每只正在梳理的小动物消耗的电力。梳理站为 0 W。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MAX_CONCURRENT.NAME"
 msgid ""
-msgstr "空间模式最大同时数量"
+msgstr "空间模式数量上限"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MAX_CONCURRENT.TOOLTIP"
 msgid ""
-msgstr "同时处理数量滑条的上限。"
+msgstr "“同时处理数量”滑块的最大值。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MILK_STORAGE.NAME"
 msgid ""
-msgstr "挤奶机储量 (kg)"
+msgstr "挤奶站容量 (kg)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MILK_STORAGE.TOOLTIP"
 msgid ""
-msgstr "挤奶机的液体储量。"
+msgstr "自动挤奶站的液体储存。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MILK_TIME.NAME"
 msgid ""
@@ -333,15 +333,15 @@ msgstr "挤奶时间 (秒)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MILK_TIME.TOOLTIP"
 msgid ""
-msgstr "挤一只所需秒数。"
+msgstr "为一只小动物挤奶所需的时间。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MILK_WATTS.NAME"
 msgid ""
-msgstr "挤奶机每只功耗"
+msgstr "每只挤奶功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.MILK_WATTS.TOOLTIP"
 msgid ""
-msgstr "每只正在挤奶的小动物的功耗（原版挤奶站 0 W）。"
+msgstr "每只正在挤奶的小动物消耗的电力。挤奶站为 0 W。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.NUCLEAR_COST.NAME"
 msgid ""
@@ -349,55 +349,55 @@ msgstr "应用科学研究点数"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.NUCLEAR_COST.TOOLTIP"
 msgid ""
-msgstr "本 mod 科技需要的应用科学研究点（仅眼冒金星）。"
+msgstr "自动化养殖所需的应用科学研究点数。仅限眼冒金星。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.RANCH_IDLE_WATTS.NAME"
 msgid ""
-msgstr "待机惩罚 (W)"
+msgstr "待机功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.RANCH_IDLE_WATTS.TOOLTIP"
 msgid ""
-msgstr "照料机器开启时的固定功耗。"
+msgstr "本模组每座建筑启用时消耗的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.ROOM_MAX_WATTS.NAME"
 msgid ""
-msgstr "弹性空间仪功耗上限"
+msgstr "弹性空间仪功耗上限 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.ROOM_MAX_WATTS.TOOLTIP"
 msgid ""
-msgstr "弹性空间仪的最大功耗。"
+msgstr "弹性空间仪的最大电力消耗。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.ROOM_WATTS_PER_CELL.NAME"
 msgid ""
-msgstr "弹性空间仪 W/格"
+msgstr "弹性空间仪每格功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.ROOM_WATTS_PER_CELL.TOOLTIP"
 msgid ""
-msgstr "房间面积每扩大或缩小一格的功耗。"
+msgstr "每增加或减少一格房间面积消耗的电力。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.SHEAR_STORAGE.NAME"
 msgid ""
-msgstr "修剪站储量 (kg)"
+msgstr "修剪站容量 (kg)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.SHEAR_STORAGE.TOOLTIP"
 msgid ""
-msgstr "修剪站内置储存；放满后产物掉落在地上。"
+msgstr "自动修剪站的内部储存。储存满后产物会掉落在地上。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.SHEAR_TIME.NAME"
 msgid ""
-msgstr "剪毛时间 (秒)"
+msgstr "修剪时间 (秒)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.SHEAR_TIME.TOOLTIP"
 msgid ""
-msgstr "剪一只所需秒数。"
+msgstr "修剪一只小动物所需的时间。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.SHEAR_WATTS.NAME"
 msgid ""
-msgstr "剪毛机每只功耗"
+msgstr "每只修剪功耗 (W)"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.SHEAR_WATTS.TOOLTIP"
 msgid ""
-msgstr "每只正在剪毛的小动物的功耗（原版剪毛站 60 W）。"
+msgstr "每只正在修剪的小动物消耗的电力。修剪站为 60 W。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.TURBO_MULTIPLIER.NAME"
 msgid ""
@@ -405,39 +405,39 @@ msgstr "空间模式功耗倍率"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.TURBO_MULTIPLIER.TOOLTIP"
 msgid ""
-msgstr "空间模式下总功耗乘以该倍率。"
+msgstr "空间模式下总电力消耗乘以此数值。"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.NO_STABLE"
 msgid ""
-msgstr "需要位于畜舍"
+msgstr "需要畜舍"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.SLIDER_TITLE"
 msgid ""
-msgstr "空间模式同时处理数量"
+msgstr "同时处理数量"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.SLIDER_TOOLTIP"
 msgid ""
-msgstr "空间模式下最多同时处理 {0} 只。"
+msgstr "空间模式下最多同时处理<b>{0}</b>只小动物"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.SPACEMODE_TOOLTIP"
 msgid ""
-msgstr "无需小动物走到站点前，远程同时处理本畜舍或水域内的多只小动物。总功耗按倍率增加。"
+msgstr "无需小动物前来站点，同时处理本畜舍或水域内任意位置的多只小动物\n\n总电力消耗会增加"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.STATUS_ARRIVAL"
 msgid ""
-msgstr "等待小动物：机器前 {0} 只"
+msgstr "等待小动物：站点处 {0} 只"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.STATUS_SPACE"
 msgid ""
-msgstr "空间模式：处理中 {0} / {1}，排队 {2}"
+msgstr "空间模式：处理中 {0}/{1}，排队 {2}"
 
 msgctxt "STRINGS.RANCHPLUS.RANCHER.STATUS_TOOLTIP"
 msgid ""
-msgstr "标准模式处理走到站点前的一只小动物；空间模式远程处理畜舍内任意位置的小动物。"
+msgstr "标准模式处理前来站点的一只小动物\n\n空间模式处理畜舍或水域内任意位置的小动物"
 
 msgctxt "STRINGS.RANCHPLUS.SPACEMODE.LABEL"
 msgid ""
-msgstr "空间模式"
+msgstr "启用空间模式"
 
 msgctxt "STRINGS.RANCHPLUS.SPACEMODE.TITLE"
 msgid ""
@@ -445,7 +445,7 @@ msgstr "空间模式"
 
 msgctxt "STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.DESC"
 msgid ""
-msgstr "无需复制人即可梳理、修剪、挤奶、喂食、孵化和耕作的机器。"
+msgstr "让机器来梳理、修剪、挤奶、喂食、孵化和照料作物，复制人就能去忙别的了。"
 
 msgctxt "STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.NAME"
 msgid ""
