@@ -48,3 +48,11 @@ Release 构建会用 ILRepack 把 PLib 合并进 `RanchPlus.dll`，并把它和 
 ## 许可证
 
 [GPL-3.0](LICENSE)。打包进 `RanchPlus.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 发布到 Steam 创意工坊
+
+```powershell
+./workshop/upload.ps1 -SteamUser <Steam 用户名> -ChangeNote "更新说明"
+```
+
+脚本会构建 Release、只暂存要发布的文件，再用 SteamCMD 上传（首次运行时按提示输入密码和 Steam 令牌）。首次上传会创建条目并把 ID 写入 `workshop/publishedfileid.txt`，之后只更新内容和更新说明。加 `-DryRun` 只生成配置不上传。
