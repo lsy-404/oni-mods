@@ -60,3 +60,16 @@ if (-not $id) {
     Set-Content $idFile $response.publishedfileid -NoNewline
     Write-Host "Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=$($response.publishedfileid)"
 }
+
+# Each workshop/<steam language>/ folder sets the text Steam shows viewers using that language.
+$itemId = $(if ($id) { $id } else { $response.publishedfileid })
+foreach ($dir in Get-ChildItem $PSScriptRoot -Directory) {
+    $text = @{
+        publishedfileid = $itemId
+        language = $dir.Name
+        title = (Get-Content (Join-Path $dir.FullName "title.txt") -Raw -Encoding UTF8).Trim()
+        description = Get-Content (Join-Path $dir.FullName "description.txt") -Raw -Encoding UTF8
+    }
+    Invoke-RestMethod -Method Post -Uri "$($Uploader.TrimEnd('/'))/text" `
+        -Headers @{ Authorization = "Bearer $env:STEAM_UPLOADER_TOKEN" } -Form $text -TimeoutSec 600 | ConvertTo-Json
+}
