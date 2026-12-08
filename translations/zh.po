@@ -9,7 +9,7 @@ msgstr "选中建筑即可随时查看自动施肥机的范围。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.EFFECT"
 msgid ""
-msgstr "用<link=\"FERTILIZER\">肥料</link>生产<link=\"FARMSTATIONTOOLS\">微肥</link>，并施用于范围内的<link=\"PLANTS\">植物</link>以提升其生长速度。\n\n可穿透墙体。距离越远、途经的砖块越多，<link=\"POWER\">电力</link>消耗越高。\n\n可通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收<link=\"FERTILIZER\">肥料</link>和<link=\"FARMSTATIONTOOLS\">微肥</link>。"
+msgstr "用<link=\"FERTILIZER\">肥料</link>生产<link=\"FARMSTATIONTOOLS\">微肥</link>，并施用于范围内的<link=\"PLANTS\">植物</link>以提升其生长速度。\n\n可穿透墙体。距离越远、途经的砖块越多，<link=\"POWER\">电力</link>消耗越高。\n\n具有<link=\"FARMING2\">作物照料</link>技能的复制人可以操作它制作增效微肥，操作者的农业属性越高，效果持续越久。\n\n可通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收<link=\"FERTILIZER\">肥料</link>和<link=\"FARMSTATIONTOOLS\">微肥</link>。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSAUTOFERTILIZER.NAME"
 msgid ""
@@ -111,6 +111,22 @@ msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSROOMSPACEEXPANDER.NAME"
 msgid ""
 msgstr "<link=\"RANCHPLUSROOMSPACEEXPANDER\">弹性空间仪</link>"
 
+msgctxt "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.RANCHPLUSENRICHEDFERTILIZER.DESC"
+msgid ""
+msgstr "由熟练的农民在<link=\"RANCHPLUSAUTOFERTILIZER\">自动施肥机</link>制作的微肥。\n\n制作者的农业属性越高，施用后的农民的呵护持续越久。"
+
+msgctxt "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.RANCHPLUSENRICHEDFERTILIZER.NAME"
+msgid ""
+msgstr "<link=\"RANCHPLUSENRICHEDFERTILIZER\">增效微肥</link>"
+
+msgctxt "STRINGS.RANCHPLUS.ENRICHED.STATUS"
+msgid ""
+msgstr "增效：持续时间 +{0}"
+
+msgctxt "STRINGS.RANCHPLUS.ENRICHED.STATUS_TOOLTIP"
+msgid ""
+msgstr "由农业属性为<b>{0}</b>的复制人制作\n\n施用的农民的呵护会延长相应时间"
+
 msgctxt "STRINGS.RANCHPLUS.EXPANDER.CRITTER_STATUS"
 msgid ""
 msgstr "扩展空间：陆地 +{0}，水域 +{1}（{2}）"
@@ -127,13 +143,25 @@ msgctxt "STRINGS.RANCHPLUS.EXPANDER.STATUS_TOOLTIP"
 msgid ""
 msgstr "每调整一格空间都会消耗电力，有上限"
 
+msgctxt "STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_LABEL"
+msgid ""
+msgstr "允许制作增效微肥"
+
+msgctxt "STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TITLE"
+msgid ""
+msgstr "复制人操作"
+
+msgctxt "STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TOOLTIP"
+msgid ""
+msgstr "具有作物照料技能的复制人会操作这座建筑制作增效微肥\n\n增效微肥会优先于普通微肥使用"
+
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.STATUS"
 msgid ""
-msgstr "微肥：{0}/{1}"
+msgstr "微肥：{0}/{1}，增效：{2}"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP"
 msgid ""
-msgstr "在此生产或由运输轨道送入的微肥\n\n每份照料一株植物"
+msgstr "在此生产或由运输轨道送入的微肥，以及复制人制作的增效微肥\n\n每份照料一株植物"
 
 msgctxt "STRINGS.RANCHPLUS.FERTILIZER.TENDING"
 msgid ""
@@ -231,6 +259,14 @@ msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_CRAFT_WATTS.TOOLTIP"
 msgid ""
 msgstr "生产微肥时消耗的电力。"
 
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_ENRICH_TIME.NAME"
+msgid ""
+msgstr "增效微肥制作时间 (秒)"
+
+msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_ENRICH_TIME.TOOLTIP"
+msgid ""
+msgstr "复制人制作一份增效微肥的基础时间。农业属性越高越快。"
+
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_FARM_TILE_WATTS.NAME"
 msgid ""
 msgstr "途经土培砖功耗 (W)"
@@ -245,7 +281,7 @@ msgstr "储备份数"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_MAX_DOSES.TOOLTIP"
 msgid ""
-msgstr "预先备好的微肥份数。"
+msgstr "预先备好的微肥份数。增效微肥另有相同数量的上限。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.FERT_PER_DOSE.NAME"
 msgid ""

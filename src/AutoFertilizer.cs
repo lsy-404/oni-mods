@@ -7,7 +7,7 @@ using UnityEngine;
 namespace RanchPlus
 {
     [SerializationConfig(MemberSerialization.OptIn)]
-    public class AutoFertilizer : KMonoBehaviour, ISim1000ms, IRenderEveryTick
+    public class AutoFertilizer : KMonoBehaviour, ISim1000ms, IRenderEveryTick, ICheckboxControl
     {
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
 
@@ -21,11 +21,14 @@ namespace RanchPlus
             AccessTools.MethodDelegate<Action<Tinkerable>>(AccessTools.Method(typeof(Tinkerable), "UpdateVisual"));
 
         [Serialize] private float craftProgress;
+        [Serialize] private bool allowOperator = true;
 
         [MyCmpReq] private Operational operational;
         [MyCmpReq] private EnergyConsumer energyConsumer;
         [MyCmpReq] private KSelectable selectable;
         [MyCmpReq] private Storage storage;
+        [MyCmpReq] private FertilizerWorkable workable;
+        private Chore operatorChore;
 
         private Tinkerable target;
         private float tendProgress;
@@ -44,6 +47,20 @@ namespace RanchPlus
         // Micronutrient Fertilizer is a unit-mass item; one unit tends one crop.
         private int Doses => Mathf.FloorToInt(storage.GetAmountAvailable(Tools) / FarmStationToolsConfig.MASS + 0.001f);
 
+        private int EnrichedDoses
+        {
+            get
+            {
+                int count = 0;
+                foreach (GameObject item in storage.items)
+                    if (item != null && item.HasTag(EnrichedFertilizerConfig.TAG))
+                        count++;
+                return count;
+            }
+        }
+
+        private int TotalDoses => Doses + EnrichedDoses;
+
         protected override void OnSpawn()
         {
             base.OnSpawn();
@@ -52,6 +69,7 @@ namespace RanchPlus
 
         protected override void OnCleanUp()
         {
+            CancelOperatorChore();
             arm?.Destroy();
             base.OnCleanUp();
         }
@@ -67,6 +85,7 @@ namespace RanchPlus
             EjectForeignItems();
             bool lowFertilizer = storage.GetAmountAvailable(GameTags.Fertilizer) < Opt.FertilizerStorageKg * 0.2f;
             LogicOut.Send(this, lowFertilizer);
+            UpdateOperatorChore();
             if (!operational.IsOperational)
             {
                 target = null;
@@ -93,7 +112,7 @@ namespace RanchPlus
             doseSlot.Set(selectable, doseStatus, this);
             tendSlot.Set(selectable, target != null ? tendStatus : null, this);
 
-            MachineState state = tending ? MachineState.Working : Doses >= Opt.MaxDoses ? MachineState.AtLimit : MachineState.Idle;
+            MachineState state = tending ? MachineState.Working : Doses >= Opt.MaxDoses && EnrichedDoses >= Opt.MaxDoses ? MachineState.AtLimit : MachineState.Idle;
             Visuals.Apply(anim, state);
             arm?.SetTint(Visuals.For(state));
             Visuals.Play(anim, ref currentAnim, crafting || tending ? new HashedString[] { "working_loop", "on" } : new HashedString[] { "on" });
@@ -105,7 +124,7 @@ namespace RanchPlus
             for (int i = storage.items.Count - 1; i >= 0; i--)
             {
                 var item = storage.items[i];
-                if (item != null && !item.HasTag(GameTags.Fertilizer) && !item.HasTag(Tools))
+                if (item != null && !item.HasTag(GameTags.Fertilizer) && !item.HasTag(Tools) && !item.HasTag(EnrichedFertilizerConfig.TAG))
                     storage.Drop(item, true);
             }
         }
@@ -138,7 +157,7 @@ namespace RanchPlus
             }
             if (target == null)
             {
-                if (Doses <= 0)
+                if (TotalDoses <= 0)
                     return false;
                 target = FindTarget();
                 if (target == null)
@@ -150,8 +169,7 @@ namespace RanchPlus
             tendProgress += dt;
             if (tendProgress >= Opt.TendTime)
             {
-                storage.ConsumeIgnoringDisease(Tools, FarmStationToolsConfig.MASS);
-                Fertilize(target);
+                Fertilize(target, TakeDose());
                 target = null;
                 tendProgress = 0f;
             }
@@ -188,12 +206,83 @@ namespace RanchPlus
             return tinkerable.TryGetComponent(out Effects effects) && !effects.HasEffect(FarmTinkerEffect);
         }
 
-        // Same outcome as a crop tend by a duplicant with no Agriculture bonus.
-        private static void Fertilize(Tinkerable tinkerable)
+        // Enriched doses go first, strongest first; a plain dose equals a tend with no Agriculture bonus.
+        private float TakeDose()
         {
-            tinkerable.GetComponent<Effects>().Add(FarmTinkerEffect, true);
+            FertilizerPotency best = null;
+            foreach (GameObject item in storage.items)
+                if (item != null && item.TryGetComponent(out FertilizerPotency potency) && (best == null || potency.agriculture > best.agriculture))
+                    best = potency;
+            if (best == null)
+            {
+                storage.ConsumeIgnoringDisease(Tools, FarmStationToolsConfig.MASS);
+                return 1f;
+            }
+            float multiplier = best.DurationMultiplier;
+            storage.Remove(best.gameObject);
+            Util.KDestroyGameObject(best.gameObject);
+            return multiplier;
+        }
+
+        private static void Fertilize(Tinkerable tinkerable, float durationMultiplier)
+        {
+            EffectInstance effect = tinkerable.GetComponent<Effects>().Add(FarmTinkerEffect, true);
+            if (effect != null)
+                effect.timeRemaining *= durationMultiplier;
             UpdateVisual(tinkerable);
             UpdateChore(tinkerable);
+        }
+
+        private bool WantsOperator =>
+            allowOperator && operational.IsOperational && EnrichedDoses < Opt.MaxDoses
+            && storage.GetAmountAvailable(GameTags.Fertilizer) >= Opt.FertilizerPerDose;
+
+        private void UpdateOperatorChore()
+        {
+            bool want = WantsOperator;
+            if (want && operatorChore == null)
+                operatorChore = new WorkChore<FertilizerWorkable>(Db.Get().ChoreTypes.FarmingFabricate, workable, on_end: OnOperatorChoreEnd, only_when_operational: true);
+            else if (!want && operatorChore != null && operatorChore.driver == null)
+                CancelOperatorChore();
+        }
+
+        private void OnOperatorChoreEnd(Chore chore)
+        {
+            if (operatorChore == chore)
+                operatorChore = null;
+        }
+
+        private void CancelOperatorChore()
+        {
+            Chore chore = operatorChore;
+            operatorChore = null;
+            chore?.Cancel("Auto Fertilizer operator not needed");
+        }
+
+        // A skilled Duplicant turns one batch of Fertilizer into an enriched dose that carries their Agriculture.
+        public void CompleteEnrichedDose(WorkerBase worker)
+        {
+            if (storage.GetAmountAvailable(GameTags.Fertilizer) < Opt.FertilizerPerDose)
+                return;
+            storage.ConsumeIgnoringDisease(GameTags.Fertilizer, Opt.FertilizerPerDose);
+            GameObject dose = GameUtil.KInstantiate(Assets.GetPrefab(EnrichedFertilizerConfig.TAG), transform.GetPosition(), Grid.SceneLayer.Ore);
+            dose.GetComponent<FertilizerPotency>().agriculture = worker.GetAttributes().Get(Db.Get().Attributes.Botanist).GetTotalValue();
+            dose.SetActive(true);
+            storage.Store(dose, true);
+        }
+
+        public string CheckboxTitleKey => "STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TITLE";
+
+        public string CheckboxLabel => ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_LABEL");
+
+        public string CheckboxTooltip => ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TOOLTIP");
+
+        public bool GetCheckboxValue() => allowOperator;
+
+        public void SetCheckboxValue(bool value)
+        {
+            allowOperator = value;
+            UpdateOperatorChore();
         }
 
         public static float TendCost(int from, int to)
@@ -231,7 +320,7 @@ namespace RanchPlus
         public static void CreateStatusItems()
         {
             doseStatus = new StatusItem("RanchPlusDoses", ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
-            doseStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoFertilizer)data).Doses, Opt.MaxDoses);
+            doseStatus.resolveStringCallback = (str, data) => string.Format(str, ((AutoFertilizer)data).Doses, Opt.MaxDoses, ((AutoFertilizer)data).EnrichedDoses);
             tendStatus = new StatusItem("RanchPlusTending", ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.TENDING"), ModStrings.Get("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             tendStatus.resolveStringCallback = (str, data) =>
             {

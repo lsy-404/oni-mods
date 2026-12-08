@@ -123,7 +123,12 @@ namespace RanchPlus
                 "An auto fertilizer's range can be viewed at any time by selecting the building.",
                 "Produces " + Link("Micronutrient Fertilizer", "FARMSTATIONTOOLS") + " from " + Link("Fertilizer", "FERTILIZER") + " and applies it to " + Link("Plants", "PLANTS") + " in range to increase their growth rate.\n\n"
                 + "Reaches through walls. " + power + " use rises with distance and with every tile in the way.\n\n"
+                + "A Duplicant with the " + Link("Crop Tending", "FARMING2") + " skill can operate it to make " + "Enriched Micronutrient Fertilizer, whose effect lasts longer the higher the operator's Agriculture.\n\n"
                 + "Accepts " + Link("Fertilizer", "FERTILIZER") + " and " + Link("Micronutrient Fertilizer", "FARMSTATIONTOOLS") + " by " + Link("Conveyor Rail", "SOLIDCONDUIT") + ".");
+
+            string item = "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS." + EnrichedFertilizerConfig.ID.ToUpperInvariant();
+            Add(item + ".NAME", Link("Enriched Micronutrient Fertilizer", EnrichedFertilizerConfig.ID));
+            Add(item + ".DESC", "Micronutrient Fertilizer prepared by a skilled farmer at the " + Link("Auto Fertilizer", AutoFertilizerConfig.ID) + ".\n\nThe Farmer's Touch it applies lasts longer the higher the maker's Agriculture.");
         }
 
         private static void DefineUi()
@@ -145,8 +150,13 @@ namespace RanchPlus
             Logic(Add, "RANCHER", "Working/Idle", "while handling a critter");
             Logic(Add, "FERTILIZER", "Fertilizer Low", "when stored Fertilizer falls below 20%");
 
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient Fertilizer: {0} / {1}");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Micronutrient Fertilizer produced here or delivered by Conveyor Rail\n\nEach dose tends one plant");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient Fertilizer: {0} / {1}, Enriched: {2}");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TITLE", "Duplicant Operation");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_LABEL", "Allow Enriched Production");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TOOLTIP", "Duplicants with the Crop Tending skill operate this building to make Enriched Micronutrient Fertilizer\n\nEnriched doses are used before plain ones");
+            Add("STRINGS.RANCHPLUS.ENRICHED.STATUS", "Potency: +{0} Duration");
+            Add("STRINGS.RANCHPLUS.ENRICHED.STATUS_TOOLTIP", "Made by a Duplicant with <b>{0}</b> Agriculture\n\nThe Farmer's Touch it applies lasts longer by this amount");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Micronutrient Fertilizer produced here or delivered by Conveyor Rail, and Enriched Micronutrient Fertilizer made by Duplicants\n\nEach dose tends one plant");
             Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING", "Tending {0}: {1} W");
             Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP", "Power use rises with distance and with every tile between the building and the plant");
         }
@@ -187,7 +197,8 @@ namespace RanchPlus
             Option("FERT_CRAFT_TIME", "Production time (s)", "Time needed to produce one dose of Micronutrient Fertilizer.");
             Option("FERT_CRAFT_WATTS", "Production power (W)", "Power consumed while producing Micronutrient Fertilizer.");
             Option("FERT_TEND_TIME", "Tending time (s)", "Time needed to tend one plant.");
-            Option("FERT_MAX_DOSES", "Stored doses", "Doses of Micronutrient Fertilizer kept ready.");
+            Option("FERT_MAX_DOSES", "Stored doses", "Doses of Micronutrient Fertilizer kept ready. Enriched doses have their own limit of the same size.");
+            Option("FERT_ENRICH_TIME", "Enriched production time (s)", "Base time a Duplicant needs to make one enriched dose. Faster with higher Agriculture.");
             Option("FERT_STORAGE", "Fertilizer capacity (kg)", "Fertilizer storage capacity.");
             Option("FERT_RANGE", "Range (tiles)", "Reach in every direction. A range of 10 covers a 21x21 area.");
             Option("FERT_BASE_WATTS", "Base tending power (W)", "Tending power within the base distance.");
