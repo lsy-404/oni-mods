@@ -126,10 +126,15 @@ namespace RanchPlus
         [JsonProperty]
         public int MaxDoses { get; set; } = 10;
 
-        [Option(Prefix + "FERT_ENRICH_TIME.NAME", Prefix + "FERT_ENRICH_TIME.TOOLTIP", CatFertilizer)]
+        [Option(Prefix + "FERT_OPERATE_TIME.NAME", Prefix + "FERT_OPERATE_TIME.TOOLTIP", CatFertilizer)]
         [Limit(1, 600)]
         [JsonProperty]
-        public float EnrichWorkTime { get; set; } = 15f;
+        public float OperateWorkTime { get; set; } = 15f;
+
+        [Option(Prefix + "FERT_BONUS_CYCLES.NAME", Prefix + "FERT_BONUS_CYCLES.TOOLTIP", CatFertilizer)]
+        [Limit(0.1, 10)]
+        [JsonProperty]
+        public float OperatorBonusCycles { get; set; } = 1f;
 
         [Option(Prefix + "FERT_STORAGE.NAME", Prefix + "FERT_STORAGE.TOOLTIP", CatFertilizer)]
         [Limit(10, 10000)]

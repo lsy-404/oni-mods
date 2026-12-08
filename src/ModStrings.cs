@@ -123,7 +123,7 @@ namespace RanchPlus
                 "An auto fertilizer's range can be viewed at any time by selecting the building.",
                 "Produces " + Link("Micronutrient Fertilizer", "FARMSTATIONTOOLS") + " from " + Link("Fertilizer", "FERTILIZER") + " and applies it to " + Link("Plants", "PLANTS") + " in range to increase their growth rate.\n\n"
                 + "Reaches through walls. " + power + " use rises with distance and with every tile in the way.\n\n"
-                + "A Duplicant with the " + Link("Crop Tending", "FARMING2") + " skill can operate it to make Micronutrient Fertilizer with an operator bonus equal to half their Machinery plus half their Agriculture, rounded down. Doses with a bonus are used first, including when Duplicants tend plants by hand.\n\n"
+                + "A Duplicant with the " + Link("Crop Tending", "FARMING2") + " skill can operate it once to grant an operator bonus for a while, equal to half their Machinery plus half their Agriculture, rounded down. Each dose applied during that time counts as a tend with that much extra Agriculture.\n\n"
                 + "Accepts " + Link("Fertilizer", "FERTILIZER") + " and " + Link("Micronutrient Fertilizer", "FARMSTATIONTOOLS") + " by " + Link("Conveyor Rail", "SOLIDCONDUIT") + ".");
 
         }
@@ -147,13 +147,13 @@ namespace RanchPlus
             Logic(Add, "RANCHER", "Working/Idle", "while handling a critter");
             Logic(Add, "FERTILIZER", "Fertilizer Low", "when stored Fertilizer falls below 20%");
 
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient Fertilizer: {0} / {1}, With Bonus: {2}");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS", "Micronutrient Fertilizer: {0} / {1}");
             Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TITLE", "Duplicant Operation");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_LABEL", "Allow Operated Production");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TOOLTIP", "Duplicants with the Crop Tending skill operate this building to make Micronutrient Fertilizer with an operator bonus\n\nBonus: half the operator's Machinery plus half their Agriculture, rounded down\n\nDoses with a bonus are used first");
-            Add("STRINGS.RANCHPLUS.FERTILIZERBONUS.STATUS", "Operator Bonus: +{0} Agriculture");
-            Add("STRINGS.RANCHPLUS.FERTILIZERBONUS.STATUS_TOOLTIP", "Made by a Duplicant at the Auto Fertilizer\n\nTending with this dose adds <b>{0}</b> Agriculture, so Farmer's Touch lasts <b>{1}</b> longer");
-            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Micronutrient Fertilizer produced here, delivered by Conveyor Rail or made by Duplicants with an operator bonus\n\nEach dose tends one plant");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_LABEL", "Allow Duplicant Operation");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.OPERATOR_TOOLTIP", "Duplicants with the Crop Tending skill operate this building whenever its operator bonus runs out\n\nBonus: half the operator's Machinery plus half their Agriculture, rounded down");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.BONUS_STATUS", "Operator Bonus: +{0} Agriculture ({1})");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.BONUS_TOOLTIP", "A Duplicant has operated this building\n\nEach dose applied adds <b>{0}</b> Agriculture to the tend, so Farmer's Touch lasts <b>{1}</b> longer");
+            Add("STRINGS.RANCHPLUS.FERTILIZER.STATUS_TOOLTIP", "Micronutrient Fertilizer produced here or delivered by Conveyor Rail\n\nEach dose tends one plant");
             Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING", "Tending {0}: {1} W");
             Add("STRINGS.RANCHPLUS.FERTILIZER.TENDING_TOOLTIP", "Power use rises with distance and with every tile between the building and the plant");
         }
@@ -194,8 +194,9 @@ namespace RanchPlus
             Option("FERT_CRAFT_TIME", "Production time (s)", "Time needed to produce one dose of Micronutrient Fertilizer.");
             Option("FERT_CRAFT_WATTS", "Production power (W)", "Power consumed while producing Micronutrient Fertilizer.");
             Option("FERT_TEND_TIME", "Tending time (s)", "Time needed to tend one plant.");
-            Option("FERT_MAX_DOSES", "Stored doses", "Doses of Micronutrient Fertilizer kept ready. Doses with an operator bonus have their own limit of the same size.");
-            Option("FERT_ENRICH_TIME", "Operated production time (s)", "Base time a Duplicant needs to make one dose with an operator bonus. Faster with higher Agriculture.");
+            Option("FERT_MAX_DOSES", "Stored doses", "Doses of Micronutrient Fertilizer kept ready.");
+            Option("FERT_OPERATE_TIME", "Operation time (s)", "Base time a Duplicant needs to operate the building. Faster with higher Agriculture.");
+            Option("FERT_BONUS_CYCLES", "Operator bonus duration (cycles)", "How long the operator bonus lasts after one operation.");
             Option("FERT_STORAGE", "Fertilizer capacity (kg)", "Fertilizer storage capacity.");
             Option("FERT_RANGE", "Range (tiles)", "Reach in every direction. A range of 10 covers a 21x21 area.");
             Option("FERT_BASE_WATTS", "Base tending power (W)", "Tending power within the base distance.");
