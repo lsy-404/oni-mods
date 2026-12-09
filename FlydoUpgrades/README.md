@@ -108,7 +108,7 @@
 
 ## AI 披露
 
-本模组使用 AI（Claude Opus 5.5）编写。三种站点的外观零件由 AI（ChatGPT）生成，再经脚本抠图、缩放并打包（`art/make-station-parts.py`、`art/make-station-kanim.py`）。
+本模组使用 AI（Claude Opus 5.5）编写。三种站点的外观零件和飞寻机的机身零件由 AI（ChatGPT）生成，再经脚本抠图、缩放并打包（`art/make-station-parts.py`、`art/make-station-kanim.py`、`art/make-drone-kanim.py`）。飞寻机沿用原版的骨架和动作。
 
 ## 许可证
 

@@ -54,7 +54,7 @@ Spaced Out!. A 3x3 building in the Radiation menu, unlocked with Radbolt Contain
 Every recipe and station can be turned off, and amounts, multipliers, tanks, rates and thresholds can be changed.
 
 [h2]AI Disclosure[/h2]
-This mod was written with AI (Claude Opus 5.5). The station art was generated with AI (ChatGPT).
+This mod was written with AI (Claude Opus 5.5). The station and Flydo art was generated with AI (ChatGPT).
 
 [h2]Source[/h2]
 https://github.com/lsy-404/oni-mods/tree/main/FlydoUpgrades

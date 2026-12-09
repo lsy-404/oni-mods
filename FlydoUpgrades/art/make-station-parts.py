@@ -46,8 +46,8 @@ PARTS = {
     ],
     "powerbank": [
         ("body", 15, 474, 484, [1]),
-        ("glass_dome_fg", 0, 259, 273, [2, 3, 4, 11]),
-        ("electrobank_l", 0, 96, 155, [13]),
+        ("glass_dome_fg", 0, 259, 273, [2, 3, 4, 5]),
+        ("electrobank_l", 0, 96, 155, [8]),
     ],
 }
 
