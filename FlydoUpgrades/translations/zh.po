@@ -23,11 +23,9 @@ msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESRADBOLTSTATION.EFFECT"
 msgid ""
 msgstr "像<link=\"HEPBATTERY\">辐射粒子蓄存器</link>一样，通过输入端口接收并储存辐射粒子，无需电力。
 
-辐射粒子不足的<link=\"FETCHDRONE\">辐射粒子飞寻机</link>会飞往所在世界中存有辐射粒子的最近的充能站，从中补满自己的储罐。充能不受逻辑输入影响。
+辐射粒子不足的<link=\"FETCHDRONE\">辐射粒子飞寻机</link>会飞往所在世界中存有辐射粒子的最近的充能站，从中补满自己的储罐。
 
-逻辑输入收到<b><style=\"logic_on\">绿色信号</style></b>时，只要储存的辐射粒子达到所选阈值，充能站还会通过输出端口发射辐射粒子，因此充能站可以串联。库存充满时输出<b><style=\"logic_on\">绿色信号</style></b>。
-
-建筑被禁用时，库存的辐射粒子会迅速衰减。
+逻辑输入收到<b><style=\"logic_off\">红色信号</style></b>时停止充能，辐射粒子照常接收并储存。库存充满时输出<b><style=\"logic_on\">绿色信号</style></b>。
 
 耗尽辐射粒子的飞寻机可以用“移动到”工具搬到充能站上。"
 

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using KSerialization;
 using TUNING;
@@ -12,7 +11,6 @@ namespace FlydoUpgrades
 
         internal static readonly Color32 Tint = new Color32(200, 120, 255, 255);
 
-        internal static readonly HashedString EmitPort = "FlydoUpgradesRadboltEmit";
         private const string FullPort = "FlydoUpgradesRadboltFull";
 
         public override string[] GetRequiredDlcIds() => DlcManager.EXPANSION1;
@@ -27,9 +25,7 @@ namespace FlydoUpgrades
             def.ViewMode = OverlayModes.Radiation.ID;
             def.UseHighEnergyParticleInputPort = true;
             def.HighEnergyParticleInputOffset = new CellOffset(0, 1);
-            def.UseHighEnergyParticleOutputPort = true;
-            def.HighEnergyParticleOutputOffset = new CellOffset(0, 2);
-            def.LogicInputPorts = new List<LogicPorts.Port> { LogicPorts.Port.InputPort(EmitPort, new CellOffset(-1, 1), STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_ACTIVE, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_INACTIVE) };
+            def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(new CellOffset(-1, 1));
             def.LogicOutputPorts = new List<LogicPorts.Port> { LogicPorts.Port.OutputPort(FullPort, new CellOffset(1, 1), STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_STORAGE, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_STORAGE_ACTIVE, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_STORAGE_INACTIVE) };
             def.AddSearchTerms(STRINGS.SEARCH_TERMS.ROBOT);
             GeneratedBuildings.RegisterWithOverlay(OverlayScreen.RadiationIDs, ID);
@@ -40,8 +36,8 @@ namespace FlydoUpgrades
         {
             Prioritizable.AddRef(go);
             go.AddOrGet<Operational>();
+            go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<LoopingSounds>();
-            go.AddOrGet<CopyBuildingSettings>();
             HighEnergyParticleStorage storage = go.AddOrGet<HighEnergyParticleStorage>();
             storage.capacity = FlydoUpgradesOptions.Instance.RadboltStationCapacity;
             storage.autoStore = true;
@@ -62,14 +58,17 @@ namespace FlydoUpgrades
             Tints.Set(go, Tint);
         }
 
-        public override void DoPostConfigureComplete(GameObject go) => go.AddOrGet<RadboltStation>();
+        public override void DoPostConfigureComplete(GameObject go)
+        {
+            go.AddOrGet<RadboltStation>();
+            // Keeps storing radbolts while the logic input has charging switched off.
+            go.AddOrGet<HighEnergyParticlePort>().requireOperational = false;
+        }
     }
 
-    // Chamber-style radbolt storage that also fills docked Radbolt Flydos; only the output port honours the logic input.
-    public sealed class RadboltStation : KMonoBehaviour, ISim1000ms, ISingleSliderControl
+    // Stores radbolts from its input port and fills docked Radbolt Flydos while enabled.
+    public sealed class RadboltStation : KMonoBehaviour, ISim1000ms
     {
-        private const float DecayPerSecond = 0.05f;
-
         internal static readonly List<RadboltStation> All = new List<RadboltStation>();
 
         // The whole 3x3 footprint plus a ring around it, so the Flydo may stop wherever it fits.
@@ -82,10 +81,6 @@ namespace FlydoUpgrades
         private KBatchedAnimController anim;
         private MeterController meter;
         private bool? lit;
-        private Guid decayStatus = Guid.Empty;
-
-        [Serialize]
-        private float threshold = 50f;
 
         internal IReadOnlyList<CellOffset> ApproachOffsets => Approach;
 
@@ -102,18 +97,6 @@ namespace FlydoUpgrades
                 for (int x = -2; x <= 2; x++)
                     offsets.Add(new CellOffset(x, y));
             return offsets.ToArray();
-        }
-
-        protected override void OnPrefabInit()
-        {
-            base.OnPrefabInit();
-            Subscribe((int)GameHashes.CopySettings, OnCopySettings);
-        }
-
-        private void OnCopySettings(object data)
-        {
-            if (data is GameObject source && source.TryGetComponent(out RadboltStation other))
-                threshold = other.threshold;
         }
 
         protected override void OnSpawn()
@@ -149,11 +132,9 @@ namespace FlydoUpgrades
         // A Flydo that ran dry cannot fly in; a Duplicant can move it onto the station with the Move To tool.
         public void Sim1000ms(float dt)
         {
-            UpdateDecay(dt);
             UpdateVisuals();
             if (!InUse || !HasRadbolts)
                 return;
-            Emit();
             int world = gameObject.GetMyWorldId();
             foreach (FlydoRadboltMonitor.Instance flydo in new List<FlydoRadboltMonitor.Instance>(FlydoRadboltMonitor.All))
             {
@@ -171,51 +152,6 @@ namespace FlydoUpgrades
                 }
             }
         }
-
-        // A disabled station loses radbolts like a disabled Radbolt Chamber.
-        private void UpdateDecay(float dt)
-        {
-            bool decaying = !operational.IsOperational && storage.Particles > 0f;
-            if (decaying)
-                storage.ConsumeAndGet(dt * DecayPerSecond);
-            if (decaying != (decayStatus != Guid.Empty))
-            {
-                KSelectable selectable = GetComponent<KSelectable>();
-                decayStatus = decaying ? selectable.AddStatusItem(Db.Get().BuildingStatusItems.LosingRadbolts) : selectable.RemoveStatusItem(decayStatus);
-            }
-        }
-
-        // Fires one radbolt of the threshold's size whenever the wired logic input is green and storage holds that much.
-        private void Emit()
-        {
-            LogicPorts ports = GetComponent<LogicPorts>();
-            if (!InUse || threshold <= 0f || storage.Particles < threshold || !ports.IsPortConnected(RadboltStationConfig.EmitPort) || ports.GetInputValue(RadboltStationConfig.EmitPort) == 0)
-                return;
-            int cell = GetComponent<Building>().GetHighEnergyParticleOutputCell();
-            GameObject bolt = GameUtil.KInstantiate(Assets.GetPrefab("HighEnergyParticle"), Grid.CellToPosCCC(cell, Grid.SceneLayer.FXFront2), Grid.SceneLayer.FXFront2);
-            bolt.SetActive(true);
-            HighEnergyParticle particle = bolt.GetComponent<HighEnergyParticle>();
-            particle.payload = storage.ConsumeAndGet(threshold);
-            particle.SetDirection(EightDirection.Up);
-        }
-
-        public string SliderTitleKey => "STRINGS.UI.UISIDESCREENS.RADBOLTTHRESHOLDSIDESCREEN.TITLE";
-
-        public string SliderUnits => STRINGS.UI.UNITSUFFIXES.HIGHENERGYPARTICLES.PARTRICLES;
-
-        public int SliderDecimalPlaces(int index) => 0;
-
-        public float GetSliderMin(int index) => 0f;
-
-        public float GetSliderMax(int index) => 100f;
-
-        public float GetSliderValue(int index) => threshold;
-
-        public void SetSliderValue(float value, int index) => threshold = value;
-
-        public string GetSliderTooltipKey(int index) => "STRINGS.UI.UISIDESCREENS.RADBOLTTHRESHOLDSIDESCREEN.TOOLTIP";
-
-        public string GetSliderTooltip(int index) => string.Format(Strings.Get("STRINGS.UI.UISIDESCREENS.RADBOLTTHRESHOLDSIDESCREEN.TOOLTIP"), threshold);
 
         internal void Service(FlydoRadboltMonitor.Instance flydo)
         {
