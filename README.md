@@ -24,9 +24,9 @@ dotnet build <Mod>/<Mod>.csproj -c Release
 - 第一次运行时创建创意工坊条目（标题和简介取自 `<Mod>/workshop/english/`，预览图为 `<Mod>/workshop/preview.jpg`），并把条目 ID 写入 `<Mod>/workshop/publishedfileid.txt`；之后只更新内容。
 - 每次运行最后，按 `<Mod>/workshop/<Steam 语言名>/` 下的 `title.txt` 和 `description.txt` 写入各语言的标题和简介，再按 `<Mod>/workshop/tags.txt` 设置分类和 DLC 兼容标签。
 
-需要环境变量 `STEAM_UPLOADER_TOKEN`，服务地址默认为 `https://api.leisiyu.dev/platform/steam/workshop`，可用 `-Uploader` 或 `STEAM_UPLOADER_URL` 覆盖。加 `-DryRun` 只构建和打包。
+加 `-DryRun` 只构建和打包。
 
-简介里的 DLC 兼容图标在 `docs/badges/`，由 `docs/make-badges.py` 生成。
+简介里的 DLC 兼容图标在 `docs/badges/`，由 `docs/make-badges.py` 生成；体量接近 DLC 的大型模组（目前是工业革命）也按同样方式生成图标。
 
 ## 许可证
 

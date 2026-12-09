@@ -1,5 +1,5 @@
 [h1]飞寻机升级[/h1]
-[img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BaseYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/SpacedOutYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/FrostyYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BionicYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/PrehistoricYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/AquaticYes.png[/img]
+[img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BaseYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/SpacedOutYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/FrostyYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BionicYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/PrehistoricYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/AquaticYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/IndustrialRevolutionYes.png[/img]
 
 飞寻机会溺水、搬得少，干到一半没电了还得等复制人送移动电源。飞寻机升级为它们带来其他动力来源、六种升级，以及让它们自己维持运转的站点。
 

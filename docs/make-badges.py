@@ -1,6 +1,7 @@
-# Builds docs/badges/<Content><Yes|No>.png from the Steam store capsules: python docs/make-badges.py
+# Builds docs/badges/<Content><Yes|No>.png from Steam store capsules and Workshop previews: python docs/make-badges.py
 import io
 import json
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -14,7 +15,12 @@ CONTENT = {
     "Prehistoric": 3655420,
     "Aquatic": 4310080,
 }
+# Mods big enough to treat like a DLC, keyed by their Workshop item.
+WORKSHOP = {
+    "IndustrialRevolution": 3557584850,
+}
 OUT = Path(__file__).resolve().parent / "badges"
+SIZE = (231, 87)
 
 
 def capsule(appid: int) -> Image.Image:
@@ -22,6 +28,24 @@ def capsule(appid: int) -> Image.Image:
         url = json.load(r)[str(appid)]["data"]["capsule_image"]
     with urllib.request.urlopen(url) as r:
         return Image.open(io.BytesIO(r.read())).convert("RGBA")
+
+
+def workshop_preview(item: int) -> Image.Image:
+    data = urllib.parse.urlencode({"itemcount": 1, "publishedfileids[0]": item}).encode()
+    with urllib.request.urlopen("https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/", data) as r:
+        url = json.load(r)["response"]["publishedfiledetails"][0]["preview_url"]
+    with urllib.request.urlopen(url) as r:
+        art = Image.open(io.BytesIO(r.read())).convert("RGBA")
+    # Center-crop to the capsule aspect so it sits in a row with the DLC badges.
+    w, h = art.size
+    target = SIZE[0] / SIZE[1]
+    if w / h > target:
+        cw = int(h * target)
+        art = art.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
+    else:
+        ch = int(w / target)
+        art = art.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
+    return art.resize(SIZE, Image.LANCZOS)
 
 
 def mark(image: Image.Image, yes: bool) -> Image.Image:
@@ -46,7 +70,9 @@ def mark(image: Image.Image, yes: bool) -> Image.Image:
 
 
 OUT.mkdir(exist_ok=True)
-for name, appid in CONTENT.items():
-    art = capsule(appid)
+sources = {name: (lambda appid=appid: capsule(appid)) for name, appid in CONTENT.items()}
+sources.update({name: (lambda item=item: workshop_preview(item)) for name, item in WORKSHOP.items()})
+for name, load in sources.items():
+    art = load()
     for yes in (True, False):
         mark(art, yes).convert("RGB").save(OUT / f"{name}{'Yes' if yes else 'No'}.png", optimize=True)
