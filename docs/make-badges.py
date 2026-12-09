@@ -5,7 +5,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 CONTENT = {
     "Base": 457140,
@@ -36,16 +36,12 @@ def workshop_preview(item: int) -> Image.Image:
         url = json.load(r)["response"]["publishedfiledetails"][0]["preview_url"]
     with urllib.request.urlopen(url) as r:
         art = Image.open(io.BytesIO(r.read())).convert("RGBA")
-    # Center-crop to the capsule aspect so it sits in a row with the DLC badges.
+    # The whole preview, fitted to the capsule height over a blurred fill of itself.
     w, h = art.size
-    target = SIZE[0] / SIZE[1]
-    if w / h > target:
-        cw = int(h * target)
-        art = art.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
-    else:
-        ch = int(w / target)
-        art = art.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
-    return art.resize(SIZE, Image.LANCZOS)
+    fill = art.resize(SIZE, Image.LANCZOS).filter(ImageFilter.GaussianBlur(8))
+    fitted = art.resize((round(w * SIZE[1] / h), SIZE[1]), Image.LANCZOS)
+    fill.alpha_composite(fitted, ((SIZE[0] - fitted.width) // 2, 0))
+    return fill
 
 
 def mark(image: Image.Image, yes: bool) -> Image.Image:
