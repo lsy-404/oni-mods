@@ -27,7 +27,7 @@
 每座建筑都有自己的动画部件：待机时指示灯慢闪，工作时播放对应动画（转刷、剪刀、滴奶、落料、孵化光晕、施肥雾气、齿轮、扫描波纹、心电图）。
 
 [h2]AI 披露[/h2]
-本模组使用 AI（Claude Opus 5.5）编写。建筑外观由 AI（ChatGPT）生成。
+本模组使用 AI（Claude Opus 5.5）编写。建筑外观和封面插画由 AI（ChatGPT）生成。
 
 [h2]源代码[/h2]
 https://github.com/lsy-404/oni-mods/tree/main/RanchPlus

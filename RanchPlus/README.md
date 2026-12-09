@@ -43,7 +43,7 @@
 
 ## AI 披露
 
-本模组使用 AI（Claude Opus 5.5）编写。各建筑的外观零件由 AI（ChatGPT）生成，再经脚本抠图、缩放并打包成覆盖原版动画的贴图（`art/ranch_parts.py`、`art/make-art.py`）。
+本模组使用 AI（Claude Opus 5.5）编写。各建筑的外观零件由 AI（ChatGPT）生成，再经脚本抠图、缩放并打包成覆盖原版动画的贴图（`art/ranch_parts.py`、`art/make-art.py`）。创意工坊封面插画也由 AI（ChatGPT）生成，标题由 `art/compose-cover.py` 加上。
 
 ## 许可证
 

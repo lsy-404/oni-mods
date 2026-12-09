@@ -57,7 +57,7 @@
 每种配方和站点都可以关闭，用量、倍率、储罐、速度和阈值都可修改。
 
 [h2]AI 披露[/h2]
-本模组使用 AI（Claude Opus 5.5）编写，站点和飞寻机外观由 AI（ChatGPT）生成。
+本模组使用 AI（Claude Opus 5.5）编写，站点和飞寻机外观以及封面插画由 AI（ChatGPT）生成。
 
 [h2]源代码[/h2]
 https://github.com/lsy-404/oni-mods/tree/main/FlydoUpgrades

@@ -1,52 +1,29 @@
-# Writes workshop/preview.jpg from the Bionic Booster Pack store art: python art/compose-cover.py
-import io
-import json
-import urllib.request
+# Builds workshop/preview.jpg from the generated art: python art/compose-cover.py
 from pathlib import Path
-
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
-
-ROOT = Path(__file__).resolve().parent.parent
-SIZE = 640
-
-
-def store_art(appid: int) -> Image.Image:
-    with urllib.request.urlopen(f"https://store.steampowered.com/api/appdetails?appids={appid}&filters=basic") as r:
-        url = json.load(r)[str(appid)]["data"]["header_image"]
-    with urllib.request.urlopen(url) as r:
-        return Image.open(io.BytesIO(r.read())).convert("RGB")
-
-
-def font(size: int) -> ImageFont.FreeTypeFont:
-    for name in ("msyhbd.ttc", "msyh.ttc", "arialbd.ttf"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
-
-
-art = store_art(3302470)
-scale = SIZE / art.height
-bg = art.resize((int(art.width * scale), SIZE), Image.LANCZOS)
-left = (bg.width - SIZE) // 2
-bg = bg.crop((left, 0, left + SIZE, SIZE)).filter(ImageFilter.GaussianBlur(3))
-shade = Image.new("RGB", bg.size, (20, 16, 40))
-cover = Image.blend(bg, shade, 0.45)
-
-draw = ImageDraw.Draw(cover)
-colors = [(80, 170, 255), (255, 170, 60), (120, 230, 120)]
-for i, color in enumerate(colors):
-    x = 120 + i * 200
-    draw.ellipse((x - 70, 250, x + 70, 390), outline=color, width=10)
-    draw.polygon([(x - 35, 300), (x + 35, 300), (x, 350)], fill=color)
-
-def centered(text: str, y: int, size: int):
-    f = font(size)
-    w = draw.textlength(text, font=f)
-    draw.text(((SIZE - w) / 2, y), text, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(10, 10, 20))
-
-centered("Flydo Upgrades", 70, 74)
-centered("飞寻机升级", 160, 64)
-centered("Waterproof · Heavy · Fast · Loading Station", 450, 26)
-cover.save(ROOT / "workshop" / "preview.jpg", quality=90)
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+root = Path(__file__).resolve().parent.parent
+src, out = root / "art" / "cover-art.png", root / "workshop" / "preview.jpg"
+im = Image.open(src).convert("RGBA")
+W, H = im.size
+# Darken the top band so the title stays readable over the art.
+shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+d = ImageDraw.Draw(shade)
+for y in range(0, 380):
+    d.line([(0, y), (W, y)], fill=(8, 20, 18, int(200 * (1 - y / 380) ** 1.3)))
+im = Image.alpha_composite(im, shade)
+zh = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 150)
+en = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 76)
+def centered(text, font, y, fill):
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    w = ld.textlength(text, font=font)
+    x = (W - w) / 2
+    ld.text((x, y), text, font=font, fill=(0, 0, 0, 255), stroke_width=10, stroke_fill=(10, 24, 20, 255))
+    glow = layer.filter(ImageFilter.GaussianBlur(10))
+    base = Image.alpha_composite(glow, layer)
+    ImageDraw.Draw(base).text((x, y), text, font=font, fill=fill)
+    return base
+im = Image.alpha_composite(im, centered("飞寻机升级", zh, 40, (250, 238, 190, 255)))
+im = Image.alpha_composite(im, centered("Flydo Upgrades", en, 225, (120, 200, 255, 255)))
+# Steam rejects preview images over 1 MB.
+im.convert("RGB").save(out, quality=90, optimize=True, progressive=True)
