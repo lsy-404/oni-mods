@@ -99,19 +99,27 @@ msgstr "燃料飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.LIQUID_SPEED"
 msgid ""
-msgstr "液体中的速度：×{0}"
+msgstr "液体中的速度：每秒 {0} 格"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.POWER_BATTERY"
 msgid ""
-msgstr "靠<link=\"ELECTROBANK\">移动电源</link>运转"
+msgstr "靠<link=\"ELECTROBANK\">移动电源</link>运转，耗电 {0}"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.POWER_FUEL"
 msgid ""
-msgstr "燃料罐 {0}，排气罐 {1}"
+msgstr "燃料罐 {0}，效率 1.0 的燃料每周期消耗 {1}，排气罐 {2}"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.POWER_RADBOLT"
 msgid ""
-msgstr "最多储存 {0} 个辐射粒子"
+msgstr "最多储存 {0} 个辐射粒子，每周期消耗 {1} 个"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.NO_HAULING"
+msgid ""
+msgstr "不接运送任务"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RECIPE"
+msgid ""
+msgstr "配方"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RADBOLT.DESC"
 msgid ""
@@ -123,7 +131,7 @@ msgstr "辐射粒子飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.SPEED"
 msgid ""
-msgstr "飞行速度：×{0}"
+msgstr "飞行速度：每秒 {0} 格"
 
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.STATS"
 msgid ""
@@ -855,7 +863,7 @@ msgctxt "STRINGS.FLYDOUPGRADES.DIGGER.DESC"
 msgid ""
 msgstr "装有硬化采矿激光和大容量矿仓的<link=\"FETCHDRONE\">飞寻机</link>。
 
-挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。存储任务会把矿石运进储物箱，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。它不接运送任务，矿石由复制人或其他飞寻机运进储物箱。矿仓满了以后，矿石照常掉落。
 
 偏好挖掘。"
 
@@ -867,7 +875,7 @@ msgctxt "STRINGS.FLYDOUPGRADES.FUEL_DIGGER.DESC"
 msgid ""
 msgstr "装有硬化采矿激光和大容量矿仓的<link=\"FETCHDRONE\">飞寻机</link>。
 
-挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。存储任务会把矿石运进储物箱，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。它不接运送任务，矿石由复制人或其他飞寻机运进储物箱。矿仓满了以后，矿石照常掉落。
 
 偏好挖掘。
 
@@ -881,7 +889,7 @@ msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_DIGGER.DESC"
 msgid ""
 msgstr "装有硬化采矿激光和大容量矿仓的<link=\"FETCHDRONE\">飞寻机</link>。
 
-挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。存储任务会把矿石运进储物箱，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。它不接运送任务，矿石由复制人或其他飞寻机运进储物箱。矿仓满了以后，矿石照常掉落。
 
 偏好挖掘。
 

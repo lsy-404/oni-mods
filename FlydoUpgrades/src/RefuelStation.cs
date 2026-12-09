@@ -99,7 +99,7 @@ namespace FlydoUpgrades
     }
 
     // Takes in fuel and refuels Fuel Flydos, which hand over their exhaust here.
-    public sealed class RefuelStation : KMonoBehaviour, ISim1000ms
+    public sealed class RefuelStation : KMonoBehaviour, ISim1000ms, IChargeStation
     {
         internal static readonly Tag FuelId = new Tag("FlydoUpgradesStationFuel");
         internal static readonly Tag ExhaustId = new Tag("FlydoUpgradesStationExhaust");
@@ -142,6 +142,14 @@ namespace FlydoUpgrades
                 return false;
             }
         }
+
+        int IChargeStation.World => gameObject.GetMyWorldId();
+
+        int IChargeStation.Cell => Cell;
+
+        bool IChargeStation.CanServe => InUse && HasFuel;
+
+        bool IChargeStation.Covers(int cell) => FlydoRescueMonitor.Covers(Cell, Approach, cell);
 
         protected override void OnSpawn()
         {

@@ -213,12 +213,15 @@ namespace FlydoUpgrades
                 {
                     case FlydoBase.Fuel:
                         go.AddOrGetDef<FlydoRefuelMonitor.Def>();
+                        go.AddOrGetDef<FlydoRescueMonitor.Def>().Kind = FlydoBase.Fuel;
                         break;
                     case FlydoBase.Radbolt:
                         go.AddOrGetDef<FlydoRadboltSeekMonitor.Def>();
+                        go.AddOrGetDef<FlydoRescueMonitor.Def>().Kind = FlydoBase.Radbolt;
                         break;
                     default:
                         go.AddOrGetDef<FlydoChargeMonitor.Def>();
+                        go.AddOrGetDef<FlydoRescueMonitor.Def>().Kind = FlydoBase.Battery;
                         break;
                 }
             }

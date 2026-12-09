@@ -51,7 +51,7 @@ namespace FlydoUpgrades
             delivery.capacity = capacity;
             delivery.refillMass = capacity - BankMass + 1f;
             delivery.MinimumMass = BankMass;
-            delivery.choreTypeIDHash = Db.Get().ChoreTypes.PowerFetch.IdHash;
+            delivery.choreTypeIDHash = Db.Get().ChoreTypes.StorageFetch.IdHash;
         }
 
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)

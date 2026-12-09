@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FlydoUpgrades
 {
     // The ore bin of a Digging Flydo. Only its own digging fills it; it is sealed and insulated so dug ice and
-    // sublimating ores keep until fetch errands move them into storage, usually with the Flydo itself as the closest fetcher.
+    // sublimating ores keep until Duplicants or other Flydos move them into storage.
     public sealed class DiggerBin : KMonoBehaviour
     {
         internal static readonly Tag StorageId = new Tag("FlydoUpgradesOreBin");

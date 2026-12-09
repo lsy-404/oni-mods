@@ -5,7 +5,7 @@ using UnityEngine;
 namespace FlydoUpgrades
 {
     // Holds charged power banks and swaps them into battery Flydos that fly in on their own.
-    public sealed class PowerBankStation : KMonoBehaviour, ISim1000ms
+    public sealed class PowerBankStation : KMonoBehaviour, ISim1000ms, IChargeStation
     {
         internal const float BankJoules = 120000f;
 
@@ -57,7 +57,30 @@ namespace FlydoUpgrades
             All.Add(this);
         }
 
-        public void Sim1000ms(float dt) => UpdateVisuals();
+        int IChargeStation.World => gameObject.GetMyWorldId();
+
+        int IChargeStation.Cell => Cell;
+
+        bool IChargeStation.CanServe => HasFreeBank;
+
+        bool IChargeStation.Covers(int cell) => FlydoRescueMonitor.Covers(Cell, Approach, cell);
+
+        // A Flydo that ran dry cannot fly in; a Duplicant can carry it onto the station.
+        public void Sim1000ms(float dt)
+        {
+            UpdateVisuals();
+            if (!HasFreeBank)
+                return;
+            int world = gameObject.GetMyWorldId();
+            foreach (FlydoChargeMonitor.Instance flydo in new List<FlydoChargeMonitor.Instance>(FlydoChargeMonitor.All))
+            {
+                GameObject go = flydo.master.gameObject;
+                if (!go.HasTag(GameTags.Robots.Behaviours.NoElectroBank) || go.HasTag(GameTags.Stored) || go.GetMyWorldId() != world)
+                    continue;
+                if (FlydoRescueMonitor.Covers(Cell, Approach, Grid.PosToCell(go)) && Swap(go, flydo.Batteries, 0f) && !HasFreeBank)
+                    break;
+            }
+        }
 
         // The "on" anim shows the loading slot occupied while charged banks are stored.
         private void UpdateVisuals()

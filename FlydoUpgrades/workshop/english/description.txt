@@ -20,11 +20,11 @@ Every upgrade takes one Flydo of the base you upgrade (so each base has all six)
 [table]
 [tr][th]Upgrade[/th][th]Effect (default preference)[/th][th]Crafting Station[/th][th]Soldering Station[/th][/tr]
 [tr][td]Waterproof (Aquatic)[/td][td]Does not drown; 1.5x speed in liquid. (Liquid areas)[/td][td]50 kg Rubber + Microchip[/td][td]25 kg Rubber + Swim Hack Booster[/td][/tr]
-[tr][td]Heavy-Load[/td][td]Carries 3x (1200 kg) at 0.8x speed. (Large hauls)[/td][td]100 kg Steel or alloy + Microchip[/td][td]50 kg Steel or alloy + Strength Booster[/td][/tr]
-[tr][td]High-Speed[/td][td]2x speed, carries half (200 kg). (Small jobs)[/td][td]50 kg Refined Metal + Microchip[/td][td]25 kg Refined Metal + Strength Booster[/td][/tr]
+[tr][td]Heavy-Load[/td][td]Carries 5x (2000 kg) at 0.75x speed. (Large hauls)[/td][td]100 kg Steel or alloy + Microchip[/td][td]50 kg Steel or alloy + Strength Booster[/td][/tr]
+[tr][td]High-Speed[/td][td]4x speed, carries half (200 kg). (Small jobs)[/td][td]50 kg Refined Metal + Microchip[/td][td]25 kg Refined Metal + Strength Booster[/td][/tr]
 [tr][td]Insulated[/td][td]Cargo insulated, barely exchanges heat itself, survives submerged. (Hot & cold)[/td][td]10 kg Reed Fiber + Microchip[/td][td]5 kg Reed Fiber + Suit Training Booster[/td][/tr]
 [tr][td]Armoured[/td][td]Meteors only knock it down; digs soft tiles. (Digging & open sky)[/td][td]25 kg Steel or alloy + Microchip[/td][td]12 kg Steel or alloy + Digging Booster[/td][/tr]
-[tr][td]Digging[/td][td]Digging 10 and every digging skill, 0.7x speed. Dug ore goes into a sealed, insulated 1000 kg bin (ice won't melt, nothing off-gasses) that only its digging fills; storage errands move it into storage bins. (Digging)[/td][td]50 kg Steel or alloy + Microchip[/td][td]25 kg Steel or alloy + Extreme Digging Booster[/td][/tr]
+[tr][td]Digging[/td][td]Digging 10 and every digging skill, 0.7x speed. Dug ore goes into a sealed, insulated 1000 kg bin (ice won't melt, nothing off-gasses) that only its digging fills; storage errands move it into storage bins. It takes no delivery errands. (Digging)[/td][td]50 kg Steel or alloy + Microchip[/td][td]25 kg Steel or alloy + Extreme Digging Booster[/td][/tr]
 [/table]
 
 [h2]Errand preference[/h2]
@@ -40,15 +40,15 @@ A Flydo treats errands it prefers as about 50 cells closer. This only breaks tie
 Select any Flydo and click Prefers in its menu to choose Default (follows the upgrade), None or one of the preferences above; Copy Settings copies it.
 
 [h2]Power Bank Loading Station[/h2]
-Bionic Booster Pack. A 2x2 building in the Shipping menu, unlocked with Artificial Friends. It stores charged power banks, delivered by Duplicants or Conveyor Rail (only charged banks are accepted from the rail). A Battery Flydo below 5% flies to the nearest reachable station and swaps in a charged bank; the empty bank leaves through the rail output, or is dropped if none is connected.
+Bionic Booster Pack. A 2x2 building in the Shipping menu, unlocked with Artificial Friends. It stores charged power banks, delivered by Duplicants or Conveyor Rail (only charged banks are accepted from the rail). A Battery Flydo below 5% flies to the nearest reachable station and swaps in a charged bank; the empty bank leaves through the rail output, or is dropped if none is connected. Duplicants stock the station as a storage errand, after a Flydo's own power bank request, and carry a Battery Flydo that ran flat onto the nearest station with a spare bank.
 
 [h2]Refuelling Station[/h2]
 Base game. A 2x2 building in the Shipping menu, unlocked with Artificial Friends. Fuel arrives through a liquid pipe; only these are accepted: Petroleum, Ethanol, Biodiesel, Liquid Naphtha, Nectar, Phyto Oil, Crude Oil and Gunk. Efficiency: Petroleum, Ethanol, Biodiesel and Naphtha 1.0, Phyto Oil 0.8, Nectar 0.5, Crude Oil 0.4, Gunk 0.3; weaker fuels burn faster.
 
-A Fuel Flydo whose fuel is below 25%, or whose exhaust tank is nearly full, flies to the nearest reachable station, hands over its exhaust and is topped up with the best fuel in stock. Exhaust water leaves through the liquid output and Carbon Dioxide through the gas output; an output that is not connected releases its exhaust into the room. All ports are optional. A Flydo that ran dry can be carried onto the station with the Move To tool.
+A Fuel Flydo whose fuel is below 25%, or whose exhaust tank is nearly full, flies to the nearest reachable station, hands over its exhaust and is topped up with the best fuel in stock. Exhaust water leaves through the liquid output and Carbon Dioxide through the gas output; an output that is not connected releases its exhaust into the room. All ports are optional. Duplicants carry a Flydo that ran dry onto the nearest station with fuel.
 
 [h2]Radbolt Charging Station[/h2]
-Spaced Out!. A 3x3 building in the Shipping menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. A red signal on its logic input stops charging (radbolts are still stored), and its logic output is green when full. A Radbolt Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. A Flydo that ran dry can be carried onto the station with the Move To tool.
+Spaced Out!. A 3x3 building in the Shipping menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. A red signal on its logic input stops charging (radbolts are still stored), and its logic output is green when full. A Radbolt Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. Duplicants carry a Flydo that ran dry onto the nearest station that holds radbolts.
 
 [h2]Sandbox and Database[/h2]
 Sandbox Spawner: Special > Flydo, split into Battery, Fuel and Radbolt Flydos, lists every enabled variant for direct spawning. The Database has a page per base type under Critters with each variant's stats.

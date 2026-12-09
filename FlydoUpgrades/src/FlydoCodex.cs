@@ -66,36 +66,68 @@ namespace FlydoUpgrades
                 new CodexSpacer(),
                 new CodexText(Codex("STATS"), CodexTextStyle.Subtitle),
             };
-            foreach (string line in Stats(spec))
+            foreach (string line in Stats(spec, prefab))
                 stats.Add(new CodexText("    • " + line));
             containers.Add(new ContentContainer(stats, ContentContainer.ContentLayout.Vertical));
+            var recipes = new List<ICodexWidget>();
+            foreach (ComplexRecipe recipe in ComplexRecipeManager.Get().recipes)
+                if (recipe.results.Length > 0 && recipe.results[0].material == prefab.PrefabID())
+                    recipes.Add(new CodexRecipePanel(recipe, shouldUseFabricatorForTitle: true));
+            if (recipes.Count > 0)
+            {
+                recipes.Insert(0, new CodexText(Codex("RECIPE"), CodexTextStyle.Subtitle));
+                recipes.Insert(0, new CodexSpacer());
+                containers.Add(new ContentContainer(recipes, ContentContainer.ContentLayout.Vertical));
+            }
             containers.Add(FromMod());
             return new SubEntry(prefab.PrefabID().ToString(), parentId, containers, name) { icon = icon, layoutPriority = order };
         }
 
-        private static IEnumerable<string> Stats(FlydoSpec spec)
+        private static IEnumerable<string> Stats(FlydoSpec spec, GameObject prefab)
         {
             FlydoUpgrade upgrade = spec.Upgrade;
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
-            float carry = TUNING.ROBOTS.FETCHDRONE.CARRY_CAPACITY * (upgrade?.CarryMultiplier ?? 1f);
-            yield return string.Format(Codex("CARRY"), GameUtil.GetFormattedMass(carry));
-            yield return string.Format(Codex("SPEED"), upgrade?.SpeedMultiplier ?? 1f);
+            if (upgrade != null && upgrade.Digger)
+            {
+                yield return Codex("NO_HAULING");
+            }
+            else
+            {
+                float carry = TUNING.ROBOTS.FETCHDRONE.CARRY_CAPACITY * (upgrade?.CarryMultiplier ?? 1f);
+                yield return string.Format(Codex("CARRY"), GameUtil.GetFormattedMass(carry));
+            }
+            float speed = prefab.GetComponent<Navigator>().defaultSpeed;
+            yield return string.Format(Codex("SPEED"), Number(speed));
             if (upgrade != null && upgrade.LiquidSpeedMultiplier != 1f)
-                yield return string.Format(Codex("LIQUID_SPEED"), upgrade.LiquidSpeedMultiplier);
+                yield return string.Format(Codex("LIQUID_SPEED"), Number(speed * upgrade.LiquidSpeedMultiplier));
             if (upgrade != null && upgrade.Digger)
                 yield return string.Format(Codex("DIG"), options.DiggerDigging, GameUtil.GetFormattedMass(options.DiggerBinKg));
             switch (spec.Base)
             {
                 case FlydoBase.Fuel:
-                    yield return string.Format(Codex("POWER_FUEL"), GameUtil.GetFormattedMass(options.FuelTankKg), GameUtil.GetFormattedMass(options.ExhaustTankKg));
+                    yield return string.Format(Codex("POWER_FUEL"), GameUtil.GetFormattedMass(options.FuelTankKg), GameUtil.GetFormattedMass(options.FuelBurnKgPerCycle), GameUtil.GetFormattedMass(options.ExhaustTankKg));
                     break;
                 case FlydoBase.Radbolt:
-                    yield return string.Format(Codex("POWER_RADBOLT"), options.RadboltTank);
+                    yield return string.Format(Codex("POWER_RADBOLT"), Number(options.RadboltTank), Number(options.RadboltBurnPerCycle));
                     break;
                 default:
-                    yield return Codex("POWER_BATTERY");
+                    yield return string.Format(Codex("POWER_BATTERY"), GameUtil.GetFormattedWattage(BatteryDraw(spec)));
                     break;
             }
+        }
+
+        private static string Number(float value) => GameUtil.FloatToString(value, "0.##");
+
+        // The draw is the negative electrobank delta of the variant's base trait.
+        private static float BatteryDraw(FlydoSpec spec)
+        {
+            string delta = Db.Get().Amounts.InternalElectroBank.deltaAttribute.Id;
+            Klei.AI.Trait trait = Db.Get().traits.TryGet(spec.Id + "BaseTrait");
+            if (trait != null)
+                foreach (Klei.AI.AttributeModifier modifier in trait.SelfModifiers)
+                    if (modifier.AttributeId == delta)
+                        return -modifier.Value;
+            return 0f;
         }
 
         private static string Codex(string key) => ModStrings.Get("STRINGS.FLYDOUPGRADES.CODEX." + key);

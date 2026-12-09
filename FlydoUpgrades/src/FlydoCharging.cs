@@ -8,6 +8,8 @@ namespace FlydoUpgrades
     {
         internal static readonly Tag Behaviour = new Tag("FlydoUpgradesSeekStation");
 
+        internal static readonly List<Instance> All = new List<Instance>();
+
         public class Def : BaseDef
         {
         }
@@ -44,7 +46,7 @@ namespace FlydoUpgrades
             {
                 if (delivery == null)
                     return;
-                bool pause = StationAvailable();
+                bool pause = Flying && StationAvailable();
                 if (pause == deliveryPaused)
                     return;
                 deliveryPaused = pause;
@@ -128,6 +130,7 @@ namespace FlydoUpgrades
         {
             default_state = idle;
             serializable = SerializeType.Never;
+            root.Enter(smi => All.Add(smi)).Exit(smi => All.Remove(smi));
             idle.Update("LookForStation", (smi, dt) =>
             {
                 smi.UpdateDelivery();

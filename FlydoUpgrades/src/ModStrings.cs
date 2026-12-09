@@ -61,12 +61,14 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.CODEX.FROM_MOD", "From the mod: Flydo Upgrades");
             Add("STRINGS.FLYDOUPGRADES.CODEX.STATS", "Stats");
             Add("STRINGS.FLYDOUPGRADES.CODEX.CARRY", "Carries up to {0} per trip");
-            Add("STRINGS.FLYDOUPGRADES.CODEX.SPEED", "Flight speed: x{0}");
-            Add("STRINGS.FLYDOUPGRADES.CODEX.LIQUID_SPEED", "Speed in liquid: x{0}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.SPEED", "Flight speed: {0} tiles/s");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.LIQUID_SPEED", "Speed in liquid: {0} tiles/s");
             Add("STRINGS.FLYDOUPGRADES.CODEX.DIG", "Digging skill {0}, ore bin {1}");
-            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_BATTERY", "Runs on " + Link("Power Banks", "ELECTROBANK"));
-            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_FUEL", "Fuel tank {0}, exhaust tank {1}");
-            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_RADBOLT", "Stores up to {0} radbolts");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_BATTERY", "Runs on " + Link("Power Banks", "ELECTROBANK") + ", drawing {0}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_FUEL", "Fuel tank {0}, burns {1} per cycle at efficiency 1.0, exhaust tank {2}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_RADBOLT", "Stores up to {0} radbolts, using {1} per cycle");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.NO_HAULING", "Takes no delivery errands");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.RECIPE", "Recipe");
 
             Add("STRINGS.FLYDOUPGRADES.CODEX.BATTERY.TITLE", "Battery Flydos");
             Add("STRINGS.FLYDOUPGRADES.CODEX.BATTERY.DESC", "The " + flydo + " runs on " + Link("Power Banks", "ELECTROBANK") + ". These are its upgraded versions.");
@@ -99,7 +101,7 @@ namespace FlydoUpgrades
             Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight metal frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers small jobs.", fuelNote, radboltNote);
             Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nWhat it carries is insulated, and the Flydo itself barely exchanges heat with its surroundings, so it neither warms nor cools them. Does not drown or take damage while submerged in " + liquid + ", but is no faster there.\n\nPrefers very hot and very cold items.", fuelNote, radboltNote);
             Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with steel or a hardened alloy.\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
-            Upgrade("DIGGER", "Digging", "A " + flydo + " fitted with a hardened mining laser and a large ore bin.\n\nDigs fast and can dig every material a fully trained Duplicant can, but flies slower. Dug ore goes straight into its sealed, insulated bin instead of onto the floor, so ice does not melt and sublimating ores do not off-gas; only its own digging fills the bin. Storage errands move the ore into storage bins, usually the Flydo itself. Once the bin is full, ore drops as usual.\n\nPrefers digging.", fuelNote, radboltNote);
+            Upgrade("DIGGER", "Digging", "A " + flydo + " fitted with a hardened mining laser and a large ore bin.\n\nDigs fast and can dig every material a fully trained Duplicant can, but flies slower. Dug ore goes straight into its sealed, insulated bin instead of onto the floor, so ice does not melt and sublimating ores do not off-gas; only its own digging fills the bin. It takes no delivery errands, so Duplicants or other Flydos move the ore into storage bins. Once the bin is full, ore drops as usual.\n\nPrefers digging.", fuelNote, radboltNote);
 
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME", "Low Fuel");
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP", "This Flydo's fuel tank is running low");

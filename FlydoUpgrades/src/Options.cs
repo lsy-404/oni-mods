@@ -235,12 +235,12 @@ namespace FlydoUpgrades
         [Option(Prefix + "HEAVY_CARRY.NAME", Prefix + "HEAVY_CARRY.TOOLTIP", CatHeavy)]
         [Limit(0.25, 20)]
         [JsonProperty]
-        public float HeavyCarry { get; set; } = 3f;
+        public float HeavyCarry { get; set; } = 5f;
 
         [Option(Prefix + "HEAVY_SPEED.NAME", Prefix + "HEAVY_SPEED.TOOLTIP", CatHeavy)]
         [Limit(0.1, 5)]
         [JsonProperty]
-        public float HeavySpeed { get; set; } = 0.8f;
+        public float HeavySpeed { get; set; } = 0.75f;
 
         [Option(Prefix + "FAST_METAL.NAME", Prefix + "FAST_METAL.TOOLTIP", CatFast)]
         [Limit(1, 1000)]
@@ -250,7 +250,7 @@ namespace FlydoUpgrades
         [Option(Prefix + "FAST_SPEED.NAME", Prefix + "FAST_SPEED.TOOLTIP", CatFast)]
         [Limit(0.1, 10)]
         [JsonProperty]
-        public float FastSpeed { get; set; } = 2f;
+        public float FastSpeed { get; set; } = 4f;
 
         [Option(Prefix + "FAST_CARRY.NAME", Prefix + "FAST_CARRY.TOOLTIP", CatFast)]
         [Limit(0.05, 5)]

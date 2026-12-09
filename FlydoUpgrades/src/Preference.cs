@@ -20,6 +20,9 @@ namespace FlydoUpgrades
                 KPrefabID flydo = context.consumerState.prefabid;
                 if (flydo == null || !flydo.HasTag(GameTags.Robots.Models.FetchDrone))
                     return true;
+                // A Digging Flydo only digs; its ore bin is emptied by others.
+                if (flydo.HasTag(FlydoTags.Digger) && context.chore is FetchChore)
+                    return false;
                 int bonus = FlydoUpgradesOptions.Instance.PreferenceBonus;
                 FlydoErrandSetting setting = flydo.GetComponent<FlydoErrandSetting>();
                 if (bonus > 0 && setting != null && Suits(setting.Kind, ref context))

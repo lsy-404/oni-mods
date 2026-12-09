@@ -66,7 +66,7 @@ namespace FlydoUpgrades
     }
 
     // Stores radbolts from its input port and fills docked Radbolt Flydos while enabled.
-    public sealed class RadboltStation : KMonoBehaviour, ISim1000ms
+    public sealed class RadboltStation : KMonoBehaviour, ISim1000ms, IChargeStation
     {
         internal static readonly List<RadboltStation> All = new List<RadboltStation>();
 
@@ -88,6 +88,14 @@ namespace FlydoUpgrades
         internal bool InUse => isSpawned && operational.IsOperational;
 
         internal bool HasRadbolts => storage.Particles >= 1f;
+
+        int IChargeStation.World => gameObject.GetMyWorldId();
+
+        int IChargeStation.Cell => Cell;
+
+        bool IChargeStation.CanServe => InUse && HasRadbolts;
+
+        bool IChargeStation.Covers(int cell) => FlydoRescueMonitor.Covers(Cell, Approach, cell);
 
         private static CellOffset[] BuildApproach()
         {
