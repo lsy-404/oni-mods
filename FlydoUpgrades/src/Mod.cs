@@ -4,6 +4,7 @@ using KMod;
 using PeterHan.PLib.Core;
 using PeterHan.PLib.Options;
 using UnityEngine;
+using RecipeElement = ComplexRecipe.RecipeElement;
 
 namespace FlydoUpgrades
 {
@@ -25,21 +26,18 @@ namespace FlydoUpgrades
         private static void Prefix()
         {
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
-            string subcategory = TUNING.BUILDINGS.PlanSubcategoryName.electrobankbuildings.ToString();
-            string after = "ElectrobankCharger";
-            if (options.EnablePowerStation)
-            {
-                Add(PowerBankStationConfig.ID, subcategory, after);
-                after = PowerBankStationConfig.ID;
-            }
+            if (FlydoContent.Bionic && options.EnablePowerStation)
+                Add("Power", PowerBankStationConfig.ID, TUNING.BUILDINGS.PlanSubcategoryName.electrobankbuildings, "ElectrobankCharger");
             if (options.EnableRefuelStation)
-                Add(RefuelStationConfig.ID, subcategory, after);
+                Add("Utilities", RefuelStationConfig.ID, TUNING.BUILDINGS.PlanSubcategoryName.sanitation, "SweepBotStation");
+            if (DlcManager.IsContentSubscribed(Dlc.SpacedOut) && options.EnableRadboltStation)
+                Add("HEP", RadboltStationConfig.ID, TUNING.BUILDINGS.PlanSubcategoryName.batteries, "HEPBattery");
         }
 
-        private static void Add(string id, string subcategory, string after)
+        private static void Add(string category, string id, TUNING.BUILDINGS.PlanSubcategoryName subcategory, string after)
         {
-            ModUtil.AddBuildingToPlanScreen("Power", id, subcategory, after);
-            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[id] = subcategory;
+            ModUtil.AddBuildingToPlanScreen(category, id, subcategory.ToString(), after);
+            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[id] = subcategory.ToString();
         }
     }
 
@@ -51,16 +49,17 @@ namespace FlydoUpgrades
 
         private static void Postfix()
         {
-            string tech = Db.Get().TechItems.fetchDrone?.parentTechId;
-            if (tech == null)
-                return;
-            Tech flydoTech = Db.Get().Techs.TryGet(tech);
+            DroneDigAnims.Register();
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
-            if (options.EnablePowerStation)
-                flydoTech?.unlockedItemIDs.Add(PowerBankStationConfig.ID);
+            if (FlydoContent.Bionic && options.EnablePowerStation)
+                Unlock(FlydoContent.RobotTech, PowerBankStationConfig.ID);
             if (options.EnableRefuelStation)
-                flydoTech?.unlockedItemIDs.Add(RefuelStationConfig.ID);
+                Unlock(FlydoContent.RobotTech, RefuelStationConfig.ID);
+            if (DlcManager.IsContentSubscribed(Dlc.SpacedOut) && options.EnableRadboltStation)
+                Unlock(FlydoContent.RadboltTech, RadboltStationConfig.ID);
         }
+
+        private static void Unlock(string tech, string buildingId) => Db.Get().Techs.TryGet(tech)?.unlockedItemIDs.Add(buildingId);
     }
 
     [HarmonyPatch(typeof(FetchDroneConfig), nameof(FetchDroneConfig.CreatePrefab))]
@@ -77,57 +76,86 @@ namespace FlydoUpgrades
     [HarmonyPatch(typeof(AdvancedCraftingTableConfig), "ConfigureRecipes")]
     internal static class AdvancedCraftingTableConfig_ConfigureRecipes
     {
+        private static void Postfix() => FlydoRecipes.Register(AdvancedCraftingTableConfig.ID);
+    }
+
+    [HarmonyPatch(typeof(CraftingTableConfig), "ConfigureRecipes")]
+    internal static class CraftingTableConfig_ConfigureRecipes
+    {
+        private static void Postfix() => FlydoRecipes.Register(CraftingTableConfig.ID);
+    }
+
+    internal static class FlydoRecipes
+    {
         private const float UpgradeTime = 4f;
 
-        private static void Postfix()
+        private static readonly string[] BionicOnly = { Dlc.Bionic };
+
+        // The Soldering Station serves saves with the Bionic Booster Pack, the Crafting Station all other saves.
+        public static void Register(string fabricator)
         {
-            string tech = Db.Get().TechItems.fetchDrone.parentTechId;
+            bool soldering = fabricator == AdvancedCraftingTableConfig.ID;
             FlydoTags.Register();
             RegisterIngredientSprite(FlydoTags.BatteryBase, FetchDroneConfig.ID);
             RegisterIngredientSprite(FlydoTags.FuelBase, FlydoSpec.FuelBaseId);
+            RegisterIngredientSprite(FlydoTags.RadboltBase, FlydoSpec.RadboltBaseId);
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             int order = 3;
 
-            if (options.EnableFuelFlydo)
-            {
-                var ingredients = new[]
-                {
-                    new ComplexRecipe.RecipeElement(SimHashes.Polypropylene.CreateTag(), options.FuelFlydoPlasticKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-                    new ComplexRecipe.RecipeElement(SimHashes.Steel.CreateTag(), options.FuelFlydoSteelKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-                };
-                string from = ElementLoader.FindElementByHash(SimHashes.Polypropylene).name + " + " + ElementLoader.FindElementByHash(SimHashes.Steel).name;
-                AddRecipe(ingredients, FlydoSpec.FuelBaseId, from, FlydoSpec.Find(FlydoSpec.FuelBaseId).Name, tech, order++);
-            }
-
             foreach (FlydoSpec spec in FlydoSpec.All)
             {
-                FlydoUpgrade upgrade = spec.Upgrade;
-                if (upgrade == null || !upgrade.Enabled || !DlcManager.IsAllContentSubscribed(spec.RequiredDlc))
+                if (!spec.Available || (!soldering && spec.Base == FlydoBase.Battery))
                     continue;
-                Tag baseTag = spec.IsFuel ? FlydoTags.FuelBase : FlydoTags.BatteryBase;
-                var ingredients = new[]
+                RecipeElement[] ingredients;
+                if (spec.Upgrade != null)
                 {
-                    new ComplexRecipe.RecipeElement(baseTag, 1f, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-                    new ComplexRecipe.RecipeElement(upgrade.Material, upgrade.MaterialKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-                };
-                string from = TagManager.GetProperName(baseTag) + " + " + TagManager.GetProperName(upgrade.Material);
-                AddRecipe(ingredients, spec.Id, from, spec.Name, tech, order++);
+                    if (!spec.Upgrade.Enabled)
+                        continue;
+                    ingredients = new[]
+                    {
+                        Ingredient(spec.BaseTag, 1f),
+                        Ingredient(spec.Upgrade.Material, spec.Upgrade.MaterialKg),
+                    };
+                }
+                else if (spec.IsFuel && options.EnableFuelFlydo)
+                {
+                    ingredients = new[]
+                    {
+                        Ingredient(SimHashes.Polypropylene.CreateTag(), options.FuelFlydoPlasticKg),
+                        Ingredient(SimHashes.Steel.CreateTag(), options.FuelFlydoSteelKg),
+                    };
+                }
+                else if (spec.IsRadbolt && options.EnableRadboltFlydo)
+                {
+                    ingredients = new[]
+                    {
+                        Ingredient(SimHashes.Polypropylene.CreateTag(), options.RadboltFlydoPlasticKg),
+                        Ingredient(SimHashes.Lead.CreateTag(), options.RadboltFlydoLeadKg),
+                    };
+                }
+                else
+                {
+                    continue;
+                }
+                string[] required = soldering && spec.Base != FlydoBase.Battery ? Dlc.Combine(spec.RequiredDlc, BionicOnly) : spec.RequiredDlc;
+                AddRecipe(ingredients, spec, fabricator, required, soldering ? null : BionicOnly, order++);
             }
         }
 
-        private static void AddRecipe(ComplexRecipe.RecipeElement[] ingredients, string resultId, string from, string resultName, string tech, int order)
+        private static RecipeElement Ingredient(Tag tag, float amount) =>
+            new RecipeElement(tag, amount, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature);
+
+        private static void AddRecipe(RecipeElement[] ingredients, FlydoSpec spec, string fabricator, string[] requiredDlc, string[] forbiddenDlc, int order)
         {
-            var results = new[]
-            {
-                new ComplexRecipe.RecipeElement(resultId.ToTag(), 1f, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-            };
-            new ComplexRecipe(ComplexRecipeManager.MakeRecipeID("AdvancedCraftingTable", ingredients, results), ingredients, results)
+            var results = new[] { Ingredient(spec.Id.ToTag(), 1f) };
+            string from = TagManager.GetProperName(ingredients[0].material) + " + " + TagManager.GetProperName(ingredients[1].material);
+            new ComplexRecipe(ComplexRecipeManager.MakeRecipeID(fabricator, ingredients, results), ingredients, results, requiredDlc, forbiddenDlc)
             {
                 time = TUNING.INDUSTRIAL.RECIPES.STANDARD_FABRICATION_TIME * UpgradeTime,
-                description = string.Format(STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.GENERIC_RECIPE_DESCRIPTION, from, resultName),
+                description = string.Format(STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.GENERIC_RECIPE_DESCRIPTION, from, spec.Name),
                 nameDisplay = ComplexRecipe.RecipeNameDisplay.Result,
-                fabricators = new List<Tag> { "AdvancedCraftingTable" },
-                requiredTech = tech,
+                fabricators = new List<Tag> { fabricator },
+                requiredTech = FlydoContent.TechFor(spec.Base),
                 sortOrder = order,
             };
         }
@@ -135,7 +163,7 @@ namespace FlydoUpgrades
         // The recipe screen looks sprites up by tag name; a base tag has no prefab of its own.
         private static void RegisterIngredientSprite(Tag tag, Tag prefabTag)
         {
-            GameObject prefab = Assets.GetPrefab(prefabTag);
+            GameObject prefab = Assets.TryGetPrefab(prefabTag);
             if (prefab != null && Assets.GetSprite(tag.Name) == null)
                 Assets.Sprites[tag.Name] = Def.GetUISprite(prefab).first;
         }

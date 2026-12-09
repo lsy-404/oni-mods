@@ -15,6 +15,22 @@ msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESPOWERBANKSTATION.NAME"
 msgid ""
 msgstr "<link=\"FlydoUpgradesPowerBankStation\">移动电源装载站</link>"
 
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESRADBOLTSTATION.DESC"
+msgid ""
+msgstr "为靠辐射粒子运转的飞寻机准备的充能站。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESRADBOLTSTATION.EFFECT"
+msgid ""
+msgstr "通过输入端口接收并储存辐射粒子，无需电力。
+
+辐射粒子不足的<link=\"FETCHDRONE\">眼冒金星飞寻机</link>会飞往所在世界中存有辐射粒子的最近的充能站，从中补满自己的储罐。
+
+耗尽辐射粒子的飞寻机可以用“移动到”工具搬到充能站上。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESRADBOLTSTATION.NAME"
+msgid ""
+msgstr "<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>"
+
 msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESREFUELSTATION.DESC"
 msgid ""
 msgstr "烧燃料的飞寻机的加油站。"
@@ -29,7 +45,11 @@ msgstr "<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.ARMOURED.DESC"
 msgid ""
-msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。\n\n流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。"
+msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。
+
+流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。
+
+偏好挖掘和露天环境中的任务。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.ARMOURED.NAME"
 msgid ""
@@ -43,9 +63,17 @@ msgctxt "STRINGS.FLYDOUPGRADES.BASE_FUEL"
 msgid ""
 msgstr "燃料飞寻机"
 
+msgctxt "STRINGS.FLYDOUPGRADES.BASE_RADBOLT"
+msgid ""
+msgstr "眼冒金星飞寻机"
+
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.DESC"
 msgid ""
-msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。\n\n飞行速度快得多，但每趟搬运量较少。"
+msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
+
+飞行速度快得多，但每趟搬运量较少。
+
+偏好长途运送。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.NAME"
 msgid ""
@@ -77,7 +105,13 @@ msgstr "<link=\"FETCHDRONE\">燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_ARMOURED.DESC"
 msgid ""
-msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。\n\n流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。
+
+流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。
+
+偏好挖掘和露天环境中的任务。
+
+烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_ARMOURED.NAME"
 msgid ""
@@ -85,7 +119,13 @@ msgstr "<link=\"FETCHDRONE\">装甲燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_FAST.DESC"
 msgid ""
-msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。\n\n飞行速度快得多，但每趟搬运量较少。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
+
+飞行速度快得多，但每趟搬运量较少。
+
+偏好长途运送。
+
+烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_FAST.NAME"
 msgid ""
@@ -93,7 +133,13 @@ msgstr "<link=\"FETCHDRONE\">高速燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_HEAVY.DESC"
 msgid ""
-msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。\n\n每趟能搬运数倍的物资，但飞得更慢。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。
+
+每趟能搬运数倍的物资，但飞得更慢。
+
+偏好大宗运送。
+
+烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_HEAVY.NAME"
 msgid ""
@@ -101,7 +147,13 @@ msgstr "<link=\"FETCHDRONE\">重载燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_INSULATED.DESC"
 msgid ""
-msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。\n\n浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。
+
+它搬运的货物被隔热保护，机身本身也几乎不与周围环境交换热量，因此既不会加热也不会冷却周围。浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。
+
+偏好温度很高或很低的物品。
+
+烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_INSULATED.NAME"
 msgid ""
@@ -109,7 +161,13 @@ msgstr "<link=\"FETCHDRONE\">隔热燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_WATERPROOF.DESC"
 msgid ""
-msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。\n\n不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
+
+不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。
+
+偏好起点或终点在<link=\"ELEMENTSLIQUID\">液体</link>中的任务。
+
+烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_WATERPROOF.NAME"
 msgid ""
@@ -117,7 +175,11 @@ msgstr "<link=\"FETCHDRONE\">防水燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.HEAVY.DESC"
 msgid ""
-msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。\n\n每趟能搬运数倍的物资，但飞得更慢。"
+msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。
+
+每趟能搬运数倍的物资，但飞得更慢。
+
+偏好大宗运送。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.HEAVY.NAME"
 msgid ""
@@ -125,7 +187,11 @@ msgstr "<link=\"FETCHDRONE\">重载飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.INSULATED.DESC"
 msgid ""
-msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。\n\n浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。"
+msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。
+
+它搬运的货物被隔热保护，机身本身也几乎不与周围环境交换热量，因此既不会加热也不会冷却周围。浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。
+
+偏好温度很高或很低的物品。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.INSULATED.NAME"
 msgid ""
@@ -178,6 +244,14 @@ msgstr "隔热升级"
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_POWER_STATION"
 msgid ""
 msgstr "移动电源装载站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT"
+msgid ""
+msgstr "眼冒金星飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT_STATION"
+msgid ""
+msgstr "辐射粒子充能站"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_REFUEL_STATION"
 msgid ""
@@ -247,9 +321,17 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_POWER_STATION.NAME"
 msgid ""
 msgstr "移动电源装载站"
 
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT.NAME"
+msgid ""
+msgstr "眼冒金星飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT_STATION.NAME"
+msgid ""
+msgstr "辐射粒子充能站"
+
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP"
 msgid ""
-msgstr "取消勾选后，焊接台上不再有这个配方。已有的飞寻机照常工作。"
+msgstr "取消勾选后，焊接台（没有《仿生增幅包》时是工作台）上不再有这个配方。已有的飞寻机照常工作。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_REFUEL_STATION.NAME"
 msgid ""
@@ -367,6 +449,62 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.INSULATED_FIBER.TOOLTIP"
 msgid ""
 msgstr "制作隔热飞寻机时，除一台飞寻机外还要消耗的芦苇纤维。"
 
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.PREFERENCE_BONUS.NAME"
+msgid ""
+msgstr "任务偏好强度"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.PREFERENCE_BONUS.TOOLTIP"
+msgid ""
+msgstr "升级飞寻机把适合其升级的任务视为便宜多少，以导航代价计（每飞一格约 2 到 3）。只在优先级相同的任务之间起决定作用。设为 0 则关闭偏好。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_BURN.NAME"
+msgid ""
+msgstr "每周期消耗辐射粒子"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_BURN.TOOLTIP"
+msgid ""
+msgstr "眼冒金星飞寻机每周期用掉的辐射粒子数。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_LEAD.NAME"
+msgid ""
+msgstr "所需铅（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_LEAD.TOOLTIP"
+msgid ""
+msgstr "制作眼冒金星飞寻机要消耗的铅。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_PLASTIC.NAME"
+msgid ""
+msgstr "所需塑料（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_PLASTIC.TOOLTIP"
+msgid ""
+msgstr "制作眼冒金星飞寻机要消耗的塑料。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_STATION_CAPACITY.NAME"
+msgid ""
+msgstr "辐射粒子储量"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_STATION_CAPACITY.TOOLTIP"
+msgid ""
+msgstr "辐射粒子充能站能储存的辐射粒子数。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_TANK.NAME"
+msgid ""
+msgstr "辐射粒子储罐"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_TANK.TOOLTIP"
+msgid ""
+msgstr "眼冒金星飞寻机携带的辐射粒子数。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_THRESHOLD.NAME"
+msgid ""
+msgstr "低辐射粒子阈值（%）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_THRESHOLD.TOOLTIP"
+msgid ""
+msgstr "储罐低于该值时，眼冒金星飞寻机会去寻找充能站。"
+
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.REFUEL_CAPACITY.NAME"
 msgid ""
 msgstr "燃料储量（kg）"
@@ -407,6 +545,118 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_RUBBER.TOOLTIP"
 msgid ""
 msgstr "制作防水飞寻机时，除一台飞寻机外还要消耗的橡胶。"
 
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.DESC"
+msgid ""
+msgstr "靠辐射粒子而不是移动电源运转的<link=\"FETCHDRONE\">飞寻机</link>。
+
+它会随时间消耗体内储存的辐射粒子，并飞往<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>重新充满。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.EMPTY.NAME"
+msgid ""
+msgstr "辐射粒子耗尽"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.EMPTY.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机的辐射粒子耗尽了。用“移动到”工具让复制人把它搬到辐射粒子充能站上"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.LOW.NAME"
+msgid ""
+msgstr "辐射粒子不足"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.LOW.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机的辐射粒子快用完了"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">眼冒金星飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_ARMOURED.DESC"
+msgid ""
+msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。
+
+流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。
+
+偏好挖掘和露天环境中的任务。
+
+靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_ARMOURED.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">装甲眼冒金星飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_FAST.DESC"
+msgid ""
+msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
+
+飞行速度快得多，但每趟搬运量较少。
+
+偏好长途运送。
+
+靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_FAST.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">高速眼冒金星飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_HEAVY.DESC"
+msgid ""
+msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。
+
+每趟能搬运数倍的物资，但飞得更慢。
+
+偏好大宗运送。
+
+靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_HEAVY.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">重载眼冒金星飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_INSULATED.DESC"
+msgid ""
+msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。
+
+它搬运的货物被隔热保护，机身本身也几乎不与周围环境交换热量，因此既不会加热也不会冷却周围。浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。
+
+偏好温度很高或很低的物品。
+
+靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_INSULATED.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">隔热眼冒金星飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_STATION.CHARGING.NAME"
+msgid ""
+msgstr "正在充入辐射粒子"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_STATION.CHARGING.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机正在从充能站向储罐补充辐射粒子"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_STATION.HEADING.NAME"
+msgid ""
+msgstr "前往充能站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_STATION.HEADING.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机的辐射粒子不足，正飞往辐射粒子充能站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_WATERPROOF.DESC"
+msgid ""
+msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
+
+不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。
+
+偏好起点或终点在<link=\"ELEMENTSLIQUID\">液体</link>中的任务。
+
+靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_WATERPROOF.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">防水眼冒金星飞寻机</link>"
+
 msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.HEADING.NAME"
 msgid ""
 msgstr "前往燃料补给站"
@@ -441,7 +691,11 @@ msgstr "这台飞寻机正在从装载站换上充满电的移动电源"
 
 msgctxt "STRINGS.FLYDOUPGRADES.WATERPROOF.DESC"
 msgid ""
-msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。\n\n不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。"
+msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
+
+不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。
+
+偏好起点或终点在<link=\"ELEMENTSLIQUID\">液体</link>中的任务。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.WATERPROOF.NAME"
 msgid ""

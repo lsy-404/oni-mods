@@ -13,8 +13,6 @@ namespace FlydoUpgrades
 
         private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(1, 1));
 
-        public override string[] GetRequiredDlcIds() => DlcManager.DLC3;
-
         public override BuildingDef CreateBuildingDef()
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "electrolyzer_kanim", 30, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER1, NOISE_POLLUTION.NONE);

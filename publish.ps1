@@ -23,6 +23,7 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force -Confirm:$false }
 New-Item -ItemType Directory -Force (Join-Path $stage "translations") | Out-Null
 Copy-Item (Join-Path $repo "bin\Release\$Mod.dll"), (Join-Path $repo "mod.yaml"), (Join-Path $repo "mod_info.yaml") $stage
 if (Test-Path (Join-Path $repo "translations")) { Copy-Item (Join-Path $repo "translations\*.po") (Join-Path $stage "translations") }
+if (Test-Path (Join-Path $repo "anim")) { Copy-Item (Join-Path $repo "anim") $stage -Recurse }
 
 $version = (Select-String -Path (Join-Path $repo "mod_info.yaml") -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
 $tag = "$Mod-v$version"

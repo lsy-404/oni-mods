@@ -9,7 +9,10 @@ namespace FlydoUpgrades
     {
         public static readonly Tag BatteryBase = new Tag("FlydoUpgradesBatteryBase");
         public static readonly Tag FuelBase = new Tag("FlydoUpgradesFuelBase");
+        public static readonly Tag RadboltBase = new Tag("FlydoUpgradesRadboltBase");
         public static readonly Tag FuelPowered = new Tag("FlydoUpgradesFuelPowered");
+        public static readonly Tag RadboltPowered = new Tag("FlydoUpgradesRadboltPowered");
+        public static readonly Tag Upgraded = new Tag("FlydoUpgradesUpgraded");
         public static readonly Tag Armoured = new Tag("FlydoUpgradesArmoured");
         public static readonly Tag KnockedDown = new Tag("FlydoUpgradesKnockedDown");
 
@@ -23,8 +26,10 @@ namespace FlydoUpgrades
             registered = true;
             TagManager.Create(BatteryBase.Name, ModStrings.Get("STRINGS.FLYDOUPGRADES.BASE_BATTERY"));
             TagManager.Create(FuelBase.Name, ModStrings.Get("STRINGS.FLYDOUPGRADES.BASE_FUEL"));
+            TagManager.Create(RadboltBase.Name, ModStrings.Get("STRINGS.FLYDOUPGRADES.BASE_RADBOLT"));
             GameTags.DisplayAsUnits.Add(BatteryBase);
             GameTags.DisplayAsUnits.Add(FuelBase);
+            GameTags.DisplayAsUnits.Add(RadboltBase);
         }
     }
 
@@ -33,6 +38,9 @@ namespace FlydoUpgrades
     {
         internal static readonly Tag FuelStorageId = new Tag("FlydoUpgradesFuelStorage");
         internal static readonly Tag ExhaustStorageId = new Tag("FlydoUpgradesExhaustStorage");
+
+        private const float InsulatedSurfaceArea = 0.1f;
+        private const float InsulatedThickness = 1f;
 
         private const float BaseSpeed = 2f;
         private const float DiggingSkill = 1f;
@@ -52,10 +60,10 @@ namespace FlydoUpgrades
             {
                 foreach (FlydoSpec spec in FlydoSpec.All)
                 {
-                    if (!DlcManager.IsAllContentSubscribed(spec.RequiredDlc))
+                    if (!spec.Available)
                         continue;
                     GameObject go = Create(spec);
-                    go.GetComponent<KPrefabID>().requiredDlcIds = spec.RequiredDlc;
+                    go.GetComponent<KPrefabID>().requiredDlcIds = spec.RequiredDlc.Length > 0 ? spec.RequiredDlc : null;
                     prefabs.Add(go);
                 }
             }
@@ -69,7 +77,7 @@ namespace FlydoUpgrades
         private static GameObject Create(FlydoSpec spec)
         {
             FlydoUpgrade upgrade = spec.Upgrade;
-            bool fuel = spec.IsFuel;
+            bool battery = spec.Base == FlydoBase.Battery;
             string name = spec.Name;
             var tags = new List<Tag>
             {
@@ -77,14 +85,15 @@ namespace FlydoUpgrades
                 GameTags.Experimental,
                 GameTags.Robots.Models.FetchDrone,
             };
-            if (fuel)
+            if (spec.IsFuel)
                 tags.Add(FlydoTags.FuelPowered);
-            if (upgrade == null)
-                tags.Add(FlydoTags.FuelBase);
+            if (spec.IsRadbolt)
+                tags.Add(FlydoTags.RadboltPowered);
+            tags.Add(upgrade == null ? spec.BaseTag : FlydoTags.Upgraded);
             if (upgrade != null && upgrade.Armoured)
                 tags.Add(FlydoTags.Armoured);
 
-            GameObject go = EntityTemplates.CreateBasicEntity(spec.Id, name, spec.Description, 200f, unitMass: true, Assets.GetAnim("swoopy_bot_kanim"), "idle_loop", Grid.SceneLayer.Move, SimHashes.Creature, tags);
+            GameObject go = EntityTemplates.CreateBasicEntity(spec.Id, name, spec.Description, 200f, unitMass: true, FlydoContent.Anim, "idle_loop", Grid.SceneLayer.Move, SimHashes.Creature, tags);
             KBatchedAnimController anim = go.GetComponent<KBatchedAnimController>();
             anim.isMovable = true;
             anim.TintColour = spec.Tint;
@@ -96,7 +105,7 @@ namespace FlydoUpgrades
             Modifiers modifiers = go.AddOrGet<Modifiers>();
             modifiers.initialAmounts.Add(Db.Get().Amounts.HitPoints.Id);
             modifiers.initialAttributes.Add(Db.Get().Attributes.CarryAmount.Id);
-            if (!fuel)
+            if (battery)
                 modifiers.initialAmounts.Add(Db.Get().Amounts.InternalElectroBank.Id);
             if (upgrade != null && upgrade.Armoured)
                 modifiers.initialAttributes.Add(Db.Get().Attributes.Digging.Id);
@@ -105,7 +114,7 @@ namespace FlydoUpgrades
             Trait trait = Db.Get().CreateTrait(traitId, name, name, null, should_save: false, null, positive_trait: true, is_valid_starter_trait: true);
             float carryMultiplier = upgrade?.CarryMultiplier ?? 1f;
             trait.Add(new AttributeModifier(Db.Get().Attributes.CarryAmount.Id, TUNING.ROBOTS.FETCHDRONE.CARRY_CAPACITY * carryMultiplier, name));
-            if (!fuel)
+            if (battery)
             {
                 trait.Add(new AttributeModifier(Db.Get().Amounts.InternalElectroBank.maxAttribute.Id, 120000f, name));
                 trait.Add(new AttributeModifier(Db.Get().Amounts.InternalElectroBank.deltaAttribute.Id, -50f, name));
@@ -131,36 +140,81 @@ namespace FlydoUpgrades
             Storage cargo = go.AddComponent<Storage>();
             cargo.fxPrefix = Storage.FXPrefix.PickedUp;
             cargo.dropOnLoad = true;
-            cargo.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);
+            bool insulated = upgrade != null && upgrade.Insulated;
+            cargo.SetDefaultStoredItemModifiers(insulated ? Storage.StandardInsulatedStorage : Storage.StandardSealedStorage);
             go.AddOrGetDef<DebugGoToMonitor.Def>();
             Deconstructable deconstructable = go.AddOrGet<Deconstructable>();
             deconstructable.enabled = false;
             deconstructable.audioSize = "medium";
             deconstructable.looseEntityDeconstructable = true;
 
-            if (fuel)
-                AddFuelSystem(go);
-            else
-                AddBatterySystem(go);
+            if (insulated)
+            {
+                SimTemperatureTransfer transfer = go.AddOrGet<SimTemperatureTransfer>();
+                transfer.SurfaceArea = InsulatedSurfaceArea;
+                transfer.Thickness = InsulatedThickness;
+                transfer.GroundTransferScale = 0f;
+            }
+
+            switch (spec.Base)
+            {
+                case FlydoBase.Fuel:
+                    AddFuelSystem(go);
+                    break;
+                case FlydoBase.Radbolt:
+                    AddRadboltSystem(go);
+                    break;
+                default:
+                    AddBatterySystem(go);
+                    break;
+            }
 
             go.AddOrGetDef<RobotAi.Def>().DeleteOnDead = true;
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             bool submersible = upgrade != null && upgrade.Submersible;
-            bool seeksStation = fuel ? options.EnableRefuelStation : options.EnablePowerStation;
+            bool seeksStation;
+            StateMachine.BaseDef depleted;
+            StateMachine.BaseDef seek;
+            switch (spec.Base)
+            {
+                case FlydoBase.Fuel:
+                    seeksStation = options.EnableRefuelStation;
+                    depleted = new DepletedStates.Def();
+                    seek = new FlydoRefuelStates.Def();
+                    break;
+                case FlydoBase.Radbolt:
+                    seeksStation = options.EnableRadboltStation;
+                    depleted = new DepletedStates.Def();
+                    seek = new FlydoRadboltSeekStates.Def();
+                    break;
+                default:
+                    seeksStation = options.EnablePowerStation;
+                    depleted = new RobotElectroBankDeadStates.Def();
+                    seek = new FlydoSeekStationStates.Def();
+                    break;
+            }
             ChoreTable.Builder choreTable = new ChoreTable.Builder()
                 .Add(new RobotDeathStates.Def { deathAnim = "idle_dead" }, condition: true, Db.Get().ChoreTypes.Die.priority)
-                .Add(fuel ? (StateMachine.BaseDef)new FuelDeadStates.Def() : new RobotElectroBankDeadStates.Def(), condition: true, Db.Get().ChoreTypes.Die.priority)
+                .Add(depleted, condition: true, Db.Get().ChoreTypes.Die.priority)
                 .Add(new DebugGoToStates.Def())
                 .Add(new DrowningStates.Def(), !submersible)
                 .Add(new IdleStates.Def { priorityClass = PriorityScreen.PriorityClass.idle }, condition: true, Db.Get().ChoreTypes.Idle.priority)
-                .Add(fuel ? (StateMachine.BaseDef)new FlydoRefuelStates.Def() : new FlydoSeekStationStates.Def(), seeksStation, Db.Get().ChoreTypes.Die.priority)
+                .Add(seek, seeksStation, Db.Get().ChoreTypes.Die.priority)
                 .Add(new FlydoKnockdownStates.Def(), upgrade != null && upgrade.Armoured, Db.Get().ChoreTypes.Die.priority);
             if (seeksStation)
             {
-                if (fuel)
-                    go.AddOrGetDef<FlydoRefuelMonitor.Def>();
-                else
-                    go.AddOrGetDef<FlydoChargeMonitor.Def>();
+                switch (spec.Base)
+                {
+                    case FlydoBase.Fuel:
+                        go.AddOrGetDef<FlydoRefuelMonitor.Def>();
+                        break;
+                    case FlydoBase.Radbolt:
+                        go.AddOrGetDef<FlydoRadboltSeekMonitor.Def>();
+                        break;
+                    default:
+                        go.AddOrGetDef<FlydoChargeMonitor.Def>();
+                        break;
+                }
             }
             EntityTemplates.AddCreatureBrain(go, choreTable, GameTags.Robots.Models.FetchDrone, null);
 
@@ -244,6 +298,16 @@ namespace FlydoUpgrades
             go.AddOrGetDef<FlydoFuelMonitor.Def>();
         }
 
+        private static void AddRadboltSystem(GameObject go)
+        {
+            FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
+            HighEnergyParticleStorage tank = go.AddOrGet<HighEnergyParticleStorage>();
+            tank.capacity = options.RadboltTank;
+            tank.showInUI = false;
+            tank.showCapacityStatusItem = true;
+            go.AddOrGetDef<FlydoRadboltMonitor.Def>();
+        }
+
         public void OnPrefabInit(GameObject inst)
         {
             ChoreConsumer consumer = inst.GetComponent<ChoreConsumer>();
@@ -256,7 +320,7 @@ namespace FlydoUpgrades
             Sensors sensors = inst.GetComponent<Sensors>();
             sensors.Add(new PathProberSensor(sensors));
             sensors.Add(new PickupableSensor(sensors));
-            inst.GetComponent<LoopingSounds>().StartSound(GlobalAssets.GetSound("Flydo_flying_LP"));
+            inst.GetComponent<LoopingSounds>().StartSound(FlydoContent.FlyingLoop);
             Movable movable = inst.GetComponent<Movable>();
             movable.tagRequiredForMove = GameTags.Robots.Behaviours.NoElectroBank;
             movable.onDeliveryComplete = go => go.GetComponent<KBatchedAnimController>().Play("dead_battery");

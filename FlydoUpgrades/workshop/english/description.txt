@@ -1,37 +1,45 @@
 [h1]Flydo Upgrades[/h1]
 [img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BaseYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/SpacedOutYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/FrostyYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BionicYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/PrehistoricYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/AquaticYes.png[/img]
 
-Flydos drown, carry little, and run flat in the middle of a job until a Duplicant brings a new power bank. Flydo Upgrades gives them a second power source, five upgrades and two stations that keep them running by themselves.
+Flydos drown, carry little, and run flat in the middle of a job until a Duplicant brings a new power bank. Flydo Upgrades gives them other power sources, five upgrades and stations that keep them running by themselves.
 
-Requires the Bionic Booster Pack. The Waterproof upgrade also needs the Aquatic Planet Pack and the Armoured upgrade needs the Prehistoric Planet Pack; everything else works without them. Available in English and Simplified Chinese.
+Works with the base game and every DLC combination; each feature needs only what it actually uses (see the list below). Available in English and Simplified Chinese.
 
-[h2]Two kinds of Flydo[/h2]
+[h2]Three kinds of Flydo[/h2]
 [list]
-[*][b]Battery Flydo[/b]: the normal Flydo, powered by power banks.
-[*][b]Fuel Flydo[/b]: crafted at the Soldering Station (200 kg Plastic + 100 kg Steel). It burns liquid fuel instead of power banks and stores the exhaust (Carbon Dioxide and water) on board. Same carry capacity and speed as a Flydo.
+[*][b]Battery Flydo[/b] (Bionic Booster Pack): the normal Flydo, powered by power banks.
+[*][b]Fuel Flydo[/b] (base game): crafted for 200 kg Plastic + 100 kg Steel. It burns liquid fuel instead of power banks and stores the exhaust (Carbon Dioxide and water) on board. Same carry capacity and speed as a Flydo.
+[*][b]Starstruck Flydo[/b] (Spaced Out!): crafted for 200 kg Plastic + 100 kg Lead. It runs on radbolts: it stores them on board (200), uses 50 per cycle and flies to a Radbolt Charging Station when it runs low. Same carry capacity and speed as a Flydo.
 [/list]
+Fuel and Starstruck Flydos are crafted at the Soldering Station with the Bionic Booster Pack and at the Crafting Station without it. They are researched with Artificial Friends (Fuel) and Radbolt Containment (Starstruck), and use their own robot model when the Bionic Booster Pack is not installed.
 
 [h2]Upgrades[/h2]
-Each upgrade is made at the Soldering Station from one Flydo plus material, and keeps the type of the Flydo: a Battery Flydo becomes the battery version, a Fuel Flydo the fuel version. A Flydo takes only one upgrade, because an upgraded Flydo cannot be used for another. They use the same research as the Flydo.
+Each upgrade is made at the same fabricator from one Flydo plus material, and keeps the type of the Flydo, so every base has all five. A Flydo takes only one upgrade, because an upgraded Flydo cannot be used for another.
 [list]
-[*][b]Waterproof[/b] (Aquatic Planet Pack, 100 kg Rubber): does not drown and flies 1.5x faster while in liquid.
-[*][b]Heavy-Load[/b] (200 kg Steel): carries 3x as much per trip, at 0.8x speed.
-[*][b]High-Speed[/b] (150 kg Aluminum): 2x speed, but carries only half as much.
-[*][b]Insulated[/b] (10 kg Reed Fiber): does not drown or take damage while submerged in liquid, but gets no speed bonus there. A vanilla Flydo has no heat or cold damage to begin with, so this is protection against liquid.
-[*][b]Armoured[/b] (Prehistoric Planet Pack, 50 kg Iridium): a meteor impact knocks it down for a few seconds instead of damaging it, and it digs tiles that need no digging skill.
+[*][b]Waterproof[/b] (Aquatic Planet Pack, 100 kg Rubber): does not drown and flies 1.5x faster while in liquid. Prefers errands that start or end in liquid.
+[*][b]Heavy-Load[/b] (200 kg Steel): carries 3x as much per trip, at 0.8x speed. Prefers large deliveries.
+[*][b]High-Speed[/b] (150 kg Aluminum): 2x speed, but carries only half as much. Prefers long trips.
+[*][b]Insulated[/b] (10 kg Reed Fiber): its cargo is insulated, the Flydo itself barely exchanges heat with its surroundings (so it neither warms nor cools them), and it does not drown or take damage while submerged in liquid, with no speed bonus there. Prefers very hot and very cold items.
+[*][b]Armoured[/b] (Prehistoric Planet Pack, 50 kg Iridium): a meteor impact knocks it down for a few seconds instead of damaging it, and it digs tiles that need no digging skill. Prefers digging and errands under an open sky.
 [/list]
 Every variant is tinted differently and keeps the Flydo's door permissions.
 
+[h2]Errand preference[/h2]
+An upgraded Flydo rates the errands its upgrade suits as a little cheaper (by default as if they were about 20 cells closer). This only breaks ties between errands of the same priority, so your priorities always win. The strength can be changed, or set to 0, in the options.
+
 [h2]Power Bank Loading Station[/h2]
-A 2x2 building in the Power menu, unlocked with the Flydo. It stores charged power banks, delivered by Duplicants or Conveyor Rail (only charged banks are accepted from the rail). A Battery Flydo whose power bank is nearly depleted (below 5%) and that carries nothing flies to the nearest reachable station on its world and swaps in a charged bank. The bank it gives up becomes an empty power bank: it leaves through the rail output when one is connected, and is dropped on the floor otherwise. While a station with a free bank is reachable, Duplicants stop delivering power banks to that Flydo.
+Bionic Booster Pack. A 2x2 building in the Power menu, unlocked with Artificial Friends. It stores charged power banks, delivered by Duplicants or Conveyor Rail (only charged banks are accepted from the rail). A Battery Flydo whose power bank is nearly depleted (below 5%) and that carries nothing flies to the nearest reachable station on its world and swaps in a charged bank. The bank it gives up becomes an empty power bank: it leaves through the rail output when one is connected, and is dropped on the floor otherwise. While a station with a free bank is reachable, Duplicants stop delivering power banks to that Flydo.
 
 [h2]Refuelling Station[/h2]
-A 2x2 building in the Power menu, unlocked with the Flydo. Fuel arrives through a liquid pipe; only these are accepted: Petroleum, Ethanol, Biodiesel, Liquid Naphtha, Nectar, Phyto Oil, Crude Oil and Gunk (those present in your DLC combination). Fuels burn at different efficiencies: Petroleum, Ethanol, Biodiesel and Naphtha are 1.0, Phyto Oil 0.8, Nectar 0.5, Crude Oil 0.4 and Gunk 0.3, so the weaker ones are used up faster.
+Base game. A 2x2 building in the Utilities menu, unlocked with Artificial Friends. Fuel arrives through a liquid pipe; only these are accepted: Petroleum, Ethanol, Biodiesel, Liquid Naphtha, Nectar, Phyto Oil, Crude Oil and Gunk (those present in your DLC combination). Fuels burn at different efficiencies: Petroleum, Ethanol, Biodiesel and Naphtha are 1.0, Phyto Oil 0.8, Nectar 0.5, Crude Oil 0.4 and Gunk 0.3, so the weaker ones are used up faster.
 
 A Fuel Flydo whose fuel is below 25%, or whose exhaust tank is nearly full, flies to the nearest reachable station, hands over its exhaust and is topped up with the most efficient fuel in stock. Exhaust water leaves through the liquid output and Carbon Dioxide through the gas output; an output that is not connected releases its exhaust into the room. All ports are optional. A Flydo that ran dry can be carried onto the station with the Move To tool.
 
+[h2]Radbolt Charging Station[/h2]
+Spaced Out!. A 3x3 building in the Radiation menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. A Starstruck Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. A Flydo that ran dry can be carried onto the station with the Move To tool.
+
 [h2]Options[/h2]
-Every recipe and station can be turned off. Material amounts, carry and speed multipliers, fuel tank and exhaust sizes, burn rate, the efficiency of every fuel, thresholds and storage sizes can all be changed in the mod options. Flydos you already own keep working when a recipe is disabled.
+Every recipe and station can be turned off. Material amounts, carry and speed multipliers, tank sizes, burn rates, the efficiency of every fuel, thresholds, storage sizes and the errand preference can all be changed in the mod options. Flydos you already own keep working when a recipe is disabled.
 
 [h2]AI Disclosure[/h2]
 This mod was written with AI (Claude Opus 5.5).

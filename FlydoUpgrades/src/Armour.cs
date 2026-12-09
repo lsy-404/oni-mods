@@ -96,6 +96,18 @@ namespace FlydoUpgrades
         }
     }
 
+    // MultitoolController has drone anims only for pickup, store and build, and logs an error (a crash dialog) for any other context.
+    internal static class DroneDigAnims
+    {
+        public static void Register()
+        {
+            var anims = Traverse.Create(typeof(MultitoolController)).Field("drone_anims").GetValue<System.Collections.Generic.Dictionary<HashedString, string[]>>();
+            string[] build = { "build_pre", "build_loop", "build_pst" };
+            anims["dig"] = build;
+            anims["specialistdig"] = build;
+        }
+    }
+
     // FetchDrone switches every errand group off when it spawns; armoured Flydos take digging back.
     [HarmonyPatch(typeof(FetchDrone), "OnSpawn")]
     internal static class FetchDrone_OnSpawn

@@ -54,33 +54,44 @@ namespace FlydoUpgrades
         {
             Add("STRINGS.FLYDOUPGRADES.BASE_BATTERY", "Battery Flydo");
             Add("STRINGS.FLYDOUPGRADES.BASE_FUEL", "Fuel Flydo");
+            Add("STRINGS.FLYDOUPGRADES.BASE_RADBOLT", "Starstruck Flydo");
 
             string flydo = Link("Flydo", "FETCHDRONE");
             string liquid = Link("Liquid", "ELEMENTSLIQUID");
             string fuelNote = "\n\nBurns liquid fuel instead of power banks, and refuels at a " + Link("Refuelling Station", RefuelStationConfig.ID) + ".";
+            string radboltNote = "\n\nRuns on radbolts instead of power banks, and recharges at a " + Link("Radbolt Charging Station", RadboltStationConfig.ID) + ".";
 
             Add("STRINGS.FLYDOUPGRADES.FUEL.NAME", Link("Fuel Flydo", "FETCHDRONE"));
             Add("STRINGS.FLYDOUPGRADES.FUEL.DESC", "A " + flydo + " that burns liquid fuel instead of power banks.\n\nBurning fills its exhaust tank with " + Link("Carbon Dioxide", "CARBONDIOXIDE") + " and " + Link("Water", "WATER")
                 + ". A " + Link("Refuelling Station", RefuelStationConfig.ID) + " tops up the fuel and empties the exhaust.");
 
-            Upgrade("WATERPROOF", "Waterproof", "A " + flydo + " fitted with a rubber seal.\n\nDoes not drown, and flies faster while submerged in " + liquid + ".", fuelNote);
-            Upgrade("HEAVY", "Heavy-Load", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.", fuelNote);
-            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.", fuelNote);
-            Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nDoes not drown or take damage while submerged in " + liquid + ", but is no faster there.", fuelNote);
-            Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.", fuelNote);
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT.NAME", Link("Starstruck Flydo", "FETCHDRONE"));
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT.DESC", "A " + flydo + " that runs on radbolts instead of power banks.\n\nIt drains its stored radbolts over time and flies to a " + Link("Radbolt Charging Station", RadboltStationConfig.ID) + " to fill up again.");
+
+            Upgrade("WATERPROOF", "Waterproof", "A " + flydo + " fitted with a rubber seal.\n\nDoes not drown, and flies faster while submerged in " + liquid + ".\n\nPrefers errands that start or end in " + liquid + ".", fuelNote, radboltNote);
+            Upgrade("HEAVY", "Heavy-Load", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.\n\nPrefers large deliveries.", fuelNote, radboltNote);
+            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers long trips.", fuelNote, radboltNote);
+            Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nWhat it carries is insulated, and the Flydo itself barely exchanges heat with its surroundings, so it neither warms nor cools them. Does not drown or take damage while submerged in " + liquid + ", but is no faster there.\n\nPrefers very hot and very cold items.", fuelNote, radboltNote);
+            Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
 
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME", "Low Fuel");
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP", "This Flydo's fuel tank is running low");
             Add("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.NAME", "Out of Fuel");
             Add("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.TOOLTIP", "This Flydo has run out of fuel. Use the Move To tool to have a Duplicant carry it onto a Refuelling Station");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT.LOW.NAME", "Low Radbolts");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT.LOW.TOOLTIP", "This Flydo is running low on radbolts");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT.EMPTY.NAME", "Out of Radbolts");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT.EMPTY.TOOLTIP", "This Flydo has run out of radbolts. Use the Move To tool to have a Duplicant carry it onto a Radbolt Charging Station");
         }
 
-        private static void Upgrade(string key, string adjective, string description, string fuelNote)
+        private static void Upgrade(string key, string adjective, string description, string fuelNote, string radboltNote)
         {
             Add("STRINGS.FLYDOUPGRADES." + key + ".NAME", Link(adjective + " Flydo", "FETCHDRONE"));
             Add("STRINGS.FLYDOUPGRADES." + key + ".DESC", description);
             Add("STRINGS.FLYDOUPGRADES.FUEL_" + key + ".NAME", Link(adjective + " Fuel Flydo", "FETCHDRONE"));
             Add("STRINGS.FLYDOUPGRADES.FUEL_" + key + ".DESC", description + fuelNote);
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT_" + key + ".NAME", Link(adjective + " Starstruck Flydo", "FETCHDRONE"));
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT_" + key + ".DESC", description + radboltNote);
         }
 
         private static void DefineStations()
@@ -113,6 +124,21 @@ namespace FlydoUpgrades
                 + "Exhaust " + Link("Water", "WATER") + " leaves through the liquid output and " + Link("Carbon Dioxide", "CARBONDIOXIDE") + " through the gas output. An output that is not connected releases its exhaust into the room.\n\n"
                 + "A Flydo that ran dry can be carried onto the station with the Move To tool.");
 
+            string radbolt = "radbolts";
+            string radboltFlydos = Link("Starstruck Flydos", "FETCHDRONE");
+            string radboltId = RadboltStationConfig.ID;
+            string radboltPrefix = "STRINGS.BUILDINGS.PREFABS." + radboltId.ToUpperInvariant();
+            Add(radboltPrefix + ".NAME", Link("Radbolt Charging Station", radboltId));
+            Add(radboltPrefix + ".DESC", "A recharging stop for Flydos that run on radbolts.");
+            Add(radboltPrefix + ".EFFECT", "Receives " + radbolt + " through its input port and stores them. Needs no power.\n\n"
+                + radboltFlydos + " that run low on radbolts fly to the nearest station on their world that holds some, and fill their tank from it.\n\n"
+                + "A Flydo that ran dry can be carried onto the station with the Move To tool.");
+
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT_STATION.HEADING.NAME", "Heading for a Charging Station");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT_STATION.HEADING.TOOLTIP", "This Flydo is low on radbolts, so it is flying to a Radbolt Charging Station");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT_STATION.CHARGING.NAME", "Charging Radbolts");
+            Add("STRINGS.FLYDOUPGRADES.RADBOLT_STATION.CHARGING.TOOLTIP", "This Flydo is filling its tank with radbolts from the charging station");
+
             Add("STRINGS.FLYDOUPGRADES.REFUEL.HEADING.NAME", "Heading for a Refuelling Station");
             Add("STRINGS.FLYDOUPGRADES.REFUEL.HEADING.TOOLTIP", "This Flydo is low on fuel or full of exhaust, so it is flying to a Refuelling Station");
             Add("STRINGS.FLYDOUPGRADES.REFUEL.SERVICING.NAME", "Refuelling");
@@ -141,10 +167,15 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_ARMOURED", "Armoured Upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_POWER_STATION", "Power Bank Loading Station");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_REFUEL_STATION", "Refuelling Station");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT", "Starstruck Flydo");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT_STATION", "Radbolt Charging Station");
 
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP", "Uncheck to remove this recipe from the Soldering Station. Flydos you already have keep working.");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP", "Uncheck to remove this recipe from the Soldering Station, or the Crafting Station without the Bionic Booster Pack. Flydos you already have keep working.");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_STATION.TOOLTIP", "Uncheck to remove the station from the build menu and research, and stop Flydos from looking for one. Stations already built keep working.");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FUEL.NAME", "Fuel Flydo");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT.NAME", "Starstruck Flydo");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT_STATION.NAME", "Radbolt Charging Station");
+            Option("PREFERENCE_BONUS", "Errand preference strength", "How much cheaper an upgraded Flydo rates the errands its upgrade suits, in navigation cost (about 2 to 3 per cell flown). Only breaks ties between errands of equal priority. 0 turns the preference off.");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_WATERPROOF.NAME", "Waterproof upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_HEAVY.NAME", "Heavy-Load upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME", "High-Speed upgrade");
@@ -168,6 +199,13 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_PHYTO.NAME", "Phyto Oil");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_CRUDE.NAME", "Crude Oil");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_GUNK.NAME", "Gunk");
+
+            Option("RADBOLT_PLASTIC", "Plastic needed (kg)", "Plastic consumed to make a Starstruck Flydo.");
+            Option("RADBOLT_LEAD", "Lead needed (kg)", "Lead consumed to make a Starstruck Flydo.");
+            Option("RADBOLT_TANK", "Radbolt tank", "Radbolts a Starstruck Flydo carries.");
+            Option("RADBOLT_BURN", "Radbolts used per cycle", "Radbolts a Starstruck Flydo uses up each cycle.");
+            Option("RADBOLT_THRESHOLD", "Low radbolt threshold (%)", "A Starstruck Flydo looks for a charging station once its tank falls below this level.");
+            Option("RADBOLT_STATION_CAPACITY", "Radbolt storage", "Radbolts the Radbolt Charging Station holds.");
 
             Option("WATERPROOF_RUBBER", "Rubber needed (kg)", "Rubber consumed along with a Flydo to make a Waterproof Flydo.");
             Option("WATERPROOF_LIQUID_SPEED", "Speed multiplier in liquid", "Movement speed of Waterproof Flydos is multiplied by this value while they move through liquid.");

@@ -11,6 +11,8 @@ namespace FlydoUpgrades
         internal const string Prefix = "STRINGS.FLYDOUPGRADES.OPTIONS.";
         private const string CatGeneral = Prefix + "CAT_GENERAL";
         private const string CatFuel = Prefix + "CAT_FUEL";
+        private const string CatRadbolt = Prefix + "CAT_RADBOLT";
+        private const string CatRadboltStation = Prefix + "CAT_RADBOLT_STATION";
         private const string CatEfficiency = Prefix + "CAT_EFFICIENCY";
         private const string CatWaterproof = Prefix + "CAT_WATERPROOF";
         private const string CatHeavy = Prefix + "CAT_HEAVY";
@@ -29,6 +31,11 @@ namespace FlydoUpgrades
         [Option(Prefix + "ENABLE_FUEL.NAME", Prefix + "ENABLE_RECIPE.TOOLTIP", CatGeneral)]
         [JsonProperty]
         public bool EnableFuelFlydo { get; set; } = true;
+
+        [Option(Prefix + "ENABLE_RADBOLT.NAME", Prefix + "ENABLE_RECIPE.TOOLTIP", CatGeneral)]
+        [RequireDLC("EXPANSION1_ID")]
+        [JsonProperty]
+        public bool EnableRadboltFlydo { get; set; } = true;
 
         [Option(Prefix + "ENABLE_WATERPROOF.NAME", Prefix + "ENABLE_RECIPE.TOOLTIP", CatGeneral)]
         [RequireDLC("DLC5_ID")]
@@ -53,12 +60,23 @@ namespace FlydoUpgrades
         public bool EnableArmoured { get; set; } = true;
 
         [Option(Prefix + "ENABLE_POWER_STATION.NAME", Prefix + "ENABLE_STATION.TOOLTIP", CatGeneral)]
+        [RequireDLC("DLC3_ID")]
         [JsonProperty]
         public bool EnablePowerStation { get; set; } = true;
 
         [Option(Prefix + "ENABLE_REFUEL_STATION.NAME", Prefix + "ENABLE_STATION.TOOLTIP", CatGeneral)]
         [JsonProperty]
         public bool EnableRefuelStation { get; set; } = true;
+
+        [Option(Prefix + "ENABLE_RADBOLT_STATION.NAME", Prefix + "ENABLE_STATION.TOOLTIP", CatGeneral)]
+        [RequireDLC("EXPANSION1_ID")]
+        [JsonProperty]
+        public bool EnableRadboltStation { get; set; } = true;
+
+        [Option(Prefix + "PREFERENCE_BONUS.NAME", Prefix + "PREFERENCE_BONUS.TOOLTIP", CatGeneral)]
+        [Limit(0, 500)]
+        [JsonProperty]
+        public int PreferenceBonus { get; set; } = 60;
 
         [Option(Prefix + "FUEL_PLASTIC.NAME", Prefix + "FUEL_PLASTIC.TOOLTIP", CatFuel)]
         [Limit(1, 1000)]
@@ -89,6 +107,42 @@ namespace FlydoUpgrades
         [Limit(5, 90)]
         [JsonProperty]
         public int FuelThresholdPercent { get; set; } = 25;
+
+        [Option(Prefix + "RADBOLT_PLASTIC.NAME", Prefix + "RADBOLT_PLASTIC.TOOLTIP", CatRadbolt)]
+        [RequireDLC("EXPANSION1_ID")]
+        [Limit(1, 1000)]
+        [JsonProperty]
+        public float RadboltFlydoPlasticKg { get; set; } = 200f;
+
+        [Option(Prefix + "RADBOLT_LEAD.NAME", Prefix + "RADBOLT_LEAD.TOOLTIP", CatRadbolt)]
+        [RequireDLC("EXPANSION1_ID")]
+        [Limit(1, 1000)]
+        [JsonProperty]
+        public float RadboltFlydoLeadKg { get; set; } = 100f;
+
+        [Option(Prefix + "RADBOLT_TANK.NAME", Prefix + "RADBOLT_TANK.TOOLTIP", CatRadbolt, Format = "F0")]
+        [RequireDLC("EXPANSION1_ID")]
+        [Limit(10, 5000)]
+        [JsonProperty]
+        public float RadboltTank { get; set; } = 200f;
+
+        [Option(Prefix + "RADBOLT_BURN.NAME", Prefix + "RADBOLT_BURN.TOOLTIP", CatRadbolt, Format = "F0")]
+        [RequireDLC("EXPANSION1_ID")]
+        [Limit(1, 2000)]
+        [JsonProperty]
+        public float RadboltBurnPerCycle { get; set; } = 50f;
+
+        [Option(Prefix + "RADBOLT_THRESHOLD.NAME", Prefix + "RADBOLT_THRESHOLD.TOOLTIP", CatRadbolt)]
+        [RequireDLC("EXPANSION1_ID")]
+        [Limit(5, 90)]
+        [JsonProperty]
+        public int RadboltThresholdPercent { get; set; } = 25;
+
+        [Option(Prefix + "RADBOLT_STATION_CAPACITY.NAME", Prefix + "RADBOLT_STATION_CAPACITY.TOOLTIP", CatRadboltStation, Format = "F0")]
+        [RequireDLC("EXPANSION1_ID")]
+        [Limit(50, 10000)]
+        [JsonProperty]
+        public float RadboltStationCapacity { get; set; } = 1000f;
 
         [Option(Prefix + "EFF_PETROLEUM.NAME", Prefix + "EFFICIENCY.TOOLTIP", CatEfficiency)]
         [Limit(0.05, 5)]
@@ -190,11 +244,13 @@ namespace FlydoUpgrades
         public float ArmouredKnockdownSeconds { get; set; } = 8f;
 
         [Option(Prefix + "STATION_THRESHOLD.NAME", Prefix + "STATION_THRESHOLD.TOOLTIP", CatPowerStation)]
+        [RequireDLC("DLC3_ID")]
         [Limit(1, 50)]
         [JsonProperty]
         public int StationThresholdPercent { get; set; } = 5;
 
         [Option(Prefix + "STATION_CAPACITY.NAME", Prefix + "STATION_CAPACITY.TOOLTIP", CatPowerStation)]
+        [RequireDLC("DLC3_ID")]
         [Limit(1, 100)]
         [JsonProperty]
         public int StationBankSlots { get; set; } = 10;

@@ -56,15 +56,39 @@ namespace FlydoUpgrades
         }
     }
 
+    // The charge meter of a Flydo shows through symbol overrides on its meter_target symbol.
+    internal sealed class PowerMeter
+    {
+        public static readonly HashedString Full = "battery_full";
+        public static readonly HashedString Low = "battery_low";
+        public static readonly HashedString Dead = "battery_dead";
+
+        private static readonly HashedString MeterSymbol = "meter_target";
+
+        private readonly SymbolOverrideController symbols;
+        private readonly KBatchedAnimController anim;
+        private HashedString current;
+
+        public PowerMeter(GameObject flydo)
+        {
+            symbols = flydo.GetComponent<SymbolOverrideController>();
+            anim = flydo.GetComponent<KBatchedAnimController>();
+        }
+
+        public void Show(HashedString symbol)
+        {
+            if (current.IsValid)
+                symbols.RemoveSymbolOverride(current);
+            KAnim.Build.Symbol replacement = anim.AnimFiles[0].GetData().build.GetSymbol(symbol);
+            symbols.AddSymbolOverride(MeterSymbol, replacement);
+            current = symbol;
+        }
+    }
+
     // Burns the fuel of a Fuel Flydo, the way RobotElectroBankMonitor drains a power bank.
     public sealed class FlydoFuelMonitor : GameStateMachine<FlydoFuelMonitor, FlydoFuelMonitor.Instance, IStateMachineTarget, FlydoFuelMonitor.Def>
     {
         private const float EmptyMass = 0.001f;
-
-        private static readonly HashedString FullSymbol = "battery_full";
-        private static readonly HashedString LowSymbol = "battery_low";
-        private static readonly HashedString DeadSymbol = "battery_dead";
-        private static readonly HashedString MeterSymbol = "meter_target";
 
         internal static readonly List<Instance> All = new List<Instance>();
 
@@ -80,9 +104,7 @@ namespace FlydoUpgrades
 
         public new class Instance : GameInstance
         {
-            private readonly SymbolOverrideController symbols;
-            private readonly KBatchedAnimController anim;
-            private HashedString currentSymbol;
+            private readonly PowerMeter meter;
 
             internal readonly Storage Fuel;
             internal readonly Storage Exhaust;
@@ -97,8 +119,7 @@ namespace FlydoUpgrades
                     else if (storage.storageID == FlydoEntities.ExhaustStorageId)
                         Exhaust = storage;
                 }
-                symbols = GetComponent<SymbolOverrideController>();
-                anim = GetComponent<KBatchedAnimController>();
+                meter = new PowerMeter(master.gameObject);
             }
 
             internal float FuelMass => Fuel.MassStored();
@@ -111,14 +132,7 @@ namespace FlydoUpgrades
 
             internal bool ExhaustNearlyFull => Exhaust.MassStored() >= Exhaust.capacityKg * FlydoRefuelMonitor.ExhaustTrigger;
 
-            internal void SetMeter(HashedString symbol)
-            {
-                if (currentSymbol.IsValid)
-                    symbols.RemoveSymbolOverride(currentSymbol);
-                KAnim.Build.Symbol replacement = anim.AnimFiles[0].GetData().build.GetSymbol(symbol);
-                symbols.AddSymbolOverride(MeterSymbol, replacement);
-                currentSymbol = symbol;
-            }
+            internal void SetMeter(HashedString symbol) => meter.Show(symbol);
 
             internal void Burn(float dt)
             {
@@ -178,13 +192,13 @@ namespace FlydoUpgrades
                 smi.Burn(dt);
                 smi.sm.hasFuel.Set(smi.HasFuel, smi);
             }, UpdateRate.SIM_200ms);
-            powered.high.Transition(powered.low, smi => smi.LowFuel).Enter(smi => smi.SetMeter(FullSymbol));
+            powered.high.Transition(powered.low, smi => smi.LowFuel).Enter(smi => smi.SetMeter(PowerMeter.Full));
             powered.low
                 .ToggleStatusItem(ModStrings.Get("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME"), ModStrings.Get("STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, default(HashedString), 129022, null, null, null)
                 .Transition(powered.high, smi => !smi.LowFuel)
-                .Enter(smi => smi.SetMeter(LowSymbol));
+                .Enter(smi => smi.SetMeter(PowerMeter.Low));
             powerdown
-                .Enter(smi => smi.SetMeter(DeadSymbol))
+                .Enter(smi => smi.SetMeter(PowerMeter.Dead))
                 .ToggleBehaviour(GameTags.Robots.Behaviours.NoElectroBank, smi => true, smi => smi.GoTo(powered));
             deceased.DoNothing();
         }
@@ -193,8 +207,8 @@ namespace FlydoUpgrades
 
 namespace FlydoUpgrades
 {
-    // FuelDeadStates mirrors RobotElectroBankDeadStates: the Flydo drops and waits until fuel arrives again.
-    public sealed class FuelDeadStates : GameStateMachine<FuelDeadStates, FuelDeadStates.Instance, IStateMachineTarget, FuelDeadStates.Def>
+    // Mirrors RobotElectroBankDeadStates for the Flydos that run on fuel or radbolts: they drop and wait until power arrives again.
+    public sealed class DepletedStates : GameStateMachine<DepletedStates, DepletedStates.Instance, IStateMachineTarget, DepletedStates.Def>
     {
         public class Def : BaseDef
         {
@@ -223,6 +237,8 @@ namespace FlydoUpgrades
                 chore.masterPriority.priority_class = PriorityScreen.PriorityClass.compulsory;
                 chore.AddPrecondition(ChorePreconditions.instance.CheckBehaviourPrecondition, GameTags.Robots.Behaviours.NoElectroBank);
             }
+
+            internal bool Radbolt => gameObject.HasTag(FlydoTags.RadboltPowered);
         }
 
         public PowerDown powerdown;
@@ -233,8 +249,12 @@ namespace FlydoUpgrades
         {
             default_state = powerdown;
             powerdown.DefaultState(powerdown.pre)
-                .ToggleStatusItem(ModStrings.Get("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.NAME"), ModStrings.Get("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, default(HashedString), 129022, null, null, Db.Get().StatusItemCategories.Main)
-                .EventTransition(GameHashes.OnStorageChange, powerup.grounded, smi => HasFuel(smi))
+                .ToggleStatusItem(ModStrings.Get("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.NAME"), ModStrings.Get("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, default(HashedString), 129022,
+                    (name, smi) => smi.Radbolt ? ModStrings.Get("STRINGS.FLYDOUPGRADES.RADBOLT.EMPTY.NAME") : name,
+                    (tooltip, smi) => smi.Radbolt ? ModStrings.Get("STRINGS.FLYDOUPGRADES.RADBOLT.EMPTY.TOOLTIP") : tooltip,
+                    Db.Get().StatusItemCategories.Main)
+                .EventTransition(GameHashes.OnStorageChange, powerup.grounded, smi => HasPower(smi))
+                .EventTransition(GameHashes.OnParticleStorageChanged, powerup.grounded, smi => HasPower(smi))
                 .Exit(smi =>
                 {
                     if (GameComps.Fallers.Has(smi.gameObject))
@@ -254,12 +274,14 @@ namespace FlydoUpgrades
                 })
                 .EventTransition(GameHashes.Landed, powerdown.landed);
             powerdown.landed.PlayAnim("power_down_pst")
-                .Enter(smi => smi.GetComponent<LoopingSounds>().PauseSound(GlobalAssets.GetSound("Flydo_flying_LP"), paused: true))
+                .Enter(smi => smi.GetComponent<LoopingSounds>().PauseSound(FlydoContent.FlyingLoop, paused: true))
                 .OnAnimQueueComplete(powerdown.dead);
-            powerdown.dead.PlayAnim("dead_battery").EventTransition(GameHashes.OnStorageChange, powerup.grounded, smi => HasFuel(smi));
+            powerdown.dead.PlayAnim("dead_battery")
+                .EventTransition(GameHashes.OnStorageChange, powerup.grounded, smi => HasPower(smi))
+                .EventTransition(GameHashes.OnParticleStorageChanged, powerup.grounded, smi => HasPower(smi));
             powerup.Exit(smi =>
             {
-                smi.GetComponent<LoopingSounds>().PauseSound(GlobalAssets.GetSound("Flydo_flying_LP"), paused: false);
+                smi.GetComponent<LoopingSounds>().PauseSound(FlydoContent.FlyingLoop, paused: false);
                 smi.Get<Brain>().Resume("power up");
             });
             powerup.grounded.PlayAnim("battery_change_dead").OnAnimQueueComplete(powerup.takeoff);
@@ -267,12 +289,13 @@ namespace FlydoUpgrades
             behaviourcomplete.BehaviourComplete(GameTags.Robots.Behaviours.NoElectroBank);
         }
 
-        private static bool HasFuel(Instance smi)
+        private static bool HasPower(Instance smi)
         {
-            foreach (Storage storage in smi.gameObject.GetComponents<Storage>())
-                if (storage.storageID == FlydoEntities.FuelStorageId)
-                    return storage.MassStored() > 0.001f;
-            return false;
+            FlydoFuelMonitor.Instance fuel = smi.gameObject.GetSMI<FlydoFuelMonitor.Instance>();
+            if (fuel != null)
+                return fuel.HasFuel;
+            FlydoRadboltMonitor.Instance radbolts = smi.gameObject.GetSMI<FlydoRadboltMonitor.Instance>();
+            return radbolts != null && radbolts.HasRadbolts;
         }
     }
 }
