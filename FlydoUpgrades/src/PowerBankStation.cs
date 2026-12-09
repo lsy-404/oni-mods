@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FlydoUpgrades
 {
-    // Holds charged power banks and swaps them into Flydos that fly in on their own.
+    // Holds charged power banks and swaps them into battery Flydos that fly in on their own.
     public sealed class PowerBankStation : KMonoBehaviour
     {
         internal const float BankJoules = 120000f;
@@ -95,9 +95,11 @@ namespace FlydoUpgrades
             return true;
         }
 
+        internal bool HasFreeBank => InUse && CountBanks(0f) > reserved;
+
         internal void Release() => reserved = Mathf.Max(0, reserved - 1);
 
-        // Installs the fullest bank into the Flydo; the banks it carried until now stay in the station.
+        // Installs the fullest bank; the banks the Flydo carried are emptied through Electrobank's own conversion.
         internal bool Swap(GameObject flydo, Storage batteries, float minCharge)
         {
             GameObject fresh = BestBank(minCharge);
@@ -108,11 +110,14 @@ namespace FlydoUpgrades
             {
                 if (old == null || old == fresh)
                     continue;
-                // Without a rail the old bank goes on the floor so Duplicants can take it to a charger.
-                if (dispenser.IsConnected && output.RemainingCapacity() >= old.GetComponent<PrimaryElement>().Mass)
+                // Without a rail the empty bank goes on the floor so Duplicants can take it to a charger.
+                bool toRail = dispenser.IsConnected && output.RemainingCapacity() >= old.GetComponent<PrimaryElement>().Mass;
+                if (toRail)
                     batteries.Transfer(old, output, hide_popups: true);
                 else
                     batteries.Drop(old);
+                if (old.TryGetComponent(out Electrobank bank))
+                    bank.RemovePower(bank.Charge, dropWhenEmpty: !toRail);
             }
             // The monitor keeps its own reference to the bank in use.
             RobotElectroBankMonitor.Instance monitor = flydo.GetSMI<RobotElectroBankMonitor.Instance>();

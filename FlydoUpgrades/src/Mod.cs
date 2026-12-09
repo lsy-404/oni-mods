@@ -3,6 +3,7 @@ using HarmonyLib;
 using KMod;
 using PeterHan.PLib.Core;
 using PeterHan.PLib.Options;
+using UnityEngine;
 
 namespace FlydoUpgrades
 {
@@ -23,11 +24,22 @@ namespace FlydoUpgrades
     {
         private static void Prefix()
         {
-            if (!FlydoUpgradesOptions.Instance.EnableStation)
-                return;
+            FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             string subcategory = TUNING.BUILDINGS.PlanSubcategoryName.electrobankbuildings.ToString();
-            ModUtil.AddBuildingToPlanScreen("Power", PowerBankStationConfig.ID, subcategory, "ElectrobankCharger");
-            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[PowerBankStationConfig.ID] = subcategory;
+            string after = "ElectrobankCharger";
+            if (options.EnablePowerStation)
+            {
+                Add(PowerBankStationConfig.ID, subcategory, after);
+                after = PowerBankStationConfig.ID;
+            }
+            if (options.EnableRefuelStation)
+                Add(RefuelStationConfig.ID, subcategory, after);
+        }
+
+        private static void Add(string id, string subcategory, string after)
+        {
+            ModUtil.AddBuildingToPlanScreen("Power", id, subcategory, after);
+            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[id] = subcategory;
         }
     }
 
@@ -39,55 +51,103 @@ namespace FlydoUpgrades
 
         private static void Postfix()
         {
-            if (!FlydoUpgradesOptions.Instance.EnableStation)
-                return;
             string tech = Db.Get().TechItems.fetchDrone?.parentTechId;
-            if (tech != null)
-                Db.Get().Techs.TryGet(tech)?.unlockedItemIDs.Add(PowerBankStationConfig.ID);
+            if (tech == null)
+                return;
+            Tech flydoTech = Db.Get().Techs.TryGet(tech);
+            FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
+            if (options.EnablePowerStation)
+                flydoTech?.unlockedItemIDs.Add(PowerBankStationConfig.ID);
+            if (options.EnableRefuelStation)
+                flydoTech?.unlockedItemIDs.Add(RefuelStationConfig.ID);
+        }
+    }
+
+    [HarmonyPatch(typeof(FetchDroneConfig), nameof(FetchDroneConfig.CreatePrefab))]
+    internal static class FetchDroneConfig_CreatePrefab
+    {
+        // The vanilla Flydo is the battery base, marked with its own tag for the upgrade recipes.
+        private static void Postfix(GameObject __result)
+        {
+            FlydoTags.Register();
+            __result.GetComponent<KPrefabID>().AddTag(FlydoTags.BatteryBase);
         }
     }
 
     [HarmonyPatch(typeof(AdvancedCraftingTableConfig), "ConfigureRecipes")]
     internal static class AdvancedCraftingTableConfig_ConfigureRecipes
     {
+        private const float UpgradeTime = 4f;
+
         private static void Postfix()
         {
             string tech = Db.Get().TechItems.fetchDrone.parentTechId;
+            FlydoTags.Register();
+            RegisterIngredientSprite(FlydoTags.BatteryBase, FetchDroneConfig.ID);
+            RegisterIngredientSprite(FlydoTags.FuelBase, FlydoSpec.FuelBaseId);
+            FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             int order = 3;
-            foreach (FlydoVariant variant in FlydoVariant.All)
+
+            if (options.EnableFuelFlydo)
             {
-                if (!variant.RecipeEnabled || !DlcManager.IsAllContentSubscribed(variant.RequiredDlc))
-                    continue;
                 var ingredients = new[]
                 {
-                    new ComplexRecipe.RecipeElement(FetchDroneConfig.ID.ToTag(), 1f, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-                    new ComplexRecipe.RecipeElement(variant.Material.CreateTag(), variant.MaterialKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
+                    new ComplexRecipe.RecipeElement(SimHashes.Polypropylene.CreateTag(), options.FuelFlydoPlasticKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
+                    new ComplexRecipe.RecipeElement(SimHashes.Steel.CreateTag(), options.FuelFlydoSteelKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
                 };
-                var results = new[]
-                {
-                    new ComplexRecipe.RecipeElement(variant.Id.ToTag(), 1f, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
-                };
-                string from = STRINGS.ROBOTS.MODELS.FLYDO.NAME + " + " + ElementLoader.FindElementByHash(variant.Material).name;
-                new ComplexRecipe(ComplexRecipeManager.MakeRecipeID("AdvancedCraftingTable", ingredients, results), ingredients, results)
-                {
-                    time = TUNING.INDUSTRIAL.RECIPES.STANDARD_FABRICATION_TIME * variant.RecipeTimeMultiplier,
-                    description = string.Format(STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.GENERIC_RECIPE_DESCRIPTION, from, variant.Name),
-                    nameDisplay = ComplexRecipe.RecipeNameDisplay.Result,
-                    fabricators = new List<Tag> { "AdvancedCraftingTable" },
-                    requiredTech = tech,
-                    sortOrder = order++,
-                };
+                string from = ElementLoader.FindElementByHash(SimHashes.Polypropylene).name + " + " + ElementLoader.FindElementByHash(SimHashes.Steel).name;
+                AddRecipe(ingredients, FlydoSpec.FuelBaseId, from, FlydoSpec.Find(FlydoSpec.FuelBaseId).Name, tech, order++);
             }
+
+            foreach (FlydoSpec spec in FlydoSpec.All)
+            {
+                FlydoUpgrade upgrade = spec.Upgrade;
+                if (upgrade == null || !upgrade.Enabled || !DlcManager.IsAllContentSubscribed(spec.RequiredDlc))
+                    continue;
+                Tag baseTag = spec.IsFuel ? FlydoTags.FuelBase : FlydoTags.BatteryBase;
+                var ingredients = new[]
+                {
+                    new ComplexRecipe.RecipeElement(baseTag, 1f, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
+                    new ComplexRecipe.RecipeElement(upgrade.Material, upgrade.MaterialKg, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
+                };
+                string from = TagManager.GetProperName(baseTag) + " + " + TagManager.GetProperName(upgrade.Material);
+                AddRecipe(ingredients, spec.Id, from, spec.Name, tech, order++);
+            }
+        }
+
+        private static void AddRecipe(ComplexRecipe.RecipeElement[] ingredients, string resultId, string from, string resultName, string tech, int order)
+        {
+            var results = new[]
+            {
+                new ComplexRecipe.RecipeElement(resultId.ToTag(), 1f, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature),
+            };
+            new ComplexRecipe(ComplexRecipeManager.MakeRecipeID("AdvancedCraftingTable", ingredients, results), ingredients, results)
+            {
+                time = TUNING.INDUSTRIAL.RECIPES.STANDARD_FABRICATION_TIME * UpgradeTime,
+                description = string.Format(STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.GENERIC_RECIPE_DESCRIPTION, from, resultName),
+                nameDisplay = ComplexRecipe.RecipeNameDisplay.Result,
+                fabricators = new List<Tag> { "AdvancedCraftingTable" },
+                requiredTech = tech,
+                sortOrder = order,
+            };
+        }
+
+        // The recipe screen looks sprites up by tag name; a base tag has no prefab of its own.
+        private static void RegisterIngredientSprite(Tag tag, Tag prefabTag)
+        {
+            GameObject prefab = Assets.GetPrefab(prefabTag);
+            if (prefab != null && Assets.GetSprite(tag.Name) == null)
+                Assets.Sprites[tag.Name] = Def.GetUISprite(prefab).first;
         }
     }
 
     [HarmonyPatch(typeof(EntityTemplates), nameof(EntityTemplates.AddCreatureBrain))]
     internal static class EntityTemplates_AddCreatureBrain
     {
-        // Every Flydo gets the station behaviour; the vanilla Flydo and the variants share the model tag.
-        private static void Prefix(UnityEngine.GameObject prefab, ChoreTable.Builder chore_table, Tag species)
+        // Only the vanilla Flydo gets here; the Flydos of this mod are assembled with their own chores.
+        private static void Prefix(GameObject prefab, ChoreTable.Builder chore_table, Tag species)
         {
-            if (species != GameTags.Robots.Models.FetchDrone || !FlydoUpgradesOptions.Instance.EnableStation)
+            if (FlydoEntities.Building || species != GameTags.Robots.Models.FetchDrone || !FlydoUpgradesOptions.Instance.EnablePowerStation)
                 return;
             prefab.AddOrGetDef<FlydoChargeMonitor.Def>();
             chore_table.Add(new FlydoSeekStationStates.Def(), condition: true, Db.Get().ChoreTypes.Die.priority);
@@ -100,10 +160,10 @@ namespace FlydoUpgrades
         private static readonly AccessTools.FieldRef<RobotPathFinderAbilities, Tag> PrefabTag =
             AccessTools.FieldRefAccess<RobotPathFinderAbilities, Tag>("prefabTag");
 
-        // Door permissions are stored per robot model, and a variant is a Flydo.
+        // Door permissions are stored per robot model, and every Flydo of this mod is a Flydo.
         private static void Postfix(RobotPathFinderAbilities __instance, Navigator navigator)
         {
-            if (FlydoVariant.IsVariant(navigator.GetComponent<KPrefabID>().PrefabTag))
+            if (FlydoSpec.Find(navigator.GetComponent<KPrefabID>().PrefabTag) != null)
                 PrefabTag(__instance) = GameTags.Robots.Models.FetchDrone;
         }
     }

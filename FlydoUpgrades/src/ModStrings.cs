@@ -16,8 +16,8 @@ namespace FlydoUpgrades
         public static void Register()
         {
             Defaults.Clear();
-            DefineVariants();
-            DefineStation();
+            DefineFlydos();
+            DefineStations();
             DefineOptions();
 
             Dictionary<string, string> translated = LoadTranslation();
@@ -49,37 +49,79 @@ namespace FlydoUpgrades
 
         private static void Add(string key, string value) => Defaults.Add(new KeyValuePair<string, string>(key, value));
 
-        private static void DefineVariants()
+
+        private static void DefineFlydos()
         {
+            Add("STRINGS.FLYDOUPGRADES.BASE_BATTERY", "Battery Flydo");
+            Add("STRINGS.FLYDOUPGRADES.BASE_FUEL", "Fuel Flydo");
+
             string flydo = Link("Flydo", "FETCHDRONE");
             string liquid = Link("Liquid", "ELEMENTSLIQUID");
-            Add("STRINGS.FLYDOUPGRADES.WATERPROOF.NAME", Link("Waterproof Flydo", "FETCHDRONE"));
-            Add("STRINGS.FLYDOUPGRADES.WATERPROOF.DESC", "A " + flydo + " fitted with a rubber seal.\n\nDoes not drown, and flies faster while submerged in " + liquid + ".");
-            Add("STRINGS.FLYDOUPGRADES.HEAVY.NAME", Link("Heavy-Load Flydo", "FETCHDRONE"));
-            Add("STRINGS.FLYDOUPGRADES.HEAVY.DESC", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.");
-            Add("STRINGS.FLYDOUPGRADES.FAST.NAME", Link("High-Speed Flydo", "FETCHDRONE"));
-            Add("STRINGS.FLYDOUPGRADES.FAST.DESC", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.");
+            string fuelNote = "\n\nBurns liquid fuel instead of power banks, and refuels at a " + Link("Refuelling Station", RefuelStationConfig.ID) + ".";
+
+            Add("STRINGS.FLYDOUPGRADES.FUEL.NAME", Link("Fuel Flydo", "FETCHDRONE"));
+            Add("STRINGS.FLYDOUPGRADES.FUEL.DESC", "A " + flydo + " that burns liquid fuel instead of power banks.\n\nBurning fills its exhaust tank with " + Link("Carbon Dioxide", "CARBONDIOXIDE") + " and " + Link("Water", "WATER")
+                + ". A " + Link("Refuelling Station", RefuelStationConfig.ID) + " tops up the fuel and empties the exhaust.");
+
+            Upgrade("WATERPROOF", "Waterproof", "A " + flydo + " fitted with a rubber seal.\n\nDoes not drown, and flies faster while submerged in " + liquid + ".", fuelNote);
+            Upgrade("HEAVY", "Heavy-Load", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.", fuelNote);
+            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.", fuelNote);
+            Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nDoes not drown or take damage while submerged in " + liquid + ", but is no faster there.", fuelNote);
+            Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.", fuelNote);
+
+            Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME", "Low Fuel");
+            Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP", "This Flydo's fuel tank is running low");
+            Add("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.NAME", "Out of Fuel");
+            Add("STRINGS.FLYDOUPGRADES.FUEL.EMPTY.TOOLTIP", "This Flydo has run out of fuel. Use the Move To tool to have a Duplicant carry it onto a Refuelling Station");
         }
 
-        private static void DefineStation()
+        private static void Upgrade(string key, string adjective, string description, string fuelNote)
         {
-            string id = PowerBankStationConfig.ID;
-            string prefix = "STRINGS.BUILDINGS.PREFABS." + id.ToUpperInvariant();
+            Add("STRINGS.FLYDOUPGRADES." + key + ".NAME", Link(adjective + " Flydo", "FETCHDRONE"));
+            Add("STRINGS.FLYDOUPGRADES." + key + ".DESC", description);
+            Add("STRINGS.FLYDOUPGRADES.FUEL_" + key + ".NAME", Link(adjective + " Fuel Flydo", "FETCHDRONE"));
+            Add("STRINGS.FLYDOUPGRADES.FUEL_" + key + ".DESC", description + fuelNote);
+        }
+
+        private static void DefineStations()
+        {
             string bank = Link("Power Banks", "ELECTROBANK");
             string rail = Link("Conveyor Rail", "SOLIDCONDUIT");
             string flydo = Link("Flydos", "FETCHDRONE");
+
+            string id = PowerBankStationConfig.ID;
+            string prefix = "STRINGS.BUILDINGS.PREFABS." + id.ToUpperInvariant();
             Add(prefix + ".NAME", Link("Power Bank Loading Station", id));
             Add(prefix + ".DESC", "Flydos can change their own batteries, so Duplicants don't have to.");
             Add(prefix + ".EFFECT", "Stores charged " + bank + ", delivered by Duplicants or by " + rail + ".\n\n"
-                + flydo + " whose battery runs low fly to the nearest station on their world and swap it for a charged one on their own.\n\n"
-                + "Swapped-out banks are sent out through a " + rail + " when one is connected, otherwise they are dropped for Duplicants to take to a charger.\n\n"
+                + "Battery " + flydo + " whose power bank is nearly depleted fly to the nearest station on their world and swap it for a charged one on their own.\n\n"
+                + "The bank they give up is emptied and kept in the station, and sent out through a " + rail + " when one is connected. Without a rail the empty bank is dropped on the floor.\n\n"
                 + "Only charged " + bank + " are accepted from the rail.");
 
             Add("STRINGS.FLYDOUPGRADES.STATION.HEADING.NAME", "Heading for a Loading Station");
-            Add("STRINGS.FLYDOUPGRADES.STATION.HEADING.TOOLTIP", "This Flydo's power bank is running low, so it is flying to a Power Bank Loading Station to swap it for a charged one");
+            Add("STRINGS.FLYDOUPGRADES.STATION.HEADING.TOOLTIP", "This Flydo's power bank is nearly depleted, so it is flying to a Power Bank Loading Station to swap it for a charged one");
             Add("STRINGS.FLYDOUPGRADES.STATION.SWAPPING.NAME", "Swapping Power Bank");
             Add("STRINGS.FLYDOUPGRADES.STATION.SWAPPING.TOOLTIP", "This Flydo is installing a charged power bank from the loading station");
+
+            string refuel = RefuelStationConfig.ID;
+            string refuelPrefix = "STRINGS.BUILDINGS.PREFABS." + refuel.ToUpperInvariant();
+            string fuelFlydos = Link("Fuel Flydos", "FETCHDRONE");
+            Add(refuelPrefix + ".NAME", Link("Refuelling Station", refuel));
+            Add(refuelPrefix + ".DESC", "A pit stop for Flydos that burn fuel.");
+            Add(refuelPrefix + ".EFFECT", "Takes in liquid fuel through a " + Link("Liquid Pipe", "LIQUIDPIPING") + ": " + FuelList() + ". Other liquids are not accepted.\n\n"
+                + fuelFlydos + " that run low on fuel, or whose exhaust tank is nearly full, fly to the nearest station on their world. There they hand over their exhaust and are topped up with the most efficient fuel in stock.\n\n"
+                + "Exhaust " + Link("Water", "WATER") + " leaves through the liquid output and " + Link("Carbon Dioxide", "CARBONDIOXIDE") + " through the gas output. An output that is not connected releases its exhaust into the room.\n\n"
+                + "A Flydo that ran dry can be carried onto the station with the Move To tool.");
+
+            Add("STRINGS.FLYDOUPGRADES.REFUEL.HEADING.NAME", "Heading for a Refuelling Station");
+            Add("STRINGS.FLYDOUPGRADES.REFUEL.HEADING.TOOLTIP", "This Flydo is low on fuel or full of exhaust, so it is flying to a Refuelling Station");
+            Add("STRINGS.FLYDOUPGRADES.REFUEL.SERVICING.NAME", "Refuelling");
+            Add("STRINGS.FLYDOUPGRADES.REFUEL.SERVICING.TOOLTIP", "This Flydo is handing over its exhaust and filling its fuel tank");
         }
+
+        private static string FuelList() =>
+            Link("Petroleum", "PETROLEUM") + ", " + Link("Ethanol", "ETHANOL") + ", " + Link("Biodiesel", "REFINEDLIPID") + ", " + Link("Liquid Naphtha", "NAPHTHA")
+            + ", " + Link("Nectar", "SUGARWATER") + ", " + Link("Phyto Oil", "PHYTOOIL") + ", " + Link("Crude Oil", "CRUDEOIL") + " and " + Link("Gunk", "LIQUIDGUNK");
 
         private static void Option(string key, string name, string tooltip)
         {
@@ -90,27 +132,57 @@ namespace FlydoUpgrades
         private static void DefineOptions()
         {
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_GENERAL", "Enabled Content");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_WATERPROOF", "Waterproof Flydo");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_HEAVY", "Heavy-Load Flydo");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FAST", "High-Speed Flydo");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_STATION", "Power Bank Loading Station");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FUEL", "Fuel Flydo");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_EFFICIENCY", "Fuel Efficiency");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_WATERPROOF", "Waterproof Upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_HEAVY", "Heavy-Load Upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FAST", "High-Speed Upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_INSULATED", "Insulated Upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_ARMOURED", "Armoured Upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_POWER_STATION", "Power Bank Loading Station");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_REFUEL_STATION", "Refuelling Station");
 
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP", "Uncheck to remove this Flydo's recipe from the Soldering Station. Flydos you already have keep working.");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_WATERPROOF.NAME", "Waterproof Flydo");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_HEAVY.NAME", "Heavy-Load Flydo");
-            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME", "High-Speed Flydo");
-            Option("ENABLE_STATION", "Power Bank Loading Station", "Uncheck to remove the station from the build menu and research, and stop Flydos from looking for one. Stations already built keep working.");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP", "Uncheck to remove this recipe from the Soldering Station. Flydos you already have keep working.");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_STATION.TOOLTIP", "Uncheck to remove the station from the build menu and research, and stop Flydos from looking for one. Stations already built keep working.");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FUEL.NAME", "Fuel Flydo");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_WATERPROOF.NAME", "Waterproof upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_HEAVY.NAME", "Heavy-Load upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME", "High-Speed upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_INSULATED.NAME", "Insulated upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_ARMOURED.NAME", "Armoured upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_POWER_STATION.NAME", "Power Bank Loading Station");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_REFUEL_STATION.NAME", "Refuelling Station");
+
+            Option("FUEL_PLASTIC", "Plastic needed (kg)", "Plastic consumed to make a Fuel Flydo.");
+            Option("FUEL_STEEL", "Steel needed (kg)", "Steel consumed to make a Fuel Flydo.");
+            Option("FUEL_TANK", "Fuel tank (kg)", "Fuel a Fuel Flydo carries.");
+            Option("FUEL_BURN", "Fuel burned per cycle (kg)", "Fuel a Fuel Flydo burns each cycle at an efficiency of 1.");
+            Option("EXHAUST_TANK", "Exhaust tank (kg)", "Exhaust a Fuel Flydo stores. Exhaust that does not fit is released where it flies.");
+            Option("FUEL_THRESHOLD", "Low fuel threshold (%)", "A Fuel Flydo looks for a refuelling station once its tank falls below this level.");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFFICIENCY.TOOLTIP", "How far a kilogram of this fuel goes compared with Petroleum. Fuels below 1 are burned faster.");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_PETROLEUM.NAME", "Petroleum");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_ETHANOL.NAME", "Ethanol");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_BIODIESEL.NAME", "Biodiesel");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_NAPHTHA.NAME", "Liquid Naphtha");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_NECTAR.NAME", "Nectar");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_PHYTO.NAME", "Phyto Oil");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_CRUDE.NAME", "Crude Oil");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_GUNK.NAME", "Gunk");
 
             Option("WATERPROOF_RUBBER", "Rubber needed (kg)", "Rubber consumed along with a Flydo to make a Waterproof Flydo.");
-            Option("WATERPROOF_LIQUID_SPEED", "Speed multiplier in liquid", "Movement speed of the Waterproof Flydo is multiplied by this value while it is moving through liquid.");
+            Option("WATERPROOF_LIQUID_SPEED", "Speed multiplier in liquid", "Movement speed of Waterproof Flydos is multiplied by this value while they move through liquid.");
             Option("HEAVY_STEEL", "Steel needed (kg)", "Steel consumed along with a Flydo to make a Heavy-Load Flydo.");
-            Option("HEAVY_CARRY", "Carry capacity multiplier", "Carry capacity of the Heavy-Load Flydo compared with a normal Flydo.");
-            Option("HEAVY_SPEED", "Speed multiplier", "Movement speed of the Heavy-Load Flydo compared with a normal Flydo.");
+            Option("HEAVY_CARRY", "Carry capacity multiplier", "Carry capacity of Heavy-Load Flydos compared with a normal Flydo.");
+            Option("HEAVY_SPEED", "Speed multiplier", "Movement speed of Heavy-Load Flydos compared with a normal Flydo.");
             Option("FAST_ALUMINUM", "Aluminum needed (kg)", "Aluminum consumed along with a Flydo to make a High-Speed Flydo.");
-            Option("FAST_SPEED", "Speed multiplier", "Movement speed of the High-Speed Flydo compared with a normal Flydo.");
-            Option("FAST_CARRY", "Carry capacity multiplier", "Carry capacity of the High-Speed Flydo compared with a normal Flydo.");
-            Option("STATION_THRESHOLD", "Low battery threshold (%)", "A Flydo looks for a loading station once its power bank drops below this charge.");
-            Option("STATION_CAPACITY", "Power banks per storage", "Number of power banks the station holds, both charged banks waiting and banks swapped out.");
+            Option("FAST_SPEED", "Speed multiplier", "Movement speed of High-Speed Flydos compared with a normal Flydo.");
+            Option("FAST_CARRY", "Carry capacity multiplier", "Carry capacity of High-Speed Flydos compared with a normal Flydo.");
+            Option("INSULATED_FIBER", "Reed Fiber needed (kg)", "Reed Fiber consumed along with a Flydo to make an Insulated Flydo.");
+            Option("ARMOURED_IRIDIUM", "Iridium needed (kg)", "Iridium consumed along with a Flydo to make an Armoured Flydo.");
+            Option("ARMOURED_KNOCKDOWN", "Knock-down time (s)", "How long an Armoured Flydo stays down after a meteor hits it.");
+            Option("STATION_THRESHOLD", "Low battery threshold (%)", "A battery Flydo looks for a loading station once its power bank drops below this charge.");
+            Option("STATION_CAPACITY", "Power banks per storage", "Number of power banks the station holds, both charged banks waiting and empty banks given up.");
+            Option("REFUEL_CAPACITY", "Fuel storage (kg)", "Fuel the Refuelling Station holds.");
         }
     }
 }

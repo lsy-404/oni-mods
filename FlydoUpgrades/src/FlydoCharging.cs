@@ -18,6 +18,8 @@ namespace FlydoUpgrades
             private readonly Storage cargo;
             private readonly Navigator navigator;
             private readonly KPrefabID prefabId;
+            private readonly ManualDeliveryKG delivery;
+            private bool deliveryPaused;
 
             internal PowerBankStation Station;
             internal float ReservedCharge;
@@ -34,6 +36,28 @@ namespace FlydoUpgrades
                 }
                 navigator = GetComponent<Navigator>();
                 prefabId = GetComponent<KPrefabID>();
+                delivery = GetComponent<ManualDeliveryKG>();
+            }
+
+            // Duplicants would otherwise deliver a bank at 20% and the station would never be used.
+            internal void UpdateDelivery()
+            {
+                if (delivery == null)
+                    return;
+                bool pause = StationAvailable();
+                if (pause == deliveryPaused)
+                    return;
+                deliveryPaused = pause;
+                delivery.Pause(pause, "Power bank loading station available");
+            }
+
+            private bool StationAvailable()
+            {
+                int world = master.gameObject.GetMyWorldId();
+                foreach (PowerBankStation station in PowerBankStation.All)
+                    if (station.HasFreeBank && station.gameObject.GetMyWorldId() == world && navigator.GetNavigationCost(station.Cell, station.ApproachOffsets) >= 0)
+                        return true;
+                return false;
             }
 
             internal Storage Batteries => batteries;
@@ -106,6 +130,7 @@ namespace FlydoUpgrades
             serializable = SerializeType.Never;
             idle.Update("LookForStation", (smi, dt) =>
             {
+                smi.UpdateDelivery();
                 if (smi.NeedsCharge() && smi.CargoEmpty && smi.TryReserveStation())
                     smi.GoTo(seeking);
             }, UpdateRate.SIM_1000ms);

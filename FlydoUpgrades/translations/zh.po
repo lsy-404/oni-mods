@@ -9,11 +9,39 @@ msgstr "飞寻机可以自己更换电池，不必再劳烦复制人。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESPOWERBANKSTATION.EFFECT"
 msgid ""
-msgstr "储存充满电的<link=\"ELECTROBANK\">移动电源</link>，可由复制人或<link=\"SOLIDCONDUIT\">运输轨道</link>送入。\n\n电量不足的<link=\"FETCHDRONE\">飞寻机</link>会自己飞往所在世界中最近的装载站，换上一块充满电的移动电源。\n\n换下的移动电源在连接了<link=\"SOLIDCONDUIT\">运输轨道</link>时会被送出，否则掉落在地上，由复制人送去充电。\n\n运输轨道只会送入充满电的<link=\"ELECTROBANK\">移动电源</link>。"
+msgstr "储存充满电的<link=\"ELECTROBANK\">移动电源</link>，可由复制人或<link=\"SOLIDCONDUIT\">运输轨道</link>送入。\n\n移动电源快耗尽的电池<link=\"FETCHDRONE\">飞寻机</link>会自己飞往所在世界中最近的装载站，换上一块充满电的移动电源。\n\n它们换下的移动电源会被放空并保存在装载站内，连接<link=\"SOLIDCONDUIT\">运输轨道</link>时会被送出；没有轨道时，空的移动电源会掉落在地上。\n\n运输轨道只会送入充满电的<link=\"ELECTROBANK\">移动电源</link>。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESPOWERBANKSTATION.NAME"
 msgid ""
 msgstr "<link=\"FlydoUpgradesPowerBankStation\">移动电源装载站</link>"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESREFUELSTATION.DESC"
+msgid ""
+msgstr "烧燃料的飞寻机的加油站。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESREFUELSTATION.EFFECT"
+msgid ""
+msgstr "通过<link=\"LIQUIDPIPING\">液体管道</link>接收液体燃料：<link=\"PETROLEUM\">石油</link>, <link=\"ETHANOL\">乙醇</link>, <link=\"REFINEDLIPID\">生物柴油</link>, <link=\"NAPHTHA\">液态石脑油</link>, <link=\"SUGARWATER\">花蜜</link>, <link=\"PHYTOOIL\">植物润滑油</link>, <link=\"CRUDEOIL\">原油</link>和<link=\"LIQUIDGUNK\">粘渣油</link>。不接收其他液体。\n\n<link=\"FETCHDRONE\">燃料飞寻机</link>燃料不足或排气罐快满时，会飞往所在世界中最近的补给站，交出排气，并加满库存中效率最高的燃料。\n\n排出的<link=\"WATER\">水</link>从液体输出口流出，<link=\"CARBONDIOXIDE\">二氧化碳</link>从气体输出口排出。没有连接的输出口会把排气直接释放到房间里。\n\n耗尽燃料的飞寻机可以用“移动到”工具搬到补给站上。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESREFUELSTATION.NAME"
+msgid ""
+msgstr "<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.ARMOURED.DESC"
+msgid ""
+msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。\n\n流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.ARMOURED.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">装甲飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.BASE_BATTERY"
+msgid ""
+msgstr "电池飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.BASE_FUEL"
+msgid ""
+msgstr "燃料飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.DESC"
 msgid ""
@@ -23,6 +51,70 @@ msgctxt "STRINGS.FLYDOUPGRADES.FAST.NAME"
 msgid ""
 msgstr "<link=\"FETCHDRONE\">高速飞寻机</link>"
 
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL.DESC"
+msgid ""
+msgstr "烧液体燃料而不是移动电源的<link=\"FETCHDRONE\">飞寻机</link>。\n\n燃烧会让它的排气罐装满<link=\"CARBONDIOXIDE\">二氧化碳</link>和<link=\"WATER\">水</link>。<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>负责补充燃料并清空排气。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL.EMPTY.NAME"
+msgid ""
+msgstr "燃料耗尽"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL.EMPTY.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机的燃料耗尽了。用“移动到”工具让复制人把它搬到燃料补给站上"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME"
+msgid ""
+msgstr "燃料不足"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机的燃料罐快空了"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">燃料飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_ARMOURED.DESC"
+msgid ""
+msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。\n\n流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_ARMOURED.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">装甲燃料飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_FAST.DESC"
+msgid ""
+msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。\n\n飞行速度快得多，但每趟搬运量较少。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_FAST.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">高速燃料飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_HEAVY.DESC"
+msgid ""
+msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。\n\n每趟能搬运数倍的物资，但飞得更慢。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_HEAVY.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">重载燃料飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_INSULATED.DESC"
+msgid ""
+msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。\n\n浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_INSULATED.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">隔热燃料飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_WATERPROOF.DESC"
+msgid ""
+msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。\n\n不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。\n\n烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_WATERPROOF.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">防水燃料飞寻机</link>"
+
 msgctxt "STRINGS.FLYDOUPGRADES.HEAVY.DESC"
 msgid ""
 msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。\n\n每趟能搬运数倍的物资，但飞得更慢。"
@@ -31,9 +123,45 @@ msgctxt "STRINGS.FLYDOUPGRADES.HEAVY.NAME"
 msgid ""
 msgstr "<link=\"FETCHDRONE\">重载飞寻机</link>"
 
+msgctxt "STRINGS.FLYDOUPGRADES.INSULATED.DESC"
+msgid ""
+msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FETCHDRONE\">飞寻机</link>。\n\n浸入<link=\"ELEMENTSLIQUID\">液体</link>中既不会溺水也不会受伤，但速度没有加快。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.INSULATED.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">隔热飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_IRIDIUM.NAME"
+msgid ""
+msgstr "所需铱（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_IRIDIUM.TOOLTIP"
+msgid ""
+msgstr "制作装甲飞寻机时，除一台飞寻机外还要消耗的铱。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_KNOCKDOWN.NAME"
+msgid ""
+msgstr "击倒时间（秒）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_KNOCKDOWN.TOOLTIP"
+msgid ""
+msgstr "装甲飞寻机被流星击中后倒地的时间。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_ARMOURED"
+msgid ""
+msgstr "装甲升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_EFFICIENCY"
+msgid ""
+msgstr "燃料效率"
+
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FAST"
 msgid ""
-msgstr "高速飞寻机"
+msgstr "高速升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FUEL"
+msgid ""
+msgstr "燃料飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_GENERAL"
 msgid ""
@@ -41,39 +169,107 @@ msgstr "启用内容"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_HEAVY"
 msgid ""
-msgstr "重载飞寻机"
+msgstr "重载升级"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_STATION"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_INSULATED"
+msgid ""
+msgstr "隔热升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_POWER_STATION"
 msgid ""
 msgstr "移动电源装载站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_REFUEL_STATION"
+msgid ""
+msgstr "燃料补给站"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_WATERPROOF"
 msgid ""
-msgstr "防水飞寻机"
+msgstr "防水升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFFICIENCY.TOOLTIP"
+msgid ""
+msgstr "每千克这种燃料能飞多远，以石油为基准。低于 1 的燃料烧得更快。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_BIODIESEL.NAME"
+msgid ""
+msgstr "生物柴油"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_CRUDE.NAME"
+msgid ""
+msgstr "原油"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_ETHANOL.NAME"
+msgid ""
+msgstr "乙醇"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_GUNK.NAME"
+msgid ""
+msgstr "粘渣油"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_NAPHTHA.NAME"
+msgid ""
+msgstr "液态石脑油"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_NECTAR.NAME"
+msgid ""
+msgstr "花蜜"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_PETROLEUM.NAME"
+msgid ""
+msgstr "石油"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EFF_PHYTO.NAME"
+msgid ""
+msgstr "植物润滑油"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_ARMOURED.NAME"
+msgid ""
+msgstr "装甲升级"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME"
 msgid ""
-msgstr "高速飞寻机"
+msgstr "高速升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FUEL.NAME"
+msgid ""
+msgstr "燃料飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_HEAVY.NAME"
 msgid ""
-msgstr "重载飞寻机"
+msgstr "重载升级"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_INSULATED.NAME"
 msgid ""
-msgstr "取消勾选后，焊接台上不再有这种飞寻机的配方。已有的飞寻机照常工作。"
+msgstr "隔热升级"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_STATION.NAME"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_POWER_STATION.NAME"
 msgid ""
 msgstr "移动电源装载站"
 
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP"
+msgid ""
+msgstr "取消勾选后，焊接台上不再有这个配方。已有的飞寻机照常工作。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_REFUEL_STATION.NAME"
+msgid ""
+msgstr "燃料补给站"
+
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_STATION.TOOLTIP"
 msgid ""
-msgstr "取消勾选后，装载站从建造菜单和研究中移除，飞寻机也不再寻找装载站。已建成的装载站照常工作。"
+msgstr "取消勾选后，该建筑从建造菜单和研究中移除，飞寻机也不再寻找它。已建成的照常工作。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_WATERPROOF.NAME"
 msgid ""
-msgstr "防水飞寻机"
+msgstr "防水升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EXHAUST_TANK.NAME"
+msgid ""
+msgstr "排气罐（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EXHAUST_TANK.TOOLTIP"
+msgid ""
+msgstr "燃料飞寻机能储存的排气量。装不下的排气会释放在它飞行的位置。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_ALUMINUM.NAME"
 msgid ""
@@ -99,6 +295,46 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_SPEED.TOOLTIP"
 msgid ""
 msgstr "高速飞寻机的移动速度相对普通飞寻机的倍率。"
 
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_BURN.NAME"
+msgid ""
+msgstr "每周期燃烧燃料（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_BURN.TOOLTIP"
+msgid ""
+msgstr "效率为 1 时，燃料飞寻机每周期烧掉的燃料。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_PLASTIC.NAME"
+msgid ""
+msgstr "所需塑料（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_PLASTIC.TOOLTIP"
+msgid ""
+msgstr "制作燃料飞寻机要消耗的塑料。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_STEEL.NAME"
+msgid ""
+msgstr "所需钢（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_STEEL.TOOLTIP"
+msgid ""
+msgstr "制作燃料飞寻机要消耗的钢。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_TANK.NAME"
+msgid ""
+msgstr "燃料罐（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_TANK.TOOLTIP"
+msgid ""
+msgstr "燃料飞寻机携带的燃料量。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_THRESHOLD.NAME"
+msgid ""
+msgstr "低燃料阈值（%）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_THRESHOLD.TOOLTIP"
+msgid ""
+msgstr "燃料罐低于该值时，燃料飞寻机会去寻找燃料补给站。"
+
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_CARRY.NAME"
 msgid ""
 msgstr "搬运量倍率"
@@ -123,13 +359,29 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_STEEL.TOOLTIP"
 msgid ""
 msgstr "制作重载飞寻机时，除一台飞寻机外还要消耗的钢。"
 
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.INSULATED_FIBER.NAME"
+msgid ""
+msgstr "所需芦苇纤维（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.INSULATED_FIBER.TOOLTIP"
+msgid ""
+msgstr "制作隔热飞寻机时，除一台飞寻机外还要消耗的芦苇纤维。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.REFUEL_CAPACITY.NAME"
+msgid ""
+msgstr "燃料储量（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.REFUEL_CAPACITY.TOOLTIP"
+msgid ""
+msgstr "燃料补给站能储存的燃料量。"
+
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_CAPACITY.NAME"
 msgid ""
 msgstr "每个储存的移动电源数"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_CAPACITY.TOOLTIP"
 msgid ""
-msgstr "装载站能容纳的移动电源数量，充满电的和换下的各自独立计算。"
+msgstr "装载站能容纳的移动电源数量，充满电的和已放空的各自独立计算。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_THRESHOLD.NAME"
 msgid ""
@@ -137,7 +389,7 @@ msgstr "低电量阈值（%）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_THRESHOLD.TOOLTIP"
 msgid ""
-msgstr "飞寻机的移动电源电量低于该值时，会去寻找装载站。"
+msgstr "电池飞寻机的移动电源电量低于该值时，会去寻找装载站。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_LIQUID_SPEED.NAME"
 msgid ""
@@ -155,13 +407,29 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_RUBBER.TOOLTIP"
 msgid ""
 msgstr "制作防水飞寻机时，除一台飞寻机外还要消耗的橡胶。"
 
+msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.HEADING.NAME"
+msgid ""
+msgstr "前往燃料补给站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.HEADING.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机燃料不足或排气罐已满，正在飞往燃料补给站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.SERVICING.NAME"
+msgid ""
+msgstr "补给中"
+
+msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.SERVICING.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机正在交出排气并加满燃料罐"
+
 msgctxt "STRINGS.FLYDOUPGRADES.STATION.HEADING.NAME"
 msgid ""
 msgstr "前往装载站"
 
 msgctxt "STRINGS.FLYDOUPGRADES.STATION.HEADING.TOOLTIP"
 msgid ""
-msgstr "这台飞寻机的移动电源电量不足，正在飞往移动电源装载站，换上一块充满电的"
+msgstr "这台飞寻机的移动电源快耗尽了，正在飞往移动电源装载站，换上一块充满电的"
 
 msgctxt "STRINGS.FLYDOUPGRADES.STATION.SWAPPING.NAME"
 msgid ""
