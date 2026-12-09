@@ -70,6 +70,7 @@ namespace FlydoUpgrades
         {
             FlydoTags.Register();
             __result.GetComponent<KPrefabID>().AddTag(FlydoTags.BatteryBase);
+            __result.AddOrGet<FlydoErrandSetting>();
         }
     }
 
@@ -91,7 +92,8 @@ namespace FlydoUpgrades
 
         private static readonly string[] BionicOnly = { Dlc.Bionic };
 
-        // The Soldering Station serves saves with the Bionic Booster Pack, the Crafting Station all other saves.
+        // The Soldering Station serves saves with the Bionic Booster Pack: less material plus a booster.
+        // The Crafting Station serves all other saves: full material plus microchips.
         public static void Register(string fabricator)
         {
             bool soldering = fabricator == AdvancedCraftingTableConfig.ID;
@@ -100,47 +102,42 @@ namespace FlydoUpgrades
             RegisterIngredientSprite(FlydoTags.FuelBase, FlydoSpec.FuelBaseId);
             RegisterIngredientSprite(FlydoTags.RadboltBase, FlydoSpec.RadboltBaseId);
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
+            float scale = soldering ? options.BionicMaterialPercent / 100f : 1f;
             int order = 3;
 
             foreach (FlydoSpec spec in FlydoSpec.All)
             {
                 if (!spec.Available || (!soldering && spec.Base == FlydoBase.Battery))
                     continue;
-                RecipeElement[] ingredients;
+                var ingredients = new List<RecipeElement>();
                 if (spec.Upgrade != null)
                 {
                     if (!spec.Upgrade.Enabled)
                         continue;
-                    ingredients = new[]
-                    {
-                        Ingredient(spec.BaseTag, 1f),
-                        Ingredient(spec.Upgrade.Material, spec.Upgrade.MaterialKg),
-                    };
+                    ingredients.Add(Ingredient(spec.BaseTag, 1f));
+                    ingredients.Add(Ingredient(spec.Upgrade.Material, Scaled(spec.Upgrade.MaterialKg, scale)));
                 }
                 else if (spec.IsFuel && options.EnableFuelFlydo)
                 {
-                    ingredients = new[]
-                    {
-                        Ingredient(SimHashes.Polypropylene.CreateTag(), options.FuelFlydoPlasticKg),
-                        Ingredient(SimHashes.Steel.CreateTag(), options.FuelFlydoSteelKg),
-                    };
+                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), Scaled(options.FuelFlydoPlasticKg, scale)));
+                    ingredients.Add(Ingredient(SimHashes.Steel.CreateTag(), Scaled(options.FuelFlydoSteelKg, scale)));
                 }
                 else if (spec.IsRadbolt && options.EnableRadboltFlydo)
                 {
-                    ingredients = new[]
-                    {
-                        Ingredient(SimHashes.Polypropylene.CreateTag(), options.RadboltFlydoPlasticKg),
-                        Ingredient(SimHashes.Lead.CreateTag(), options.RadboltFlydoLeadKg),
-                    };
+                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), Scaled(options.RadboltFlydoPlasticKg, scale)));
+                    ingredients.Add(Ingredient(SimHashes.Lead.CreateTag(), Scaled(options.RadboltFlydoLeadKg, scale)));
                 }
                 else
                 {
                     continue;
                 }
+                ingredients.Add(soldering ? Ingredient(spec.Booster.ToTag(), 1f) : Ingredient(PowerStationToolsConfig.tag, spec.Microchips));
                 string[] required = soldering && spec.Base != FlydoBase.Battery ? Dlc.Combine(spec.RequiredDlc, BionicOnly) : spec.RequiredDlc;
-                AddRecipe(ingredients, spec, fabricator, required, soldering ? null : BionicOnly, order++);
+                AddRecipe(ingredients.ToArray(), spec, fabricator, required, soldering ? null : BionicOnly, order++);
             }
         }
+
+        private static float Scaled(float kg, float scale) => Mathf.Max(1f, Mathf.Round(kg * scale));
 
         private static RecipeElement Ingredient(Tag tag, float amount) =>
             new RecipeElement(tag, amount, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature);
@@ -148,7 +145,7 @@ namespace FlydoUpgrades
         private static void AddRecipe(RecipeElement[] ingredients, FlydoSpec spec, string fabricator, string[] requiredDlc, string[] forbiddenDlc, int order)
         {
             var results = new[] { Ingredient(spec.Id.ToTag(), 1f) };
-            string from = TagManager.GetProperName(ingredients[0].material) + " + " + TagManager.GetProperName(ingredients[1].material);
+            string from = string.Join(" + ", System.Array.ConvertAll(ingredients, ingredient => NameOf(ingredient.material)));
             new ComplexRecipe(ComplexRecipeManager.MakeRecipeID(fabricator, ingredients, results), ingredients, results, requiredDlc, forbiddenDlc)
             {
                 time = TUNING.INDUSTRIAL.RECIPES.STANDARD_FABRICATION_TIME * UpgradeTime,
@@ -158,6 +155,16 @@ namespace FlydoUpgrades
                 requiredTech = FlydoContent.TechFor(spec.Base),
                 sortOrder = order,
             };
+        }
+
+        // Recipes are built before entity prefabs exist, so item names come from the string tables.
+        private static string NameOf(Tag tag)
+        {
+            if (tag == PowerStationToolsConfig.tag)
+                return STRINGS.UI.StripLinkFormatting(STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.POWER_STATION_TOOLS.NAME);
+            if (tag.Name.StartsWith("Booster_"))
+                return STRINGS.UI.StripLinkFormatting(Strings.Get("STRINGS.ITEMS.BIONIC_BOOSTERS." + tag.Name.ToUpperInvariant() + ".NAME"));
+            return tag.ProperNameStripLink();
         }
 
         // The recipe screen looks sprites up by tag name; a base tag has no prefab of its own.

@@ -10,6 +10,7 @@ namespace FlydoUpgrades
     {
         internal const string Prefix = "STRINGS.FLYDOUPGRADES.OPTIONS.";
         private const string CatGeneral = Prefix + "CAT_GENERAL";
+        private const string CatPreference = Prefix + "CAT_PREFERENCE";
         private const string CatFuel = Prefix + "CAT_FUEL";
         private const string CatRadbolt = Prefix + "CAT_RADBOLT";
         private const string CatRadboltStation = Prefix + "CAT_RADBOLT_STATION";
@@ -73,10 +74,36 @@ namespace FlydoUpgrades
         [JsonProperty]
         public bool EnableRadboltStation { get; set; } = true;
 
-        [Option(Prefix + "PREFERENCE_BONUS.NAME", Prefix + "PREFERENCE_BONUS.TOOLTIP", CatGeneral)]
+        [Option(Prefix + "BIONIC_MATERIAL.NAME", Prefix + "BIONIC_MATERIAL.TOOLTIP", CatGeneral)]
+        [RequireDLC("DLC3_ID")]
+        [Limit(10, 100)]
+        [JsonProperty]
+        public int BionicMaterialPercent { get; set; } = 50;
+
+        [Option(Prefix + "PREFERENCE_BONUS.NAME", Prefix + "PREFERENCE_BONUS.TOOLTIP", CatPreference)]
         [Limit(0, 500)]
         [JsonProperty]
         public int PreferenceBonus { get; set; } = 60;
+
+        [Option(Prefix + "HEAVY_LOAD.NAME", Prefix + "HEAVY_LOAD.TOOLTIP", CatPreference, Format = "F0")]
+        [Limit(1, 10000)]
+        [JsonProperty]
+        public float HeavyLoadKg { get; set; } = 200f;
+
+        [Option(Prefix + "SMALL_JOB.NAME", Prefix + "SMALL_JOB.TOOLTIP", CatPreference, Format = "F0")]
+        [Limit(1, 10000)]
+        [JsonProperty]
+        public float SmallJobKg { get; set; } = 20f;
+
+        [Option(Prefix + "HOT_ITEM.NAME", Prefix + "HOT_ITEM.TOOLTIP", CatPreference, Format = "F0")]
+        [Limit(-200, 2000)]
+        [JsonProperty]
+        public float HotCelsius { get; set; } = 75f;
+
+        [Option(Prefix + "COLD_ITEM.NAME", Prefix + "COLD_ITEM.TOOLTIP", CatPreference, Format = "F0")]
+        [Limit(-200, 2000)]
+        [JsonProperty]
+        public float ColdCelsius { get; set; } = -5f;
 
         [Option(Prefix + "FUEL_PLASTIC.NAME", Prefix + "FUEL_PLASTIC.TOOLTIP", CatFuel)]
         [Limit(1, 1000)]

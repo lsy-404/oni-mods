@@ -18,6 +18,7 @@ namespace FlydoUpgrades
             Defaults.Clear();
             DefineFlydos();
             DefineStations();
+            DefinePreference();
             DefineOptions();
 
             Dictionary<string, string> translated = LoadTranslation();
@@ -70,7 +71,7 @@ namespace FlydoUpgrades
 
             Upgrade("WATERPROOF", "Waterproof", "A " + flydo + " fitted with a rubber seal.\n\nDoes not drown, and flies faster while submerged in " + liquid + ".\n\nPrefers errands that start or end in " + liquid + ".", fuelNote, radboltNote);
             Upgrade("HEAVY", "Heavy-Load", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.\n\nPrefers large deliveries.", fuelNote, radboltNote);
-            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers long trips.", fuelNote, radboltNote);
+            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers small jobs.", fuelNote, radboltNote);
             Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nWhat it carries is insulated, and the Flydo itself barely exchanges heat with its surroundings, so it neither warms nor cools them. Does not drown or take damage while submerged in " + liquid + ", but is no faster there.\n\nPrefers very hot and very cold items.", fuelNote, radboltNote);
             Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
 
@@ -155,9 +156,24 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS." + key + ".TOOLTIP", tooltip);
         }
 
+        private static void DefinePreference()
+        {
+            string prefix = "STRINGS.FLYDOUPGRADES.PREFERENCE.";
+            Add(prefix + "DEFAULT", "Default");
+            Add(prefix + "NONE", "None");
+            Add(prefix + "TEMPERATURE", "Hot & cold materials");
+            Add(prefix + "HEAVYLOAD", "Large hauls");
+            Add(prefix + "SMALLJOB", "Small jobs");
+            Add(prefix + "LIQUID", "Liquid areas");
+            Add(prefix + "DANGER", "Digging & open sky");
+            Add(prefix + "BUTTON", "Prefers: {0}");
+            Add(prefix + "TOOLTIP", "The errands this Flydo rates as a little cheaper, so it takes them first among errands of equal priority.\n\nCurrently: {0}. The default follows the upgrade ({1}).\n\nClick to change. Digging only helps a Flydo that can dig.");
+        }
+
         private static void DefineOptions()
         {
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_GENERAL", "Enabled Content");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_PREFERENCE", "Errand Preference");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FUEL", "Fuel Flydo");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_EFFICIENCY", "Fuel Efficiency");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_WATERPROOF", "Waterproof Upgrade");
@@ -175,7 +191,12 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FUEL.NAME", "Fuel Flydo");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT.NAME", "Starstruck Flydo");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT_STATION.NAME", "Radbolt Charging Station");
-            Option("PREFERENCE_BONUS", "Errand preference strength", "How much cheaper an upgraded Flydo rates the errands its upgrade suits, in navigation cost (about 2 to 3 per cell flown). Only breaks ties between errands of equal priority. 0 turns the preference off.");
+            Option("BIONIC_MATERIAL", "Bionic recipe material (%)", "With the Bionic Booster Pack, Flydos are made at the Soldering Station from this share of the material amounts in these options plus a booster. Without it, the Crafting Station takes the full amounts plus microchips.");
+            Option("PREFERENCE_BONUS", "Errand preference strength", "How much cheaper a Flydo rates the errands it prefers, in navigation cost (about 2 to 3 per cell flown). Only breaks ties between errands of equal priority. 0 turns the preference off.");
+            Option("HEAVY_LOAD", "Large haul from (kg)", "Errands requesting at least this much count as large hauls.");
+            Option("SMALL_JOB", "Small job up to (kg)", "Errands requesting at most this much count as small jobs.");
+            Option("HOT_ITEM", "Hot materials from (°C)", "Items at or above this temperature count as hot materials.");
+            Option("COLD_ITEM", "Cold materials up to (°C)", "Items at or below this temperature count as cold materials.");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_WATERPROOF.NAME", "Waterproof upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_HEAVY.NAME", "Heavy-Load upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME", "High-Speed upgrade");

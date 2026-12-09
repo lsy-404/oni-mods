@@ -10,13 +10,14 @@ namespace FlydoUpgrades
         Radbolt,
     }
 
-    // What an upgraded Flydo prefers to fetch; see FlydoPreference.
+    // The errands a Flydo can be set to prefer; the values are stored in saves, so None stays first.
     internal enum FlydoPreferenceKind
     {
-        Liquid,
-        HeavyLoad,
-        LongTrip,
+        None,
         Temperature,
+        HeavyLoad,
+        SmallJob,
+        Liquid,
         Danger,
     }
 
@@ -62,6 +63,8 @@ namespace FlydoUpgrades
         public bool Enabled;
         public Tag Material;
         public float MaterialKg;
+        public int Microchips;
+        public string Booster;
 
         private static FlydoUpgrade[] all;
 
@@ -78,30 +81,35 @@ namespace FlydoUpgrades
                     LiquidSpeedMultiplier = o.WaterproofLiquidSpeed, Submersible = true,
                     RequiredDlc = new[] { Dlc.Aquatic }, Enabled = o.EnableWaterproof,
                     Material = SimHashes.Rubber.CreateTag(), MaterialKg = o.WaterproofRubberKg,
+                    Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Mod_Swim,
                 },
                 new FlydoUpgrade
                 {
                     Key = "HEAVY", IdSuffix = "Heavy", Tint = new Color32(255, 190, 140, 255), Preference = FlydoPreferenceKind.HeavyLoad,
                     CarryMultiplier = o.HeavyCarry, SpeedMultiplier = o.HeavySpeed,
                     Enabled = o.EnableHeavy, Material = SimHashes.Steel.CreateTag(), MaterialKg = o.HeavySteelKg,
+                    Microchips = 4, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
-                    Key = "FAST", IdSuffix = "Fast", Tint = new Color32(255, 150, 160, 255), Preference = FlydoPreferenceKind.LongTrip,
+                    Key = "FAST", IdSuffix = "Fast", Tint = new Color32(255, 150, 160, 255), Preference = FlydoPreferenceKind.SmallJob,
                     CarryMultiplier = o.FastCarry, SpeedMultiplier = o.FastSpeed,
                     Enabled = o.EnableFast, Material = SimHashes.Aluminum.CreateTag(), MaterialKg = o.FastAluminumKg,
+                    Microchips = 4, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "INSULATED", IdSuffix = "Insulated", Tint = new Color32(200, 235, 170, 255), Preference = FlydoPreferenceKind.Temperature,
                     Submersible = true, Insulated = true, Enabled = o.EnableInsulated,
                     Material = new Tag("BasicFabric"), MaterialKg = o.InsulatedFiberKg,
+                    Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Suits1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "ARMOURED", IdSuffix = "Armoured", Tint = new Color32(190, 190, 215, 255), Preference = FlydoPreferenceKind.Danger,
                     Armoured = true, RequiredDlc = new[] { Dlc.Prehistoric }, Enabled = o.EnableArmoured,
                     Material = SimHashes.Iridium.CreateTag(), MaterialKg = o.ArmouredIridiumKg,
+                    Microchips = 4, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
                 },
             };
         }
@@ -125,6 +133,8 @@ namespace FlydoUpgrades
         public FlydoUpgrade Upgrade;
         public Color32 Tint;
         public string[] RequiredDlc;
+        public int Microchips;
+        public string Booster;
 
         public string Name => ModStrings.Get("STRINGS.FLYDOUPGRADES." + Key + ".NAME");
         public string Description => ModStrings.Get("STRINGS.FLYDOUPGRADES." + Key + ".DESC");
@@ -181,8 +191,8 @@ namespace FlydoUpgrades
         {
             var list = new List<FlydoSpec>
             {
-                new FlydoSpec { Id = FuelBaseId, Key = "FUEL", Base = FlydoBase.Fuel, Tint = FuelTint, RequiredDlc = BaseDlc(FlydoBase.Fuel) },
-                new FlydoSpec { Id = RadboltBaseId, Key = "RADBOLT", Base = FlydoBase.Radbolt, Tint = RadboltTint, RequiredDlc = BaseDlc(FlydoBase.Radbolt) },
+                new FlydoSpec { Id = FuelBaseId, Key = "FUEL", Base = FlydoBase.Fuel, Tint = FuelTint, RequiredDlc = BaseDlc(FlydoBase.Fuel), Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Op1 },
+                new FlydoSpec { Id = RadboltBaseId, Key = "RADBOLT", Base = FlydoBase.Radbolt, Tint = RadboltTint, RequiredDlc = BaseDlc(FlydoBase.Radbolt), Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Op1 },
             };
             foreach (FlydoUpgrade upgrade in FlydoUpgrade.All)
             {
@@ -201,6 +211,8 @@ namespace FlydoUpgrades
             Upgrade = upgrade,
             Tint = Multiply(upgrade.Tint, baseTint),
             RequiredDlc = Dlc.Combine(BaseDlc(flydoBase), upgrade.RequiredDlc),
+            Microchips = upgrade.Microchips,
+            Booster = upgrade.Booster,
         };
 
         private static Color32 Multiply(Color32 a, Color32 b) =>

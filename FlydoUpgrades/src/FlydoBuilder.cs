@@ -249,6 +249,7 @@ namespace FlydoUpgrades
             go.AddOrGetDef<MoveToLocationMonitor.Def>().invalidTagsForMoveTo = new Tag[1] { GameTags.Robots.Behaviours.NoElectroBank };
             SymbolOverrideControllerUtil.AddToPrefab(go);
             go.AddOrGet<CopyBuildingSettings>();
+            go.AddOrGet<FlydoErrandSetting>();
             return go;
         }
 

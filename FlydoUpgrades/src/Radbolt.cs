@@ -53,6 +53,9 @@ namespace FlydoUpgrades
         private Operational operational;
 
         private HighEnergyParticleStorage storage;
+        private KBatchedAnimController anim;
+        private MeterController meter;
+        private bool? lit;
 
         internal IReadOnlyList<CellOffset> ApproachOffsets => Approach;
 
@@ -75,8 +78,23 @@ namespace FlydoUpgrades
         {
             base.OnSpawn();
             storage = GetComponent<HighEnergyParticleStorage>();
-            GetComponent<KBatchedAnimController>().TintColour = Tint;
+            anim = GetComponent<KBatchedAnimController>();
+            anim.TintColour = Tint;
+            meter = new MeterController(anim, "meter_target", "meter", Meter.Offset.Infront, Grid.SceneLayer.NoLayer);
+            UpdateVisuals();
             All.Add(this);
+        }
+
+        // The Radbolt Chamber's "on" loop plays while the station is operational and holds radbolts.
+        private void UpdateVisuals()
+        {
+            bool shouldLight = InUse && HasRadbolts;
+            if (lit != shouldLight)
+            {
+                lit = shouldLight;
+                anim.Play(shouldLight ? "on" : "off", shouldLight ? KAnim.PlayMode.Loop : KAnim.PlayMode.Once);
+            }
+            meter.SetPositionPercent(storage.Particles / storage.capacity);
         }
 
         protected override void OnCleanUp()
@@ -88,6 +106,7 @@ namespace FlydoUpgrades
         // A Flydo that ran dry cannot fly in; a Duplicant can move it onto the station with the Move To tool.
         public void Sim1000ms(float dt)
         {
+            UpdateVisuals();
             if (!InUse || !HasRadbolts)
                 return;
             int world = gameObject.GetMyWorldId();

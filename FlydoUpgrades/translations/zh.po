@@ -73,7 +73,7 @@ msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻
 
 飞行速度快得多，但每趟搬运量较少。
 
-偏好长途运送。"
+偏好小型任务。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.NAME"
 msgid ""
@@ -123,7 +123,7 @@ msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻
 
 飞行速度快得多，但每趟搬运量较少。
 
-偏好长途运送。
+偏好小型任务。
 
 烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
 
@@ -455,7 +455,7 @@ msgstr "任务偏好强度"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.PREFERENCE_BONUS.TOOLTIP"
 msgid ""
-msgstr "升级飞寻机把适合其升级的任务视为便宜多少，以导航代价计（每飞一格约 2 到 3）。只在优先级相同的任务之间起决定作用。设为 0 则关闭偏好。"
+msgstr "飞寻机把自己偏好的任务视为便宜多少，以导航代价计（每飞一格约 2 到 3）。只在优先级相同的任务之间起决定作用。设为 0 则关闭偏好。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_BURN.NAME"
 msgid ""
@@ -591,7 +591,7 @@ msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻
 
 飞行速度快得多，但每趟搬运量较少。
 
-偏好长途运送。
+偏好小型任务。
 
 靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
 
@@ -700,3 +700,83 @@ msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
 msgctxt "STRINGS.FLYDOUPGRADES.WATERPROOF.NAME"
 msgid ""
 msgstr "<link=\"FETCHDRONE\">防水飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.DEFAULT"
+msgid ""
+msgstr "默认"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.NONE"
+msgid ""
+msgstr "无"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.TEMPERATURE"
+msgid ""
+msgstr "高温和低温材料"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.HEAVYLOAD"
+msgid ""
+msgstr "大宗运送"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.SMALLJOB"
+msgid ""
+msgstr "小型任务"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.LIQUID"
+msgid ""
+msgstr "液体区域"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.DANGER"
+msgid ""
+msgstr "挖掘和露天"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.BUTTON"
+msgid ""
+msgstr "偏好：{0}"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机会把偏好的任务视为略便宜，因此在优先级相同的任务中先做这些。\n\n当前：{0}。默认值跟随升级（{1}）。\n\n点击切换。挖掘只对能挖掘的飞寻机有用。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_PREFERENCE"
+msgid ""
+msgstr "任务偏好"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.BIONIC_MATERIAL.NAME"
+msgid ""
+msgstr "仿生配方材料（%）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.BIONIC_MATERIAL.TOOLTIP"
+msgid ""
+msgstr "有《仿生增幅包》时，飞寻机在焊接台用这些选项中材料用量的这一比例外加一块增幅块制作；没有时，工作台使用全部用量外加微芯片。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_LOAD.NAME"
+msgid ""
+msgstr "大宗运送起点（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_LOAD.TOOLTIP"
+msgid ""
+msgstr "请求量不少于此值的任务算作大宗运送。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.SMALL_JOB.NAME"
+msgid ""
+msgstr "小型任务上限（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.SMALL_JOB.TOOLTIP"
+msgid ""
+msgstr "请求量不超过此值的任务算作小型任务。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HOT_ITEM.NAME"
+msgid ""
+msgstr "高温材料起点（°C）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HOT_ITEM.TOOLTIP"
+msgid ""
+msgstr "温度不低于此值的物品算作高温材料。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.COLD_ITEM.NAME"
+msgid ""
+msgstr "低温材料上限（°C）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.COLD_ITEM.TOOLTIP"
+msgid ""
+msgstr "温度不高于此值的物品算作低温材料。"
