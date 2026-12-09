@@ -47,7 +47,7 @@ msgstr "<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.ARMOURED.DESC"
 msgid ""
-msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "镀有钢或硬化合金装甲的<link=\"FETCHDRONE\">飞寻机</link>。
 
 流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。
 
@@ -107,7 +107,7 @@ msgstr "<link=\"FETCHDRONE\">燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_ARMOURED.DESC"
 msgid ""
-msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "镀有钢或硬化合金装甲的<link=\"FETCHDRONE\">飞寻机</link>。
 
 流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。
 
@@ -199,13 +199,13 @@ msgctxt "STRINGS.FLYDOUPGRADES.INSULATED.NAME"
 msgid ""
 msgstr "<link=\"FETCHDRONE\">隔热飞寻机</link>"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_IRIDIUM.NAME"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_STEEL.NAME"
 msgid ""
-msgstr "所需铱（kg）"
+msgstr "所需钢（kg）"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_IRIDIUM.TOOLTIP"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_STEEL.TOOLTIP"
 msgid ""
-msgstr "制作装甲飞寻机时，除一台飞寻机外还要消耗的铱。"
+msgstr "制作装甲飞寻机时，除一台飞寻机外还要消耗的钢或硬化合金。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ARMOURED_KNOCKDOWN.NAME"
 msgid ""
@@ -575,7 +575,7 @@ msgstr "<link=\"FETCHDRONE\">辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_ARMOURED.DESC"
 msgid ""
-msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "镀有钢或硬化合金装甲的<link=\"FETCHDRONE\">飞寻机</link>。
 
 流星撞击只会把它击倒几秒而不会造成伤害，还能挖掘不需要挖掘技能的砖块。
 

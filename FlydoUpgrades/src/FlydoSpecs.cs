@@ -26,7 +26,6 @@ namespace FlydoUpgrades
     {
         public const string SpacedOut = "EXPANSION1_ID";
         public const string Bionic = "DLC3_ID";
-        public const string Prehistoric = "DLC4_ID";
         public const string Aquatic = "DLC5_ID";
 
         public static readonly string[] None = new string[0];
@@ -149,8 +148,8 @@ namespace FlydoUpgrades
                 new FlydoUpgrade
                 {
                     Key = "ARMOURED", IdSuffix = "Armoured", Tint = new Color32(167, 172, 189, 255), Preference = FlydoPreferenceKind.Danger,
-                    Armoured = true, RequiredDlc = new[] { Dlc.Prehistoric }, Enabled = o.EnableArmoured,
-                    Material = MaterialChoice.Of(SimHashes.Iridium.CreateTag()), MaterialKg = o.ArmouredIridiumKg,
+                    Armoured = true, Enabled = o.EnableArmoured,
+                    Material = MaterialChoice.SteelClass, MaterialKg = o.ArmouredSteelKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
                 },
                 new FlydoUpgrade

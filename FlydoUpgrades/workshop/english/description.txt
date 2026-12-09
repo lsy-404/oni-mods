@@ -23,7 +23,7 @@ Every upgrade takes one Flydo of the base you upgrade (so each base has all six)
 [tr][td]Heavy-Load[/td][td]Carries 3x (1200 kg) at 0.8x speed. (Large hauls)[/td][td]100 kg Steel or alloy + Microchip[/td][td]50 kg Steel or alloy + Strength Booster[/td][/tr]
 [tr][td]High-Speed[/td][td]2x speed, carries half (200 kg). (Small jobs)[/td][td]50 kg Refined Metal + Microchip[/td][td]25 kg Refined Metal + Strength Booster[/td][/tr]
 [tr][td]Insulated[/td][td]Cargo insulated, barely exchanges heat itself, survives submerged. (Hot & cold)[/td][td]10 kg Reed Fiber + Microchip[/td][td]5 kg Reed Fiber + Suit Training Booster[/td][/tr]
-[tr][td]Armoured (Prehistoric)[/td][td]Meteors only knock it down; digs soft tiles. (Digging & open sky)[/td][td]25 kg Iridium + Microchip[/td][td]12 kg Iridium + Digging Booster[/td][/tr]
+[tr][td]Armoured[/td][td]Meteors only knock it down; digs soft tiles. (Digging & open sky)[/td][td]25 kg Steel or alloy + Microchip[/td][td]12 kg Steel or alloy + Digging Booster[/td][/tr]
 [tr][td]Digging[/td][td]Digging 10 and every digging skill, 0.7x speed. Dug ore goes into a sealed, insulated 1000 kg bin (ice won't melt, nothing off-gasses) that only its digging fills; storage errands move it into storage bins. (Digging)[/td][td]50 kg Steel or alloy + Microchip[/td][td]25 kg Steel or alloy + Extreme Digging Booster[/td][/tr]
 [/table]
 

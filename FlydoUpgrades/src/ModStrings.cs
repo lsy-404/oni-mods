@@ -74,7 +74,7 @@ namespace FlydoUpgrades
             Upgrade("HEAVY", "Heavy-Load", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.\n\nPrefers large deliveries.", fuelNote, radboltNote);
             Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight metal frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers small jobs.", fuelNote, radboltNote);
             Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nWhat it carries is insulated, and the Flydo itself barely exchanges heat with its surroundings, so it neither warms nor cools them. Does not drown or take damage while submerged in " + liquid + ", but is no faster there.\n\nPrefers very hot and very cold items.", fuelNote, radboltNote);
-            Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
+            Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with steel or a hardened alloy.\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
             Upgrade("DIGGER", "Digging", "A " + flydo + " fitted with a hardened mining laser and a large ore bin.\n\nDigs fast and can dig every material a fully trained Duplicant can, but flies slower. Dug ore goes straight into its sealed, insulated bin instead of onto the floor, so ice does not melt and sublimating ores do not off-gas; only its own digging fills the bin. Storage errands move the ore into storage bins, usually the Flydo itself. Once the bin is full, ore drops as usual.\n\nPrefers digging.", fuelNote, radboltNote);
 
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME", "Low Fuel");
@@ -250,7 +250,7 @@ namespace FlydoUpgrades
             Option("FAST_SPEED", "Speed multiplier", "Movement speed of High-Speed Flydos compared with a normal Flydo.");
             Option("FAST_CARRY", "Carry capacity multiplier", "Carry capacity of High-Speed Flydos compared with a normal Flydo.");
             Option("INSULATED_FIBER", "Reed Fiber needed (kg)", "Reed Fiber consumed along with a Flydo to make an Insulated Flydo.");
-            Option("ARMOURED_IRIDIUM", "Iridium needed (kg)", "Iridium consumed along with a Flydo to make an Armoured Flydo.");
+            Option("ARMOURED_STEEL", "Steel needed (kg)", "Steel or hardened alloy consumed along with a Flydo to make an Armoured Flydo.");
             Option("ARMOURED_KNOCKDOWN", "Knock-down time (s)", "How long an Armoured Flydo stays down after a meteor hits it.");
             Option("DIGGER_STEEL", "Steel needed (kg)", "Steel or a hardened alloy consumed along with a Flydo to make a Digging Flydo.");
             Option("DIGGER_SPEED", "Speed multiplier", "Flying speed of a Digging Flydo relative to a Flydo.");

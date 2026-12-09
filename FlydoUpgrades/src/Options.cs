@@ -57,7 +57,6 @@ namespace FlydoUpgrades
         public bool EnableInsulated { get; set; } = true;
 
         [Option(Prefix + "ENABLE_ARMOURED.NAME", Prefix + "ENABLE_RECIPE.TOOLTIP", CatGeneral)]
-        [RequireDLC("DLC4_ID")]
         [JsonProperty]
         public bool EnableArmoured { get; set; } = true;
 
@@ -263,14 +262,12 @@ namespace FlydoUpgrades
         [JsonProperty]
         public float InsulatedFiberKg { get; set; } = 10f;
 
-        [Option(Prefix + "ARMOURED_IRIDIUM.NAME", Prefix + "ARMOURED_IRIDIUM.TOOLTIP", CatArmoured)]
-        [RequireDLC("DLC4_ID")]
+        [Option(Prefix + "ARMOURED_STEEL.NAME", Prefix + "ARMOURED_STEEL.TOOLTIP", CatArmoured)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float ArmouredIridiumKg { get; set; } = 25f;
+        public float ArmouredSteelKg { get; set; } = 25f;
 
         [Option(Prefix + "ARMOURED_KNOCKDOWN.NAME", Prefix + "ARMOURED_KNOCKDOWN.TOOLTIP", CatArmoured)]
-        [RequireDLC("DLC4_ID")]
         [Limit(1, 120)]
         [JsonProperty]
         public float ArmouredKnockdownSeconds { get; set; } = 8f;
