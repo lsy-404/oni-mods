@@ -69,6 +69,66 @@ msgctxt "STRINGS.FLYDOUPGRADES.BASE_RADBOLT"
 msgid ""
 msgstr "辐射粒子飞寻机"
 
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.BATTERY.DESC"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">飞寻机</link>靠<link=\"ELECTROBANK\">移动电源</link>运转。以下是它的升级型号。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.BATTERY.TITLE"
+msgid ""
+msgstr "电池飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.CARRY"
+msgid ""
+msgstr "每趟最多搬运 {0}"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.DIG"
+msgid ""
+msgstr "挖掘属性 {0}，矿仓 {1}"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.FROM_MOD"
+msgid ""
+msgstr "来自模组：飞寻机升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.FUEL.DESC"
+msgid ""
+msgstr "烧液体燃料的飞寻机，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>加油，包括基础型号和每种升级。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.FUEL.TITLE"
+msgid ""
+msgstr "燃料飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.LIQUID_SPEED"
+msgid ""
+msgstr "液体中的速度：×{0}"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.POWER_BATTERY"
+msgid ""
+msgstr "靠<link=\"ELECTROBANK\">移动电源</link>运转"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.POWER_FUEL"
+msgid ""
+msgstr "燃料罐 {0}，排气罐 {1}"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.POWER_RADBOLT"
+msgid ""
+msgstr "最多储存 {0} 个辐射粒子"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RADBOLT.DESC"
+msgid ""
+msgstr "靠辐射粒子运转的飞寻机，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能，包括基础型号和每种升级。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RADBOLT.TITLE"
+msgid ""
+msgstr "辐射粒子飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.SPEED"
+msgid ""
+msgstr "飞行速度：×{0}"
+
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.STATS"
+msgid ""
+msgstr "属性"
+
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.DESC"
 msgid ""
 msgstr "机身用轻质金属、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
@@ -674,6 +734,10 @@ msgstr "补给中"
 msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.SERVICING.TOOLTIP"
 msgid ""
 msgstr "这台飞寻机正在交出排气并加满燃料罐"
+
+msgctxt "STRINGS.FLYDOUPGRADES.SANDBOX.FLYDO"
+msgid ""
+msgstr "飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.STATION.HEADING.NAME"
 msgid ""

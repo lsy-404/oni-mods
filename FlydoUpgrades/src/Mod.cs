@@ -26,18 +26,21 @@ namespace FlydoUpgrades
         private static void Prefix()
         {
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
-            if (FlydoContent.Bionic && options.EnablePowerStation)
-                Add("Power", PowerBankStationConfig.ID, TUNING.BUILDINGS.PlanSubcategoryName.electrobankbuildings, "ElectrobankCharger");
+            string after = "SolidTransferArm";
             if (options.EnableRefuelStation)
-                Add("Utilities", RefuelStationConfig.ID, TUNING.BUILDINGS.PlanSubcategoryName.sanitation, "SweepBotStation");
+                after = Add(RefuelStationConfig.ID, after);
+            if (FlydoContent.Bionic && options.EnablePowerStation)
+                after = Add(PowerBankStationConfig.ID, after);
             if (DlcManager.IsContentSubscribed(Dlc.SpacedOut) && options.EnableRadboltStation)
-                Add("HEP", RadboltStationConfig.ID, TUNING.BUILDINGS.PlanSubcategoryName.batteries, "HEPBattery");
+                Add(RadboltStationConfig.ID, after);
         }
 
-        private static void Add(string category, string id, TUNING.BUILDINGS.PlanSubcategoryName subcategory, string after)
+        private static string Add(string id, string after)
         {
-            ModUtil.AddBuildingToPlanScreen(category, id, subcategory.ToString(), after);
-            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[id] = subcategory.ToString();
+            string subcategory = TUNING.BUILDINGS.PlanSubcategoryName.automated.ToString();
+            ModUtil.AddBuildingToPlanScreen("Conveyance", id, subcategory, after);
+            TUNING.BUILDINGS.PLANSUBCATEGORYSORTING[id] = subcategory;
+            return id;
         }
     }
 

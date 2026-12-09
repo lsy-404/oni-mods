@@ -199,6 +199,9 @@ namespace FlydoUpgrades
 
         public bool Available => Dlc.All(RequiredDlc);
 
+        // Whether the options allow this variant to be made.
+        public bool Enabled => Upgrade != null ? Upgrade.Enabled : IsFuel ? FlydoUpgradesOptions.Instance.EnableFuelFlydo : FlydoUpgradesOptions.Instance.EnableRadboltFlydo;
+
         public Tag BaseTag => TagOf(Base);
 
         public static FlydoSpec[] All => all ?? (all = Build());

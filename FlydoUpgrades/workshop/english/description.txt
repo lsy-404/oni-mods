@@ -40,15 +40,18 @@ A Flydo treats errands it prefers as about 50 cells closer. This only breaks tie
 Select any Flydo and click Prefers in its menu to choose Default (follows the upgrade), None or one of the preferences above; Copy Settings copies it.
 
 [h2]Power Bank Loading Station[/h2]
-Bionic Booster Pack. A 2x2 building in the Power menu, unlocked with Artificial Friends. It stores charged power banks, delivered by Duplicants or Conveyor Rail (only charged banks are accepted from the rail). A Battery Flydo below 5% flies to the nearest reachable station and swaps in a charged bank; the empty bank leaves through the rail output, or is dropped if none is connected.
+Bionic Booster Pack. A 2x2 building in the Shipping menu, unlocked with Artificial Friends. It stores charged power banks, delivered by Duplicants or Conveyor Rail (only charged banks are accepted from the rail). A Battery Flydo below 5% flies to the nearest reachable station and swaps in a charged bank; the empty bank leaves through the rail output, or is dropped if none is connected.
 
 [h2]Refuelling Station[/h2]
-Base game. A 2x2 building in the Utilities menu, unlocked with Artificial Friends. Fuel arrives through a liquid pipe; only these are accepted: Petroleum, Ethanol, Biodiesel, Liquid Naphtha, Nectar, Phyto Oil, Crude Oil and Gunk. Efficiency: Petroleum, Ethanol, Biodiesel and Naphtha 1.0, Phyto Oil 0.8, Nectar 0.5, Crude Oil 0.4, Gunk 0.3; weaker fuels burn faster.
+Base game. A 2x2 building in the Shipping menu, unlocked with Artificial Friends. Fuel arrives through a liquid pipe; only these are accepted: Petroleum, Ethanol, Biodiesel, Liquid Naphtha, Nectar, Phyto Oil, Crude Oil and Gunk. Efficiency: Petroleum, Ethanol, Biodiesel and Naphtha 1.0, Phyto Oil 0.8, Nectar 0.5, Crude Oil 0.4, Gunk 0.3; weaker fuels burn faster.
 
 A Fuel Flydo whose fuel is below 25%, or whose exhaust tank is nearly full, flies to the nearest reachable station, hands over its exhaust and is topped up with the best fuel in stock. Exhaust water leaves through the liquid output and Carbon Dioxide through the gas output; an output that is not connected releases its exhaust into the room. All ports are optional. A Flydo that ran dry can be carried onto the station with the Move To tool.
 
 [h2]Radbolt Charging Station[/h2]
-Spaced Out!. A 3x3 building in the Radiation menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. A red signal on its logic input stops charging (radbolts are still stored), and its logic output is green when full. A Radbolt Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. A Flydo that ran dry can be carried onto the station with the Move To tool.
+Spaced Out!. A 3x3 building in the Shipping menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. A red signal on its logic input stops charging (radbolts are still stored), and its logic output is green when full. A Radbolt Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. A Flydo that ran dry can be carried onto the station with the Move To tool.
+
+[h2]Sandbox and Database[/h2]
+Sandbox Spawner: Special > Flydo, split into Battery, Fuel and Radbolt Flydos, lists every enabled variant for direct spawning. The Database has a page per base type under Critters with each variant's stats.
 
 [h2]Options[/h2]
 Every recipe and station can be turned off, and amounts, multipliers, tanks, rates and thresholds can be changed.

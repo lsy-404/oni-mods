@@ -17,6 +17,7 @@ namespace FlydoUpgrades
         {
             Defaults.Clear();
             DefineFlydos();
+            DefineCatalog();
             DefineStations();
             DefinePreference();
             DefineOptions();
@@ -51,6 +52,29 @@ namespace FlydoUpgrades
 
         private static void Add(string key, string value) => Defaults.Add(new KeyValuePair<string, string>(key, value));
 
+
+        private static void DefineCatalog()
+        {
+            string flydo = Link("Flydo", "FETCHDRONE");
+            Add("STRINGS.FLYDOUPGRADES.SANDBOX.FLYDO", "Flydo");
+
+            Add("STRINGS.FLYDOUPGRADES.CODEX.FROM_MOD", "From the mod: Flydo Upgrades");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.STATS", "Stats");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.CARRY", "Carries up to {0} per trip");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.SPEED", "Flight speed: x{0}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.LIQUID_SPEED", "Speed in liquid: x{0}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.DIG", "Digging skill {0}, ore bin {1}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_BATTERY", "Runs on " + Link("Power Banks", "ELECTROBANK"));
+            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_FUEL", "Fuel tank {0}, exhaust tank {1}");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_RADBOLT", "Stores up to {0} radbolts");
+
+            Add("STRINGS.FLYDOUPGRADES.CODEX.BATTERY.TITLE", "Battery Flydos");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.BATTERY.DESC", "The " + flydo + " runs on " + Link("Power Banks", "ELECTROBANK") + ". These are its upgraded versions.");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.FUEL.TITLE", "Fuel Flydos");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.FUEL.DESC", "Flydos that burn liquid fuel, refuelling at a " + Link("Refuelling Station", RefuelStationConfig.ID) + ", in their plain form and with each upgrade.");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.RADBOLT.TITLE", "Radbolt Flydos");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.RADBOLT.DESC", "Flydos that run on radbolts, recharging at a " + Link("Radbolt Charging Station", RadboltStationConfig.ID) + ", in their plain form and with each upgrade.");
+        }
 
         private static void DefineFlydos()
         {
