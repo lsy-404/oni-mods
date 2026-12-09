@@ -16,12 +16,14 @@ namespace RanchPlus
         private const float StopCoolingBuffer = 0.1f;
         private const float CoolingHeatKW = 0.375f;
         private const float RefreshInterval = 4f;
+        private const float FedFxSeconds = 5f;
 
         [MyCmpReq] private Operational operational;
         [MyCmpReq] private EnergyConsumer energyConsumer;
         [MyCmpReq] private Storage storage;
         [MyCmpReq] private TreeFilterable filter;
         [MyCmpReq] private KBatchedAnimController anim;
+        [MyCmpGet] private WorkFx fx;
 
         private readonly List<SimulatedTemperatureAdjuster> adjusters = new List<SimulatedTemperatureAdjuster>();
         private readonly List<Storage> allStorages = new List<Storage>();
@@ -31,6 +33,7 @@ namespace RanchPlus
         private bool cooling;
         private bool lowSent;
         private bool lowKnown;
+        private float fedFor;
 
         protected override void OnSpawn()
         {
@@ -40,7 +43,10 @@ namespace RanchPlus
             foreach (Storage s in allStorages)
                 adjusters.Add(new SimulatedTemperatureAdjuster(FridgeTemperature, FridgeHeatCapacity, FridgeConductivity, s) { CoolingOnly = true });
             energyConsumer.BaseWattageRating = Opt.RanchIdleWatts;
+            Subscribe((int)GameHashes.AteFromStorage, OnFed);
         }
+
+        private void OnFed(object data) => fedFor = FedFxSeconds;
 
         protected override void OnCleanUp()
         {
@@ -71,6 +77,8 @@ namespace RanchPlus
 
             MachineState state = !on ? MachineState.Off : storage.IsFull() ? MachineState.AtLimit : MachineState.Working;
             Visuals.Apply(anim, state);
+            fedFor = UnityEngine.Mathf.Max(0f, fedFor - dt);
+            fx?.Set(!on ? WorkFxState.Off : fedFor > 0f ? WorkFxState.Working : WorkFxState.Idle);
         }
 
         // Like the Refrigerator: full power while any food is warm, energy saver once all of it is cold.

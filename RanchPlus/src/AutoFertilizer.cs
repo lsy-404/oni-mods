@@ -38,6 +38,7 @@ namespace RanchPlus
         private StatusSlot doseSlot;
         private ArmVisual arm;
         [MyCmpReq] private KBatchedAnimController anim;
+        [MyCmpGet] private WorkFx fx;
         private HashedString currentAnim;
         private StatusSlot tendSlot;
 
@@ -104,6 +105,7 @@ namespace RanchPlus
                 tendSlot.Set(selectable, null, this);
                 doseSlot.Set(selectable, doseStatus, this);
                 Visuals.Apply(anim, MachineState.Off);
+                fx?.Set(WorkFxState.Off);
                 arm?.SetTint(Visuals.For(MachineState.Off));
                 Visuals.Play(anim, ref currentAnim, "off", "on");
                 return;
@@ -124,6 +126,7 @@ namespace RanchPlus
 
             MachineState state = tending ? MachineState.Working : Doses >= Opt.MaxDoses ? MachineState.AtLimit : MachineState.Idle;
             Visuals.Apply(anim, state);
+            fx?.Set(crafting || tending ? WorkFxState.Working : WorkFxState.Idle);
             arm?.SetTint(Visuals.For(state));
             Visuals.Play(anim, ref currentAnim, crafting || tending ? new HashedString[] { "working_loop", "on" } : new HashedString[] { "on" });
         }

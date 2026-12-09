@@ -34,6 +34,7 @@ namespace RanchPlus
         [MyCmpReq] private RoomTracker roomTracker;
         [MyCmpReq] private KBatchedAnimController anim;
         [MyCmpGet] private Storage storage;
+        [MyCmpGet] private WorkFx fx;
         [MyCmpGet] private UnderwaterShearingStaion shearSymbol;
 
         private RanchStation.Instance station;
@@ -85,6 +86,7 @@ namespace RanchPlus
                 PlayAnim(OffAnims);
                 anim.PlaySpeedMultiplier = 1f;
                 Visuals.Apply(anim, MachineState.Off);
+                fx?.Set(WorkFxState.Off);
                 LogicOut.Send(this, false);
                 HideShearSymbol();
                 return;
@@ -304,6 +306,7 @@ namespace RanchPlus
                 : spaceMode ? (busy >= gear || (job == RanchJob.Milk && !HasMilkRoom(1)) ? MachineState.AtLimit : MachineState.SpaceMode)
                 : MachineState.Working;
             Visuals.Apply(anim, state);
+            fx?.Set(busy > 0 ? WorkFxState.Working : WorkFxState.Idle);
             GameObject first = null;
             if (spaceMode)
             {

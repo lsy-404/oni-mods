@@ -16,6 +16,7 @@ namespace RanchPlus
         {
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<CritterSpaceExpander>();
+            WorkFx.AddTo(go, ID);
         }
     }
 
@@ -32,6 +33,7 @@ namespace RanchPlus
         {
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<RoomSpaceExpander>();
+            WorkFx.AddTo(go, ID);
         }
     }
 
@@ -135,6 +137,7 @@ namespace RanchPlus
             AutoRanchMachine machine = go.AddOrGet<AutoRanchMachine>();
             machine.job = Job;
             machine.aquatic = Aquatic;
+            WorkFx.AddTo(go, Id);
             Prioritizable.AddRef(go);
             ConfigureStation(go.AddOrGetDef<RanchStation.Def>());
         }
@@ -322,6 +325,7 @@ namespace RanchPlus
             Prioritizable.AddRef(go);
             go.AddOrGet<FertilizerWorkable>();
             go.AddOrGet<AutoFertilizer>();
+            WorkFx.AddTo(go, ID);
         }
     }
 }

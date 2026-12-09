@@ -58,6 +58,7 @@ namespace RanchPlus
         {
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<AdvancedIncubator>();
+            WorkFx.AddTo(go, ID);
         }
     }
 }

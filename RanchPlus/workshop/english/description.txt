@@ -23,6 +23,9 @@ Works with the base game and every DLC combination. Available in English and Sim
 
 All pipe and rail ports are optional. Every building has automation input, and most have a status output. All values can be changed in the mod options, where each building can also be disabled and special effects such as lethal temperature protection, the permanent lullaby and spoil-free feeders can be turned off.
 
+[h2]Working animations[/h2]
+Every building has its own animated part: a slow blinking light on standby and a working animation while it works (spinning brush, snipping shears, dripping milk, falling pellets, glowing incubator, fertilizer mist, turning gear, scanning ripple, heartbeat monitor).
+
 [h2]AI Disclosure[/h2]
 This mod was written with AI (Claude Opus 5.5). The building art was generated with AI (ChatGPT).
 

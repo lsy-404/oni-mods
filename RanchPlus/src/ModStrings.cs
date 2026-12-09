@@ -188,7 +188,7 @@ namespace RanchPlus
             Add("STRINGS.RANCHPLUS.OPTIONS.CAT_FERTILIZER", "Auto Fertilizer");
 
             Add("STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.NAME", Link("Automated Husbandry", ModTech.ID));
-            Add("STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.DESC", "Let machines groom, shear, milk, feed, incubate and tend so Duplicants can get on with other work.");
+            Add("STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.DESC", "Let machines groom, shear, milk, feed, incubate and tend so Duplicants can get on with other work.\n\nFrom the mod: Ranching Revolution");
 
             Option("NUCLEAR_COST", "Applied Sciences Research cost", "Applied Sciences Research points required by Automated Husbandry. Spaced Out only.");
             Option("RANCH_IDLE_WATTS", "Standby power (W)", "Power consumed by every building in this mod while it is enabled.");

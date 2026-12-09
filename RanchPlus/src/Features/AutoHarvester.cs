@@ -25,6 +25,7 @@ namespace RanchPlus
         [MyCmpReq] private KSelectable selectable;
         [MyCmpReq] private Storage storage;
         [MyCmpReq] private KBatchedAnimController anim;
+        [MyCmpGet] private WorkFx fx;
 
         private ArmVisual arm;
         private SimulatedTemperatureAdjuster adjuster;
@@ -106,6 +107,7 @@ namespace RanchPlus
         private void SetState(MachineState next, params HashedString[] anims)
         {
             state = next;
+            fx?.Set(next == MachineState.Off ? WorkFxState.Off : next == MachineState.Working ? WorkFxState.Working : WorkFxState.Idle);
             Visuals.Play(anim, ref currentAnim, anims);
         }
 

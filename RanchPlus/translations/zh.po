@@ -473,7 +473,7 @@ msgstr "空间模式"
 
 msgctxt "STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.DESC"
 msgid ""
-msgstr "让机器来梳理、修剪、挤奶、喂食、孵化和照料作物，复制人就能去忙别的了。"
+msgstr "让机器来梳理、修剪、挤奶、喂食、孵化和照料作物，复制人就能去忙别的了。\n\n来自模组：养殖革命"
 
 msgctxt "STRINGS.RESEARCH.TECHS.RANCHPLUSAUTOMATION.NAME"
 msgid ""

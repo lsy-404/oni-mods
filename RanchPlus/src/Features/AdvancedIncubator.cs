@@ -23,6 +23,7 @@ namespace RanchPlus
         [MyCmpReq] private EnergyConsumer energyConsumer;
         [MyCmpReq] private KSelectable selectable;
         [MyCmpReq] private KBatchedAnimController anim;
+        [MyCmpGet] private WorkFx fx;
         [MyCmpReq] private Storage storage;
         [MyCmpReq] private TreeFilterable filter;
 
@@ -124,6 +125,7 @@ namespace RanchPlus
                 : incubating > 0 ? (spaceMode ? MachineState.SpaceMode : MachineState.Working)
                 : MachineState.Idle;
             Visuals.Apply(anim, state);
+            fx?.Set(!on ? WorkFxState.Off : incubating > 0 ? WorkFxState.Working : WorkFxState.Idle);
             Visuals.Play(anim, ref currentAnim, !on ? (eggs.Count > 0 ? UnpoweredAnims : OffAnims) : active.Count > 0 ? WorkingAnims : OffAnims);
 
             eggSlot.Set(selectable, eggStatus, this);

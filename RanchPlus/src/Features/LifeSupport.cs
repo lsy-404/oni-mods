@@ -82,6 +82,7 @@ namespace RanchPlus
         [MyCmpReq] private EnergyConsumer energyConsumer;
         [MyCmpReq] private KSelectable selectable;
         [MyCmpReq] private KBatchedAnimController anim;
+        [MyCmpGet] private WorkFx fx;
 
         private readonly List<Entry> entries = new List<Entry>();
         private readonly List<GameObject> protectedNow = new List<GameObject>();
@@ -141,6 +142,7 @@ namespace RanchPlus
                 operational.SetActive(false);
                 activeSlot.Set(selectable, null, this);
                 Visuals.Apply(anim, MachineState.Off);
+                fx?.Set(WorkFxState.Off);
                 Visuals.Play(anim, ref currentAnim, OffAnims);
                 LogicOut.Send(this, false);
                 return;
@@ -162,6 +164,7 @@ namespace RanchPlus
                 : spaceMode ? MachineState.SpaceMode
                 : MachineState.Working;
             Visuals.Apply(anim, state);
+            fx?.Set(working ? WorkFxState.Working : WorkFxState.Idle);
             Visuals.Play(anim, ref currentAnim, working ? WorkingAnims : IdleAnims);
             LogicOut.Send(this, working);
         }

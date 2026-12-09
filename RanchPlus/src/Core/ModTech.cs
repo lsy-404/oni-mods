@@ -27,12 +27,12 @@ namespace RanchPlus
             }
 
             var tech = new Tech(ID, Unlocks, __instance);
-            tech.SetNode(CreateNode(__instance, agriculture, ranching), ranching.category);
+            tech.SetNode(CreateNode(__instance, ranching), ranching.category);
             tech.requiredTech.Add(agriculture);
             tech.requiredTech.Add(ranching);
             agriculture.unlockedTech.Add(tech);
             ranching.unlockedTech.Add(tech);
-            tech.tier = Techs.GetTier(tech);
+            tech.tier = Tier;
 
             var tiers = TechTiers(__instance);
             foreach (var cost in tiers[Math.Min(tech.tier, tiers.Count - 1)])
@@ -46,28 +46,48 @@ namespace RanchPlus
             Debug.Log($"[RanchPlus] Added research {ID} at tier {tech.tier}");
         }
 
-        private static ResourceTreeNode CreateNode(Techs techs, Tech agriculture, Tech ranching)
+        // Column of the fourth research tier, sixth row from the top of the tree.
+        private const int Tier = 4;
+        private const int Row = 6;
+
+        private static ResourceTreeNode CreateNode(Techs techs, Tech ranching)
         {
-            float width = ranching.width;
-            float height = ranching.height;
-            float step = width * 1.6f;
-            foreach (var child in ranching.unlockedTech)
-                if (child.FoundNode && child.center.x > ranching.center.x)
+            float columnX = 0f;
+            int inColumn = 0;
+            var rows = new List<float>();
+            foreach (Tech other in techs.resources)
+            {
+                if (other.Id == ID || !other.FoundNode)
+                    continue;
+                if (Techs.GetTier(other) == Tier)
                 {
-                    step = child.center.x - ranching.center.x;
-                    break;
+                    columnX += other.center.x;
+                    inColumn++;
                 }
+                float y = Mathf.Round(other.center.y);
+                if (!rows.Contains(y))
+                    rows.Add(y);
+            }
+            rows.Sort((a, b) => b.CompareTo(a));
+            float step = float.MaxValue;
+            for (int i = 1; i < rows.Count; i++)
+                if (rows[i - 1] - rows[i] > 1f)
+                    step = Mathf.Min(step, rows[i - 1] - rows[i]);
+            if (inColumn == 0 || rows.Count < 2)
+                columnX = ranching.center.x + ranching.width * 1.6f;
+            else
+                columnX /= inColumn;
+            float rowY = rows.Count < 2 ? ranching.center.y : rows[0] - (Row - 1) * step;
 
             var node = new ResourceTreeNode
             {
-                width = width,
-                height = height,
-                nodeX = Mathf.Max(agriculture.center.x, ranching.center.x) + step - width / 2f,
-                nodeY = ranching.center.y + height / 2f,
+                width = ranching.width,
+                height = ranching.height,
+                nodeX = columnX - ranching.width / 2f,
+                nodeY = rowY + ranching.height / 2f,
             };
-            // Walk downwards until the node no longer overlaps an existing research.
-            for (int i = 0; i < 40 && Overlaps(techs, node); i++)
-                node.nodeY -= height * 1.25f;
+            if (Overlaps(techs, node))
+                Debug.LogWarning($"[RanchPlus] Research {ID} overlaps another research at tier {Tier}, row {Row}");
             return node;
         }
 

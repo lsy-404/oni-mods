@@ -57,6 +57,7 @@ namespace RanchPlus
             OptionalConduitOutput.Apply(go);
             go.AddOrGet<SolidConduitDispenser>();
             go.AddOrGet<AutoHarvester>();
+            WorkFx.AddTo(go, ID);
         }
 
         private static void AddRange(GameObject go)

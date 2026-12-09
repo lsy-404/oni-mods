@@ -38,6 +38,7 @@ namespace RanchPlus
             go.AddOrGetDef<StorageController.Def>();
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<AdvancedFeeder>();
+            WorkFx.AddTo(go, ID);
         }
 
         public override void ConfigurePost(BuildingDef def) => vanilla.ConfigurePost(def);
@@ -90,6 +91,7 @@ namespace RanchPlus
             SymbolOverrideControllerUtil.AddToPrefab(go);
             go.AddOrGet<LogicOperationalController>();
             go.AddOrGet<AdvancedFeeder>();
+            WorkFx.AddTo(go, ID);
         }
 
         public override void ConfigurePost(BuildingDef def) => vanilla.ConfigurePost(def);

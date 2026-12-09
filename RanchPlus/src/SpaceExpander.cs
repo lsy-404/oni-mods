@@ -11,6 +11,7 @@ namespace RanchPlus
         [MyCmpReq] protected EnergyConsumer energyConsumer;
         [MyCmpReq] protected KSelectable selectable;
         [MyCmpReq] private KBatchedAnimController anim;
+        [MyCmpGet] private WorkFx fx;
         private HashedString currentAnim;
 
         private int cell;
@@ -89,6 +90,7 @@ namespace RanchPlus
                 : watts >= MaxWatts ? MachineState.AtLimit
                 : MachineState.Working;
             Visuals.Apply(anim, state);
+            fx?.Set(state == MachineState.Off ? WorkFxState.Off : state == MachineState.Idle ? WorkFxState.Idle : WorkFxState.Working);
             if (state == MachineState.Off)
                 Visuals.Play(anim, ref currentAnim, "off", "on");
             else
