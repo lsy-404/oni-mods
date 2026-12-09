@@ -29,6 +29,7 @@ namespace RanchPlus
             pos.z = Grid.GetLayerZ(Grid.SceneLayer.TransferArm);
             armGo.transform.SetPosition(pos);
             armGo.SetActive(true);
+            RanchArt.ApplyTo(armAnim, owner.PrefabID().Name);
             new KAnimLink(body, armAnim);
             Apply();
         }

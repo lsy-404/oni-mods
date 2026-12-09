@@ -24,7 +24,7 @@ Works with the base game and every DLC combination. Available in English and Sim
 All pipe and rail ports are optional. Every building has automation input, and most have a status output. All values can be changed in the mod options, where each building can also be disabled and special effects such as lethal temperature protection, the permanent lullaby and spoil-free feeders can be turned off.
 
 [h2]AI Disclosure[/h2]
-This mod was written with AI (Claude Opus 5.5).
+This mod was written with AI (Claude Opus 5.5). The building art was generated with AI (ChatGPT).
 
 [h2]Source[/h2]
 https://github.com/lsy-404/oni-mods/tree/main/RanchPlus
