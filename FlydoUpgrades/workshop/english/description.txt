@@ -9,7 +9,7 @@ Works with the base game and every DLC combination; each feature needs only what
 [list]
 [*][b]Battery Flydo[/b] (Bionic Booster Pack): the normal Flydo, powered by power banks.
 [*][b]Fuel Flydo[/b] (base game): crafted from Plastic and Steel (see Recipes). It burns liquid fuel instead of power banks and stores the exhaust (Carbon Dioxide and water) on board. Same carry capacity and speed as a Flydo.
-[*][b]Radbolt Flydo[/b] (Spaced Out!): crafted from Plastic and Lead (see Recipes). It runs on radbolts: it stores them on board (200), uses 10 per cycle and flies to a Radbolt Charging Station when it runs low. Same carry capacity and speed as a Flydo.
+[*][b]Radbolt Flydo[/b] (Spaced Out!): crafted from Plastic and Lead (see Recipes). It runs on radbolts: it stores them on board (200), uses 5 per cycle and flies to a Radbolt Charging Station when it runs low. Same carry capacity and speed as a Flydo.
 [/list]
 Fuel and Radbolt Flydos are crafted at the Soldering Station with the Bionic Booster Pack and at the Crafting Station without it. They are researched with Artificial Friends (Fuel) and Radbolt Containment (Radbolt), and use their own robot model when the Bionic Booster Pack is not installed.
 

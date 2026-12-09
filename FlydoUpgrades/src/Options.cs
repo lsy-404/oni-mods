@@ -157,7 +157,7 @@ namespace FlydoUpgrades
         [RequireDLC("EXPANSION1_ID")]
         [Limit(1, 2000)]
         [JsonProperty]
-        public float RadboltBurnPerCycle { get; set; } = 10f;
+        public float RadboltBurnPerCycle { get; set; } = 5f;
 
         [Option(Prefix + "RADBOLT_THRESHOLD.NAME", Prefix + "RADBOLT_THRESHOLD.TOOLTIP", CatRadbolt)]
         [RequireDLC("EXPANSION1_ID")]
