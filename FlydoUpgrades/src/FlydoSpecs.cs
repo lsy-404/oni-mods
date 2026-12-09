@@ -77,7 +77,7 @@ namespace FlydoUpgrades
             {
                 new FlydoUpgrade
                 {
-                    Key = "WATERPROOF", IdSuffix = "Waterproof", Tint = new Color32(150, 215, 255, 255), Preference = FlydoPreferenceKind.Liquid,
+                    Key = "WATERPROOF", IdSuffix = "Waterproof", Tint = new Color32(40, 255, 255, 255), Preference = FlydoPreferenceKind.Liquid,
                     LiquidSpeedMultiplier = o.WaterproofLiquidSpeed, Submersible = true,
                     RequiredDlc = new[] { Dlc.Aquatic }, Enabled = o.EnableWaterproof,
                     Material = SimHashes.Rubber.CreateTag(), MaterialKg = o.WaterproofRubberKg,
@@ -85,28 +85,28 @@ namespace FlydoUpgrades
                 },
                 new FlydoUpgrade
                 {
-                    Key = "HEAVY", IdSuffix = "Heavy", Tint = new Color32(255, 190, 140, 255), Preference = FlydoPreferenceKind.HeavyLoad,
+                    Key = "HEAVY", IdSuffix = "Heavy", Tint = new Color32(251, 111, 43, 255), Preference = FlydoPreferenceKind.HeavyLoad,
                     CarryMultiplier = o.HeavyCarry, SpeedMultiplier = o.HeavySpeed,
                     Enabled = o.EnableHeavy, Material = SimHashes.Steel.CreateTag(), MaterialKg = o.HeavySteelKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
-                    Key = "FAST", IdSuffix = "Fast", Tint = new Color32(255, 150, 160, 255), Preference = FlydoPreferenceKind.SmallJob,
+                    Key = "FAST", IdSuffix = "Fast", Tint = new Color32(255, 67, 131, 255), Preference = FlydoPreferenceKind.SmallJob,
                     CarryMultiplier = o.FastCarry, SpeedMultiplier = o.FastSpeed,
                     Enabled = o.EnableFast, Material = SimHashes.Aluminum.CreateTag(), MaterialKg = o.FastAluminumKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
-                    Key = "INSULATED", IdSuffix = "Insulated", Tint = new Color32(200, 235, 170, 255), Preference = FlydoPreferenceKind.Temperature,
+                    Key = "INSULATED", IdSuffix = "Insulated", Tint = new Color32(82, 239, 65, 255), Preference = FlydoPreferenceKind.Temperature,
                     Submersible = true, Insulated = true, Enabled = o.EnableInsulated,
                     Material = new Tag("BasicFabric"), MaterialKg = o.InsulatedFiberKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Suits1,
                 },
                 new FlydoUpgrade
                 {
-                    Key = "ARMOURED", IdSuffix = "Armoured", Tint = new Color32(190, 190, 215, 255), Preference = FlydoPreferenceKind.Danger,
+                    Key = "ARMOURED", IdSuffix = "Armoured", Tint = new Color32(167, 172, 189, 255), Preference = FlydoPreferenceKind.Danger,
                     Armoured = true, RequiredDlc = new[] { Dlc.Prehistoric }, Enabled = o.EnableArmoured,
                     Material = SimHashes.Iridium.CreateTag(), MaterialKg = o.ArmouredIridiumKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
@@ -121,8 +121,14 @@ namespace FlydoUpgrades
         public const string FuelBaseId = "FlydoUpgradesFuel";
         public const string RadboltBaseId = "FlydoUpgradesRadbolt";
 
-        private static readonly Color32 FuelTint = new Color32(255, 225, 150, 255);
-        private static readonly Color32 RadboltTint = new Color32(215, 175, 255, 255);
+        private const float UpgradeShare = 0.55f;
+
+        private static readonly Color32 FuelTint = new Color32(250, 231, 64, 255);
+        private static readonly Color32 RadboltTint = new Color32(178, 40, 198, 255);
+
+        // Fuel and radbolt Flydos darken their upgrade colour so the three bases never share a shade.
+        private const float FuelShade = 0.86f;
+        private const float RadboltShade = 0.78f;
 
         private static FlydoSpec[] all;
         private static Dictionary<Tag, FlydoSpec> byId;
@@ -196,26 +202,29 @@ namespace FlydoUpgrades
             };
             foreach (FlydoUpgrade upgrade in FlydoUpgrade.All)
             {
-                list.Add(Upgraded(upgrade, FlydoBase.Battery, "FlydoUpgradesBattery", "", new Color32(255, 255, 255, 255)));
-                list.Add(Upgraded(upgrade, FlydoBase.Fuel, "FlydoUpgradesFuel", "FUEL_", FuelTint));
-                list.Add(Upgraded(upgrade, FlydoBase.Radbolt, "FlydoUpgradesRadbolt", "RADBOLT_", RadboltTint));
+                list.Add(Upgraded(upgrade, FlydoBase.Battery, "FlydoUpgradesBattery", "", upgrade.Tint, 1f));
+                list.Add(Upgraded(upgrade, FlydoBase.Fuel, "FlydoUpgradesFuel", "FUEL_", FuelTint, FuelShade));
+                list.Add(Upgraded(upgrade, FlydoBase.Radbolt, "FlydoUpgradesRadbolt", "RADBOLT_", RadboltTint, RadboltShade));
             }
             return list.ToArray();
         }
 
-        private static FlydoSpec Upgraded(FlydoUpgrade upgrade, FlydoBase flydoBase, string idPrefix, string keyPrefix, Color32 baseTint) => new FlydoSpec
+        private static FlydoSpec Upgraded(FlydoUpgrade upgrade, FlydoBase flydoBase, string idPrefix, string keyPrefix, Color32 baseTint, float shade) => new FlydoSpec
         {
             Id = idPrefix + upgrade.IdSuffix,
             Key = keyPrefix + upgrade.Key,
             Base = flydoBase,
             Upgrade = upgrade,
-            Tint = Multiply(upgrade.Tint, baseTint),
+            Tint = Blend(upgrade.Tint, baseTint, shade),
             RequiredDlc = Dlc.Combine(BaseDlc(flydoBase), upgrade.RequiredDlc),
             Microchips = upgrade.Microchips,
             Booster = upgrade.Booster,
         };
 
-        private static Color32 Multiply(Color32 a, Color32 b) =>
-            new Color32((byte)(a.r * b.r / 255), (byte)(a.g * b.g / 255), (byte)(a.b * b.b / 255), 255);
+        private static Color32 Blend(Color32 upgrade, Color32 baseTint, float shade) => new Color32(
+            Channel(upgrade.r, baseTint.r, shade), Channel(upgrade.g, baseTint.g, shade), Channel(upgrade.b, baseTint.b, shade), 255);
+
+        private static byte Channel(byte upgrade, byte baseTint, float shade) =>
+            (byte)Mathf.Min(255, Mathf.FloorToInt(shade * (upgrade * UpgradeShare + baseTint * (1f - UpgradeShare)) + 0.5f));
     }
 }

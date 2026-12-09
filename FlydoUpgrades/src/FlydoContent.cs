@@ -9,7 +9,8 @@ namespace FlydoUpgrades
 
         public static bool Bionic => DlcManager.IsContentSubscribed(Dlc.Bionic);
 
-        public static KAnimFile Anim => Assets.GetAnim(Bionic ? "swoopy_bot_kanim" : "flydoupgrades_drone_kanim");
+        // Tints are unreadable on the blue vanilla Flydo, so every Flydo of this mod wears the white skin.
+        public static KAnimFile Anim => Assets.GetAnim("flydoupgrades_drone_kanim");
 
         // The Flydo's own loop ships with the Bionic Booster Pack; the Shine Bug loop is in the base game.
         public static string FlyingLoop => GlobalAssets.GetSound("Flydo_flying_LP") ?? GlobalAssets.GetSound("ShineBug_wings_LP");

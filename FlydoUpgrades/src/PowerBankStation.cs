@@ -5,15 +5,13 @@ using UnityEngine;
 namespace FlydoUpgrades
 {
     // Holds charged power banks and swaps them into battery Flydos that fly in on their own.
-    public sealed class PowerBankStation : KMonoBehaviour
+    public sealed class PowerBankStation : KMonoBehaviour, ISim1000ms
     {
         internal const float BankJoules = 120000f;
 
         internal static readonly Tag InputId = new Tag("FlydoUpgradesBankInput");
         internal static readonly Tag OutputId = new Tag("FlydoUpgradesBankOutput");
         internal static readonly List<PowerBankStation> All = new List<PowerBankStation>();
-
-        private static readonly Color32 Tint = new Color32(170, 230, 255, 255);
 
         // Every cell of the 2x2 footprint plus its surroundings, so the Flydo may stop wherever it fits.
         private static readonly CellOffset[] Approach =
@@ -29,6 +27,8 @@ namespace FlydoUpgrades
         private Storage input;
         private Storage output;
         private SolidConduitDispenser dispenser;
+        private KBatchedAnimController anim;
+        private bool? lit;
         private int reserved;
 
         internal IReadOnlyList<CellOffset> ApproachOffsets => Approach;
@@ -50,8 +50,25 @@ namespace FlydoUpgrades
             GetComponent<SolidConduitConsumer>().storage = input;
             dispenser = GetComponent<SolidConduitDispenser>();
             dispenser.storage = output;
-            GetComponent<KBatchedAnimController>().TintColour = Tint;
+            anim = GetComponent<KBatchedAnimController>();
+            anim.TintColour = PowerBankStationConfig.Tint;
+            Subscribe((int)GameHashes.OnStorageChange, data => UpdateVisuals());
+            Subscribe((int)GameHashes.OperationalChanged, data => UpdateVisuals());
+            UpdateVisuals();
             All.Add(this);
+        }
+
+        public void Sim1000ms(float dt) => UpdateVisuals();
+
+        // The "on" anim shows the loading slot occupied while charged banks are stored.
+        private void UpdateVisuals()
+        {
+            bool shouldLight = InUse && CountBanks(0f) > 0;
+            if (lit != shouldLight)
+            {
+                lit = shouldLight;
+                anim.Play(shouldLight ? "on" : "off", shouldLight ? KAnim.PlayMode.Loop : KAnim.PlayMode.Once);
+            }
         }
 
         protected override void OnCleanUp()

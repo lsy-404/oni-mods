@@ -131,8 +131,10 @@ namespace FlydoUpgrades
             string radboltPrefix = "STRINGS.BUILDINGS.PREFABS." + radboltId.ToUpperInvariant();
             Add(radboltPrefix + ".NAME", Link("Radbolt Charging Station", radboltId));
             Add(radboltPrefix + ".DESC", "A recharging stop for Flydos that run on radbolts.");
-            Add(radboltPrefix + ".EFFECT", "Receives " + radbolt + " through its input port and stores them. Needs no power.\n\n"
-                + radboltFlydos + " that run low on radbolts fly to the nearest station on their world that holds some, and fill their tank from it.\n\n"
+            Add(radboltPrefix + ".EFFECT", "Receives " + radbolt + " through its input port and stores them, like a " + Link("Radbolt Chamber", "HEPBATTERY") + ". Needs no power.\n\n"
+                + radboltFlydos + " that run low on radbolts fly to the nearest station on their world that holds some, and fill their tank from it. Charging does not depend on the logic input.\n\n"
+                + "With a " + STRINGS.UI.FormatAsAutomationState("Green Signal", STRINGS.UI.AutomationState.Active) + " on its logic input, the station also emits radbolts through its output port whenever it holds at least the chosen threshold, so stations can be chained. Sends a " + STRINGS.UI.FormatAsAutomationState("Green Signal", STRINGS.UI.AutomationState.Active) + " when full.\n\n"
+                + "Radbolts in storage rapidly decay while this building is disabled.\n\n"
                 + "A Flydo that ran dry can be carried onto the station with the Move To tool.");
 
             Add("STRINGS.FLYDOUPGRADES.RADBOLT_STATION.HEADING.NAME", "Heading for a Charging Station");

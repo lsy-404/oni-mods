@@ -11,13 +11,15 @@ namespace FlydoUpgrades
 
         private const float ExhaustKg = 100f;
 
+        internal static readonly Color32 Tint = new Color32(110, 235, 200, 255);
+
         private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(1, 1));
 
         public override BuildingDef CreateBuildingDef()
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "electrolyzer_kanim", 30, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER1, NOISE_POLLUTION.NONE);
             def.InputConduitType = ConduitType.Liquid;
-            def.UtilityInputOffset = new CellOffset(0, 1);
+            def.UtilityInputOffset = new CellOffset(0, 0);
             def.OutputConduitType = ConduitType.Liquid;
             def.UtilityOutputOffset = new CellOffset(1, 0);
             def.ViewMode = OverlayModes.LiquidConduits.ID;
@@ -79,12 +81,14 @@ namespace FlydoUpgrades
         {
             base.DoPostConfigurePreview(def, go);
             AttachPorts(go);
+            Tints.Set(go, Tint);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
             AttachPorts(go);
+            Tints.Set(go, Tint);
         }
 
         public override void DoPostConfigureComplete(GameObject go)
@@ -100,9 +104,9 @@ namespace FlydoUpgrades
     {
         internal static readonly Tag FuelId = new Tag("FlydoUpgradesStationFuel");
         internal static readonly Tag ExhaustId = new Tag("FlydoUpgradesStationExhaust");
-        internal static readonly List<RefuelStation> All = new List<RefuelStation>();
+        private const float ServiceGlowSeconds = 3f;
 
-        private static readonly Color32 Tint = new Color32(255, 200, 140, 255);
+        internal static readonly List<RefuelStation> All = new List<RefuelStation>();
 
         private static readonly CellOffset[] Approach =
         {
@@ -118,6 +122,10 @@ namespace FlydoUpgrades
         private Storage exhaust;
         private ConduitDispenser water;
         private ConduitDispenser gas;
+        private KBatchedAnimController anim;
+        private MeterController meter;
+        private bool? lit;
+        private float servicingUntil;
 
         internal IReadOnlyList<CellOffset> ApproachOffsets => Approach;
 
@@ -155,8 +163,26 @@ namespace FlydoUpgrades
                 else
                     gas = dispenser;
             }
-            GetComponent<KBatchedAnimController>().TintColour = Tint;
+            anim = GetComponent<KBatchedAnimController>();
+            anim.TintColour = RefuelStationConfig.Tint;
+            meter = new MeterController(anim, "U2H_meter_target", "meter", Meter.Offset.Behind, Grid.SceneLayer.NoLayer, new Vector3(-0.4f, 0.5f, -0.1f), "U2H_meter_target", "U2H_meter_tank", "U2H_meter_waterbody", "U2H_meter_level");
+            meter.meterController.TintColour = RefuelStationConfig.Tint;
+            Subscribe((int)GameHashes.OnStorageChange, data => UpdateVisuals());
+            Subscribe((int)GameHashes.OperationalChanged, data => UpdateVisuals());
+            UpdateVisuals();
             All.Add(this);
+        }
+
+        // The "on" loop plays while the station is operational and has fuel, exhaust or a Flydo to service.
+        private void UpdateVisuals()
+        {
+            bool shouldLight = InUse && (Time.time < servicingUntil || fuel.MassStored() > 0f || exhaust.MassStored() > 0f);
+            if (lit != shouldLight)
+            {
+                lit = shouldLight;
+                anim.Play(shouldLight ? "on" : "off", shouldLight ? KAnim.PlayMode.Loop : KAnim.PlayMode.Once);
+            }
+            meter.SetPositionPercent(Mathf.Clamp01(fuel.MassStored() / fuel.capacityKg));
         }
 
         protected override void OnCleanUp()
@@ -168,6 +194,7 @@ namespace FlydoUpgrades
         // A Flydo that ran dry cannot fly in; a Duplicant can move it onto the station with the Move To tool.
         public void Sim1000ms(float dt)
         {
+            UpdateVisuals();
             if (!InUse)
                 return;
             int world = gameObject.GetMyWorldId();
@@ -191,6 +218,7 @@ namespace FlydoUpgrades
         // Hands over the exhaust, then tops the tank up with the most efficient fuel in stock.
         internal void Service(FlydoFuelMonitor.Instance flydo)
         {
+            servicingUntil = Time.time + ServiceGlowSeconds;
             foreach (GameObject item in new List<GameObject>(flydo.Exhaust.items))
             {
                 if (item == null || !item.TryGetComponent(out PrimaryElement pe))

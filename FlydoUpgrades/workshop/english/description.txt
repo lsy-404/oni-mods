@@ -9,7 +9,7 @@ Works with the base game and every DLC combination; each feature needs only what
 [list]
 [*][b]Battery Flydo[/b] (Bionic Booster Pack): the normal Flydo, powered by power banks.
 [*][b]Fuel Flydo[/b] (base game): crafted from Plastic and Steel (see Recipes). It burns liquid fuel instead of power banks and stores the exhaust (Carbon Dioxide and water) on board. Same carry capacity and speed as a Flydo.
-[*][b]Radbolt Flydo[/b] (Spaced Out!): crafted from Plastic and Lead (see Recipes). It runs on radbolts: it stores them on board (200), uses 5 per cycle and flies to a Radbolt Charging Station when it runs low. Same carry capacity and speed as a Flydo.
+[*][b]Radbolt Flydo[/b] (Spaced Out!): crafted from Plastic and Lead (see Recipes). It runs on radbolts: it stores them on board (50), uses 5 per cycle and flies to a Radbolt Charging Station when it runs low. Same carry capacity and speed as a Flydo.
 [/list]
 Fuel and Radbolt Flydos are crafted at the Soldering Station with the Bionic Booster Pack and at the Crafting Station without it. They are researched with Artificial Friends (Fuel) and Radbolt Containment (Radbolt), and use their own robot model when the Bionic Booster Pack is not installed.
 
@@ -58,7 +58,7 @@ Base game. A 2x2 building in the Utilities menu, unlocked with Artificial Friend
 A Fuel Flydo whose fuel is below 25%, or whose exhaust tank is nearly full, flies to the nearest reachable station, hands over its exhaust and is topped up with the best fuel in stock. Exhaust water leaves through the liquid output and Carbon Dioxide through the gas output; an output that is not connected releases its exhaust into the room. All ports are optional. A Flydo that ran dry can be carried onto the station with the Move To tool.
 
 [h2]Radbolt Charging Station[/h2]
-Spaced Out!. A 3x3 building in the Radiation menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. A Radbolt Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. A Flydo that ran dry can be carried onto the station with the Move To tool.
+Spaced Out!. A 3x3 building in the Radiation menu, unlocked with Radbolt Containment. It takes radbolts in through its input port like a Radbolt Chamber, stores up to 1000 and needs no power. Like the chamber it has a radbolt output port, a logic input (green: emit a radbolt of the chosen threshold size whenever storage holds that much, so stations can be chained) and a logic output (green when full); charging Flydos ignores the logic input. A Radbolt Flydo whose tank is below 25% and that carries nothing flies to the nearest reachable station on its world that holds radbolts and fills up from it. A Flydo that ran dry can be carried onto the station with the Move To tool.
 
 [h2]Options[/h2]
 Every recipe and station can be turned off, and material amounts, multipliers, tanks, burn rates, fuel efficiencies, thresholds and the errand preference can all be changed.

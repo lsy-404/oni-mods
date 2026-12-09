@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using KSerialization;
 using TUNING;
 using UnityEngine;
 
@@ -7,6 +9,11 @@ namespace FlydoUpgrades
     public class RadboltStationConfig : IBuildingConfig
     {
         public const string ID = "FlydoUpgradesRadboltStation";
+
+        internal static readonly Color32 Tint = new Color32(200, 120, 255, 255);
+
+        internal static readonly HashedString EmitPort = "FlydoUpgradesRadboltEmit";
+        private const string FullPort = "FlydoUpgradesRadboltFull";
 
         public override string[] GetRequiredDlcIds() => DlcManager.EXPANSION1;
 
@@ -20,6 +27,10 @@ namespace FlydoUpgrades
             def.ViewMode = OverlayModes.Radiation.ID;
             def.UseHighEnergyParticleInputPort = true;
             def.HighEnergyParticleInputOffset = new CellOffset(0, 1);
+            def.UseHighEnergyParticleOutputPort = true;
+            def.HighEnergyParticleOutputOffset = new CellOffset(0, 2);
+            def.LogicInputPorts = new List<LogicPorts.Port> { LogicPorts.Port.InputPort(EmitPort, new CellOffset(-1, 1), STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_ACTIVE, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_INACTIVE) };
+            def.LogicOutputPorts = new List<LogicPorts.Port> { LogicPorts.Port.OutputPort(FullPort, new CellOffset(1, 1), STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_STORAGE, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_STORAGE_ACTIVE, STRINGS.BUILDINGS.PREFABS.HEPBATTERY.LOGIC_PORT_STORAGE_INACTIVE) };
             def.AddSearchTerms(STRINGS.SEARCH_TERMS.ROBOT);
             GeneratedBuildings.RegisterWithOverlay(OverlayScreen.RadiationIDs, ID);
             return def;
@@ -29,22 +40,37 @@ namespace FlydoUpgrades
         {
             Prioritizable.AddRef(go);
             go.AddOrGet<Operational>();
+            go.AddOrGet<LoopingSounds>();
+            go.AddOrGet<CopyBuildingSettings>();
             HighEnergyParticleStorage storage = go.AddOrGet<HighEnergyParticleStorage>();
             storage.capacity = FlydoUpgradesOptions.Instance.RadboltStationCapacity;
             storage.autoStore = true;
+            storage.PORT_ID = FullPort;
             storage.showCapacityStatusItem = true;
             storage.showCapacityAsMainStatus = true;
+        }
+
+        public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
+        {
+            base.DoPostConfigurePreview(def, go);
+            Tints.Set(go, Tint);
+        }
+
+        public override void DoPostConfigureUnderConstruction(GameObject go)
+        {
+            base.DoPostConfigureUnderConstruction(go);
+            Tints.Set(go, Tint);
         }
 
         public override void DoPostConfigureComplete(GameObject go) => go.AddOrGet<RadboltStation>();
     }
 
-    // Receives radbolts through its input port and hands them to Radbolt Flydos.
-    public sealed class RadboltStation : KMonoBehaviour, ISim1000ms
+    // Chamber-style radbolt storage that also fills docked Radbolt Flydos; only the output port honours the logic input.
+    public sealed class RadboltStation : KMonoBehaviour, ISim1000ms, ISingleSliderControl
     {
-        internal static readonly List<RadboltStation> All = new List<RadboltStation>();
+        private const float DecayPerSecond = 0.05f;
 
-        private static readonly Color32 Tint = new Color32(215, 175, 255, 255);
+        internal static readonly List<RadboltStation> All = new List<RadboltStation>();
 
         // The whole 3x3 footprint plus a ring around it, so the Flydo may stop wherever it fits.
         private static readonly CellOffset[] Approach = BuildApproach();
@@ -56,6 +82,10 @@ namespace FlydoUpgrades
         private KBatchedAnimController anim;
         private MeterController meter;
         private bool? lit;
+        private Guid decayStatus = Guid.Empty;
+
+        [Serialize]
+        private float threshold = 50f;
 
         internal IReadOnlyList<CellOffset> ApproachOffsets => Approach;
 
@@ -74,13 +104,26 @@ namespace FlydoUpgrades
             return offsets.ToArray();
         }
 
+        protected override void OnPrefabInit()
+        {
+            base.OnPrefabInit();
+            Subscribe((int)GameHashes.CopySettings, OnCopySettings);
+        }
+
+        private void OnCopySettings(object data)
+        {
+            if (data is GameObject source && source.TryGetComponent(out RadboltStation other))
+                threshold = other.threshold;
+        }
+
         protected override void OnSpawn()
         {
             base.OnSpawn();
             storage = GetComponent<HighEnergyParticleStorage>();
             anim = GetComponent<KBatchedAnimController>();
-            anim.TintColour = Tint;
+            anim.TintColour = RadboltStationConfig.Tint;
             meter = new MeterController(anim, "meter_target", "meter", Meter.Offset.Infront, Grid.SceneLayer.NoLayer);
+            meter.meterController.TintColour = RadboltStationConfig.Tint;
             UpdateVisuals();
             All.Add(this);
         }
@@ -106,9 +149,11 @@ namespace FlydoUpgrades
         // A Flydo that ran dry cannot fly in; a Duplicant can move it onto the station with the Move To tool.
         public void Sim1000ms(float dt)
         {
+            UpdateDecay(dt);
             UpdateVisuals();
             if (!InUse || !HasRadbolts)
                 return;
+            Emit();
             int world = gameObject.GetMyWorldId();
             foreach (FlydoRadboltMonitor.Instance flydo in new List<FlydoRadboltMonitor.Instance>(FlydoRadboltMonitor.All))
             {
@@ -126,6 +171,51 @@ namespace FlydoUpgrades
                 }
             }
         }
+
+        // A disabled station loses radbolts like a disabled Radbolt Chamber.
+        private void UpdateDecay(float dt)
+        {
+            bool decaying = !operational.IsOperational && storage.Particles > 0f;
+            if (decaying)
+                storage.ConsumeAndGet(dt * DecayPerSecond);
+            if (decaying != (decayStatus != Guid.Empty))
+            {
+                KSelectable selectable = GetComponent<KSelectable>();
+                decayStatus = decaying ? selectable.AddStatusItem(Db.Get().BuildingStatusItems.LosingRadbolts) : selectable.RemoveStatusItem(decayStatus);
+            }
+        }
+
+        // Fires one radbolt of the threshold's size whenever the wired logic input is green and storage holds that much.
+        private void Emit()
+        {
+            LogicPorts ports = GetComponent<LogicPorts>();
+            if (!InUse || threshold <= 0f || storage.Particles < threshold || !ports.IsPortConnected(RadboltStationConfig.EmitPort) || ports.GetInputValue(RadboltStationConfig.EmitPort) == 0)
+                return;
+            int cell = GetComponent<Building>().GetHighEnergyParticleOutputCell();
+            GameObject bolt = GameUtil.KInstantiate(Assets.GetPrefab("HighEnergyParticle"), Grid.CellToPosCCC(cell, Grid.SceneLayer.FXFront2), Grid.SceneLayer.FXFront2);
+            bolt.SetActive(true);
+            HighEnergyParticle particle = bolt.GetComponent<HighEnergyParticle>();
+            particle.payload = storage.ConsumeAndGet(threshold);
+            particle.SetDirection(EightDirection.Up);
+        }
+
+        public string SliderTitleKey => "STRINGS.UI.UISIDESCREENS.RADBOLTTHRESHOLDSIDESCREEN.TITLE";
+
+        public string SliderUnits => STRINGS.UI.UNITSUFFIXES.HIGHENERGYPARTICLES.PARTRICLES;
+
+        public int SliderDecimalPlaces(int index) => 0;
+
+        public float GetSliderMin(int index) => 0f;
+
+        public float GetSliderMax(int index) => 100f;
+
+        public float GetSliderValue(int index) => threshold;
+
+        public void SetSliderValue(float value, int index) => threshold = value;
+
+        public string GetSliderTooltipKey(int index) => "STRINGS.UI.UISIDESCREENS.RADBOLTTHRESHOLDSIDESCREEN.TOOLTIP";
+
+        public string GetSliderTooltip(int index) => string.Format(Strings.Get("STRINGS.UI.UISIDESCREENS.RADBOLTTHRESHOLDSIDESCREEN.TOOLTIP"), threshold);
 
         internal void Service(FlydoRadboltMonitor.Instance flydo)
         {

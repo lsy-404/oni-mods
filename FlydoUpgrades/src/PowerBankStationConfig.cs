@@ -10,13 +10,15 @@ namespace FlydoUpgrades
 
         private const float BankMass = 20f;
 
+        internal static readonly Color32 Tint = new Color32(110, 255, 170, 255);
+
         public override string[] GetRequiredDlcIds() => DlcManager.DLC3;
 
         public override BuildingDef CreateBuildingDef()
         {
             BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 2, 2, "electrobank_charger_small_kanim", 30, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER1, NOISE_POLLUTION.NONE);
             def.InputConduitType = ConduitType.Solid;
-            def.UtilityInputOffset = new CellOffset(0, 1);
+            def.UtilityInputOffset = new CellOffset(1, 1);
             def.OutputConduitType = ConduitType.Solid;
             def.UtilityOutputOffset = new CellOffset(1, 0);
             def.ViewMode = OverlayModes.SolidConveyor.ID;
@@ -52,6 +54,18 @@ namespace FlydoUpgrades
             delivery.refillMass = capacity - BankMass + 1f;
             delivery.MinimumMass = BankMass;
             delivery.choreTypeIDHash = Db.Get().ChoreTypes.PowerFetch.IdHash;
+        }
+
+        public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
+        {
+            base.DoPostConfigurePreview(def, go);
+            Tints.Set(go, Tint);
+        }
+
+        public override void DoPostConfigureUnderConstruction(GameObject go)
+        {
+            base.DoPostConfigureUnderConstruction(go);
+            Tints.Set(go, Tint);
         }
 
         public override void DoPostConfigureComplete(GameObject go)

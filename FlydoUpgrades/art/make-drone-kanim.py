@@ -52,7 +52,7 @@ BANKS = {  # name -> frame count, as in swoopy_bot_kanim
     "build_loop": 36, "build_pst": 15,
 }
 
-WHITE, LIGHT, MID, DARK, LINE, FACE = (246, 247, 249), (224, 226, 230), (190, 194, 201), (140, 145, 154), (84, 88, 97), (52, 56, 64)
+WHITE, LIGHT, MID, DARK, LINE, FACE = (246, 247, 249), (224, 226, 230), (190, 194, 201), (140, 145, 154), (18, 20, 26), (52, 56, 64)
 GLOW = (255, 255, 255)
 
 
@@ -65,7 +65,7 @@ def sdbm(s):
 
 # ------------------------------------------------------------------ sprites
 def pad(d, w, h, state):
-    d.rounded_rectangle((6, 6, w - 6, h - 6), 14, fill=FACE, outline=LINE, width=4)
+    d.rounded_rectangle((6, 6, w - 6, h - 6), 14, fill=FACE, outline=LINE, width=6)
     col, bars = {"full": ((90, 220, 120), 4), "low": ((240, 180, 50), 1), "dead": ((220, 70, 60), 0), "idle": (MID, 3)}[state]
     for i in range(4):
         x = 18 + i * 24
@@ -88,20 +88,20 @@ def draw_symbol(name, i, w, h, d):
         if i == 1:
             pad(d, w, h, "idle")
             return
-        d.ellipse((4, 4, w - 4, 2 * h - 10), fill=(LIGHT, 0, MID, LIGHT)[i], outline=LINE, width=4)
-        d.rectangle((6, h - 22, w - 6, h - 5), fill=MID, outline=LINE, width=3)
+        d.ellipse((4, 4, w - 4, 2 * h - 10), fill=(LIGHT, 0, MID, LIGHT)[i], outline=LINE, width=6)
+        d.rectangle((6, h - 22, w - 6, h - 5), fill=MID, outline=LINE, width=5)
         d.arc((26, 16, w - 26, 2 * h - 60), 200, 300, fill=WHITE, width=7)
         d.line((w // 2, 8, w // 2, h - 22), fill=DARK, width=2)
         for x in (60, w - 60):
-            d.line((x, h - 22, x, h - 8), fill=LINE, width=3)
+            d.line((x, h - 22, x, h - 8), fill=LINE, width=5)
     elif name == "middle":
-        d.rounded_rectangle(inner, 34, fill=LIGHT, outline=LINE, width=4)
+        d.rounded_rectangle(inner, 34, fill=LIGHT, outline=LINE, width=6)
         d.rounded_rectangle((10, h - 40, w - 10, h - 6), 20, fill=MID)
         d.line((18, h // 2, w - 18, h // 2), fill=DARK, width=2)
         for x in (24, w - 24):
             d.ellipse((x - 5, 16, x + 5, 26), fill=DARK)
     elif name == "mask":
-        d.rounded_rectangle(inner, 26, fill=FACE, outline=LINE, width=4)
+        d.rounded_rectangle(inner, 26, fill=FACE, outline=LINE, width=6)
         d.arc((16, 10, w - 16, h - 10), 200, 250, fill=(120, 126, 138), width=4)
     elif name == "eyes":
         cx, cy = w // 2, h // 2
@@ -126,36 +126,36 @@ def draw_symbol(name, i, w, h, d):
     elif name == "ears":
         left = i % 2 == 0
         pts = [(w - 6, h // 2), (10, 8), (10, h - 8)] if left else [(6, h // 2), (w - 10, 8), (w - 10, h - 8)]
-        d.polygon(pts, fill=LIGHT, outline=LINE)
-        d.line(pts + [pts[0]], fill=LINE, width=4)
+        d.polygon(pts, fill=LIGHT)
+        d.line(pts + [pts[0]], fill=LINE, width=6)
     elif name in ("bottom", "bottom_carry"):
         carry = name == "bottom_carry"
         g = i / 5.0
-        d.rounded_rectangle((w // 2 - 70, 6, w // 2 + 70, h - 24), 22, fill=MID, outline=LINE, width=4)
-        d.rectangle((w // 2 - 46, h - 26, w // 2 + 46, h - 8), fill=DARK, outline=LINE, width=3)
+        d.rounded_rectangle((w // 2 - 70, 6, w // 2 + 70, h - 24), 22, fill=MID, outline=LINE, width=6)
+        d.rectangle((w // 2 - 46, h - 26, w // 2 + 46, h - 8), fill=DARK, outline=LINE, width=5)
         for sgn in (-1, 1):  # gripper claws swing outward with i; carry claws curl inward
             x0 = w // 2 + sgn * 70
             x1 = x0 + sgn * (6 + 18 * g) * (-1 if carry else 1)
-            d.line((x0, 22, x1, h - 10), fill=LINE, width=14)
+            d.line((x0, 22, x1, h - 10), fill=LINE, width=16)
             d.line((x0, 22, x1, h - 10), fill=LIGHT, width=8)
     elif name == "ring":
         d.ellipse((6, 8, w - 6, h - 8), outline=(235, 244, 255, 190), width=7)
         d.ellipse((24, 14, w - 24, h - 14), outline=(255, 255, 255, 110), width=4)
     elif name == "propellerbase":
-        d.polygon([(14, h - 6), (w - 14, h - 6), (w - 24, 18), (24, 18)], fill=MID, outline=LINE)
-        d.line([(14, h - 6), (w - 14, h - 6), (w - 24, 18), (24, 18), (14, h - 6)], fill=LINE, width=4)
-        d.ellipse((w // 2 - 14, 4, w // 2 + 14, 32), fill=DARK, outline=LINE, width=3)
+        d.polygon([(14, h - 6), (w - 14, h - 6), (w - 24, 18), (24, 18)], fill=MID)
+        d.line([(14, h - 6), (w - 14, h - 6), (w - 24, 18), (24, 18), (14, h - 6)], fill=LINE, width=6)
+        d.ellipse((w // 2 - 14, 4, w // 2 + 14, 32), fill=DARK, outline=LINE, width=5)
     elif name == "propeller_spin":
         alpha = (150, 110, 190, 90)[i]
         d.ellipse((6, h // 2 - 6 - i, w - 6, h // 2 + 6 + i), fill=(150, 156, 166, alpha))
         d.ellipse((w // 2 - 70, h // 2 - 5, w // 2 + 70, h // 2 + 5), fill=(230, 232, 238, 230))
         if i == 3:
-            d.rounded_rectangle((8, h // 2 - 7, 70, h // 2 + 7), 7, fill=LIGHT, outline=LINE, width=3)
-            d.rounded_rectangle((w - 70, h // 2 - 7, w - 8, h // 2 + 7), 7, fill=LIGHT, outline=LINE, width=3)
+            d.rounded_rectangle((8, h // 2 - 7, 70, h // 2 + 7), 7, fill=LIGHT, outline=LINE, width=5)
+            d.rounded_rectangle((w - 70, h // 2 - 7, w - 8, h // 2 + 7), 7, fill=LIGHT, outline=LINE, width=5)
     elif name == "blade":
-        d.ellipse((6, 8, w - 6, h - 8), fill=LIGHT, outline=LINE, width=4)
+        d.ellipse((6, 8, w - 6, h - 8), fill=LIGHT, outline=LINE, width=6)
     elif name == "drawerside":
-        d.rounded_rectangle(inner, 8, fill=MID, outline=LINE, width=4)
+        d.rounded_rectangle(inner, 8, fill=MID, outline=LINE, width=6)
         d.rounded_rectangle((16, h // 2 - 8, w - 16, h // 2 + 8), 6, fill=DARK)
         if i:
             d.rectangle((8, 8, 20, h - 8), fill=FACE)
@@ -170,7 +170,7 @@ def draw_symbol(name, i, w, h, d):
         for k, (ox, oy, r) in enumerate([(0, 0, .5), (-.28, .12, .33), (.3, -.1, .3), (.05, -.3, .26), (-.1, .3, .28)]):
             R = r * min(w, h) * (0.3 + 0.45 * math.sin(math.pi * min(1, t * 1.2)))
             d.ellipse((w / 2 + ox * w - R, h / 2 + oy * h - R, w / 2 + ox * w + R, h / 2 + oy * h + R),
-                      fill=((255, 235, 170, a) if k == 0 else (235, 238, 244, int(a * .8))))
+                      fill=((255, 232, 90, a) if k == 0 else ((255, 140, 30, int(a * .9)) if k % 2 else (255, 190, 50, int(a * .9)))))
     elif name == "hit_fx":
         cx, cy, n = w / 2, h / 2, 10
         for k in range(n):
@@ -179,16 +179,18 @@ def draw_symbol(name, i, w, h, d):
             d.line((cx + r0 * math.cos(ang), cy + r0 * math.sin(ang), cx + r1 * math.cos(ang), cy + r1 * math.sin(ang)),
                    fill=(255, 255, 255, 230), width=7 - i)
     elif name == "ui":
-        d.ellipse((50, 8, w - 50, 2 * 110), fill=LIGHT, outline=LINE, width=5)  # dome
-        d.rounded_rectangle((40, 108, w - 40, 214), 38, fill=LIGHT, outline=LINE, width=5)
-        d.rounded_rectangle((70, 130, w - 70, 190), 28, fill=FACE, outline=LINE, width=4)
+        d.ellipse((50, 8, w - 50, 2 * 110), fill=LIGHT, outline=LINE, width=7)  # dome
+        d.rounded_rectangle((40, 108, w - 40, 214), 38, fill=LIGHT, outline=LINE, width=7)
+        d.rounded_rectangle((70, 130, w - 70, 190), 28, fill=FACE, outline=LINE, width=6)
         for x in (w // 2 - 28, w // 2 + 28):
             d.ellipse((x - 11, 148, x + 11, 172), fill=GLOW)
-        d.rounded_rectangle((w // 2 - 70, 212, w // 2 + 70, 246), 16, fill=MID, outline=LINE, width=4)
+        d.rounded_rectangle((w // 2 - 70, 212, w // 2 + 70, 246), 16, fill=MID, outline=LINE, width=6)
         d.rectangle((w // 2 - 7, 0, w // 2 + 7, 24), fill=DARK)
         d.ellipse((20, 2, w - 20, 20), fill=(170, 176, 186, 170))
-        d.polygon([(10, 100), (62, 80), (62, 124)], fill=MID, outline=LINE)
-        d.polygon([(w - 10, 100), (w - 62, 80), (w - 62, 124)], fill=MID, outline=LINE)
+        d.polygon([(10, 100), (62, 80), (62, 124)], fill=MID)
+        d.line([(10, 100), (62, 80), (62, 124), (10, 100)], fill=LINE, width=5)
+        d.polygon([(w - 10, 100), (w - 62, 80), (w - 62, 124)], fill=MID)
+        d.line([(w - 10, 100), (w - 62, 80), (w - 62, 124), (w - 10, 100)], fill=LINE, width=5)
     # snapto_* stay transparent
 
 
@@ -357,7 +359,7 @@ def rig(p):
     if p["prop"] >= 0:
         out.append(place("propeller_spin", p["prop"], 0, -196, top=t))
     else:
-        out += [place("blade", 0, -52, -184, 28, top=t), place("blade", 0, 52, -184, -28, top=t)]
+        out += [place("blade", 0, -52, -184, 6 - p["rot"], top=t), place("blade", 0, 52, -184, -6 - p["rot"], top=t)]  # world angle stays within +-8 degrees of horizontal
     out.append(place("propellerbase", 0, 0, -168, top=t))
     if p["ring"]:
         out.append(place("ring", 0, 0, 24))

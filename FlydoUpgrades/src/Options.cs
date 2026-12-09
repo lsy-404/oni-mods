@@ -151,7 +151,7 @@ namespace FlydoUpgrades
         [RequireDLC("EXPANSION1_ID")]
         [Limit(10, 5000)]
         [JsonProperty]
-        public float RadboltTank { get; set; } = 200f;
+        public float RadboltTank { get; set; } = 50f;
 
         [Option(Prefix + "RADBOLT_BURN.NAME", Prefix + "RADBOLT_BURN.TOOLTIP", CatRadbolt, Format = "F0")]
         [RequireDLC("EXPANSION1_ID")]
