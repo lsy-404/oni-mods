@@ -23,7 +23,7 @@ msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESRADBOLTSTATION.EFFECT"
 msgid ""
 msgstr "通过输入端口接收并储存辐射粒子，无需电力。
 
-辐射粒子不足的<link=\"FETCHDRONE\">眼冒金星飞寻机</link>会飞往所在世界中存有辐射粒子的最近的充能站，从中补满自己的储罐。
+辐射粒子不足的<link=\"FETCHDRONE\">辐射粒子飞寻机</link>会飞往所在世界中存有辐射粒子的最近的充能站，从中补满自己的储罐。
 
 耗尽辐射粒子的飞寻机可以用“移动到”工具搬到充能站上。"
 
@@ -65,7 +65,7 @@ msgstr "燃料飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.BASE_RADBOLT"
 msgid ""
-msgstr "眼冒金星飞寻机"
+msgstr "辐射粒子飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.DESC"
 msgid ""
@@ -247,7 +247,7 @@ msgstr "移动电源装载站"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT"
 msgid ""
-msgstr "眼冒金星飞寻机"
+msgstr "辐射粒子飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT_STATION"
 msgid ""
@@ -323,7 +323,7 @@ msgstr "移动电源装载站"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT.NAME"
 msgid ""
-msgstr "眼冒金星飞寻机"
+msgstr "辐射粒子飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT_STATION.NAME"
 msgid ""
@@ -463,7 +463,7 @@ msgstr "每周期消耗辐射粒子"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_BURN.TOOLTIP"
 msgid ""
-msgstr "眼冒金星飞寻机每周期用掉的辐射粒子数。"
+msgstr "辐射粒子飞寻机每周期用掉的辐射粒子数。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_LEAD.NAME"
 msgid ""
@@ -471,7 +471,7 @@ msgstr "所需铅（kg）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_LEAD.TOOLTIP"
 msgid ""
-msgstr "制作眼冒金星飞寻机要消耗的铅。"
+msgstr "制作辐射粒子飞寻机要消耗的铅。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_PLASTIC.NAME"
 msgid ""
@@ -479,7 +479,7 @@ msgstr "所需塑料（kg）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_PLASTIC.TOOLTIP"
 msgid ""
-msgstr "制作眼冒金星飞寻机要消耗的塑料。"
+msgstr "制作辐射粒子飞寻机要消耗的塑料。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_STATION_CAPACITY.NAME"
 msgid ""
@@ -495,7 +495,7 @@ msgstr "辐射粒子储罐"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_TANK.TOOLTIP"
 msgid ""
-msgstr "眼冒金星飞寻机携带的辐射粒子数。"
+msgstr "辐射粒子飞寻机携带的辐射粒子数。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_THRESHOLD.NAME"
 msgid ""
@@ -503,7 +503,7 @@ msgstr "低辐射粒子阈值（%）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_THRESHOLD.TOOLTIP"
 msgid ""
-msgstr "储罐低于该值时，眼冒金星飞寻机会去寻找充能站。"
+msgstr "储罐低于该值时，辐射粒子飞寻机会去寻找充能站。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.REFUEL_CAPACITY.NAME"
 msgid ""
@@ -569,7 +569,7 @@ msgstr "这台飞寻机的辐射粒子快用完了"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT.NAME"
 msgid ""
-msgstr "<link=\"FETCHDRONE\">眼冒金星飞寻机</link>"
+msgstr "<link=\"FETCHDRONE\">辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_ARMOURED.DESC"
 msgid ""
@@ -583,7 +583,7 @@ msgstr "镀有<link=\"IRIDIUM\">铱</link>装甲的<link=\"FETCHDRONE\">飞寻�
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_ARMOURED.NAME"
 msgid ""
-msgstr "<link=\"FETCHDRONE\">装甲眼冒金星飞寻机</link>"
+msgstr "<link=\"FETCHDRONE\">装甲辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_FAST.DESC"
 msgid ""
@@ -597,7 +597,7 @@ msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_FAST.NAME"
 msgid ""
-msgstr "<link=\"FETCHDRONE\">高速眼冒金星飞寻机</link>"
+msgstr "<link=\"FETCHDRONE\">高速辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_HEAVY.DESC"
 msgid ""
@@ -611,7 +611,7 @@ msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_HEAVY.NAME"
 msgid ""
-msgstr "<link=\"FETCHDRONE\">重载眼冒金星飞寻机</link>"
+msgstr "<link=\"FETCHDRONE\">重载辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_INSULATED.DESC"
 msgid ""
@@ -625,7 +625,7 @@ msgstr "包裹着<link=\"BASICFABRIC\">芦苇纤维</link>隔热层的<link=\"FE
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_INSULATED.NAME"
 msgid ""
-msgstr "<link=\"FETCHDRONE\">隔热眼冒金星飞寻机</link>"
+msgstr "<link=\"FETCHDRONE\">隔热辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_STATION.CHARGING.NAME"
 msgid ""
@@ -655,7 +655,7 @@ msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_WATERPROOF.NAME"
 msgid ""
-msgstr "<link=\"FETCHDRONE\">防水眼冒金星飞寻机</link>"
+msgstr "<link=\"FETCHDRONE\">防水辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.REFUEL.HEADING.NAME"
 msgid ""

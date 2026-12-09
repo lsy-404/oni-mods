@@ -3,7 +3,7 @@
 | 模组 | 目录 | 创意工坊 |
 |---|---|---|
 | 养殖革命 Ranching Revolution | [RanchPlus](RanchPlus) | [3853150019](https://steamcommunity.com/sharedfiles/filedetails/?id=3853150019) |
-| 飞寻机升级 Flydo Upgrades | [FlydoUpgrades](FlydoUpgrades) | [3853181494](https://steamcommunity.com/sharedfiles/filedetails/?id=3853181494) |
+| 飞寻机升级 Flydo Upgrades | [FlydoUpgrades](FlydoUpgrades) | [3853223041](https://steamcommunity.com/sharedfiles/filedetails/?id=3853223041) |
 
 ## 构建
 
