@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESPOWERBANKSTATION.DESC"
+msgid ""
+msgstr "飞寻机可以自己更换电池，不必再劳烦复制人。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESPOWERBANKSTATION.EFFECT"
+msgid ""
+msgstr "储存充满电的<link=\"ELECTROBANK\">移动电源</link>，可由复制人或<link=\"SOLIDCONDUIT\">运输轨道</link>送入。\n\n电量不足的<link=\"FETCHDRONE\">飞寻机</link>会自己飞往所在世界中最近的装载站，换上一块充满电的移动电源。\n\n换下的移动电源在连接了<link=\"SOLIDCONDUIT\">运输轨道</link>时会被送出，否则掉落在地上，由复制人送去充电。\n\n运输轨道只会送入充满电的<link=\"ELECTROBANK\">移动电源</link>。"
+
+msgctxt "STRINGS.BUILDINGS.PREFABS.FLYDOUPGRADESPOWERBANKSTATION.NAME"
+msgid ""
+msgstr "<link=\"FlydoUpgradesPowerBankStation\">移动电源装载站</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FAST.DESC"
+msgid ""
+msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。\n\n飞行速度快得多，但每趟搬运量较少。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FAST.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">高速飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.HEAVY.DESC"
+msgid ""
+msgstr "机身用钢加固、夹爪更大的<link=\"FETCHDRONE\">飞寻机</link>。\n\n每趟能搬运数倍的物资，但飞得更慢。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.HEAVY.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">重载飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FAST"
+msgid ""
+msgstr "高速飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_GENERAL"
+msgid ""
+msgstr "启用内容"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_HEAVY"
+msgid ""
+msgstr "重载飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_STATION"
+msgid ""
+msgstr "移动电源装载站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_WATERPROOF"
+msgid ""
+msgstr "防水飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME"
+msgid ""
+msgstr "高速飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_HEAVY.NAME"
+msgid ""
+msgstr "重载飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RECIPE.TOOLTIP"
+msgid ""
+msgstr "取消勾选后，焊接台上不再有这种飞寻机的配方。已有的飞寻机照常工作。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_STATION.NAME"
+msgid ""
+msgstr "移动电源装载站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_STATION.TOOLTIP"
+msgid ""
+msgstr "取消勾选后，装载站从建造菜单和研究中移除，飞寻机也不再寻找装载站。已建成的装载站照常工作。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_WATERPROOF.NAME"
+msgid ""
+msgstr "防水飞寻机"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_ALUMINUM.NAME"
+msgid ""
+msgstr "所需铝（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_ALUMINUM.TOOLTIP"
+msgid ""
+msgstr "制作高速飞寻机时，除一台飞寻机外还要消耗的铝。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_CARRY.NAME"
+msgid ""
+msgstr "搬运量倍率"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_CARRY.TOOLTIP"
+msgid ""
+msgstr "高速飞寻机的搬运量相对普通飞寻机的倍率。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_SPEED.NAME"
+msgid ""
+msgstr "速度倍率"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_SPEED.TOOLTIP"
+msgid ""
+msgstr "高速飞寻机的移动速度相对普通飞寻机的倍率。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_CARRY.NAME"
+msgid ""
+msgstr "搬运量倍率"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_CARRY.TOOLTIP"
+msgid ""
+msgstr "重载飞寻机的搬运量相对普通飞寻机的倍率。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_SPEED.NAME"
+msgid ""
+msgstr "速度倍率"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_SPEED.TOOLTIP"
+msgid ""
+msgstr "重载飞寻机的移动速度相对普通飞寻机的倍率。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_STEEL.NAME"
+msgid ""
+msgstr "所需钢（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_STEEL.TOOLTIP"
+msgid ""
+msgstr "制作重载飞寻机时，除一台飞寻机外还要消耗的钢。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_CAPACITY.NAME"
+msgid ""
+msgstr "每个储存的移动电源数"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_CAPACITY.TOOLTIP"
+msgid ""
+msgstr "装载站能容纳的移动电源数量，充满电的和换下的各自独立计算。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_THRESHOLD.NAME"
+msgid ""
+msgstr "低电量阈值（%）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.STATION_THRESHOLD.TOOLTIP"
+msgid ""
+msgstr "飞寻机的移动电源电量低于该值时，会去寻找装载站。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_LIQUID_SPEED.NAME"
+msgid ""
+msgstr "液体中速度倍率"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_LIQUID_SPEED.TOOLTIP"
+msgid ""
+msgstr "防水飞寻机在液体中移动时，移动速度乘以该倍率。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_RUBBER.NAME"
+msgid ""
+msgstr "所需橡胶（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.WATERPROOF_RUBBER.TOOLTIP"
+msgid ""
+msgstr "制作防水飞寻机时，除一台飞寻机外还要消耗的橡胶。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.STATION.HEADING.NAME"
+msgid ""
+msgstr "前往装载站"
+
+msgctxt "STRINGS.FLYDOUPGRADES.STATION.HEADING.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机的移动电源电量不足，正在飞往移动电源装载站，换上一块充满电的"
+
+msgctxt "STRINGS.FLYDOUPGRADES.STATION.SWAPPING.NAME"
+msgid ""
+msgstr "更换移动电源"
+
+msgctxt "STRINGS.FLYDOUPGRADES.STATION.SWAPPING.TOOLTIP"
+msgid ""
+msgstr "这台飞寻机正在从装载站换上充满电的移动电源"
+
+msgctxt "STRINGS.FLYDOUPGRADES.WATERPROOF.DESC"
+msgid ""
+msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。\n\n不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.WATERPROOF.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">防水飞寻机</link>"

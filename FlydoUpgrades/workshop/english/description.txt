@@ -1,0 +1,31 @@
+[h1]Flydo Upgrades[/h1]
+[img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BaseYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/SpacedOutYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/FrostyYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BionicYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/PrehistoricYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/AquaticYes.png[/img]
+
+Tired of Flydos that drown, crawl along with a pitiful load, or run flat in the middle of a job until a Duplicant brings a new power bank? Flydo Upgrades gives them three specialised models and a station to look after their own batteries.
+
+Requires the Bionic Booster Pack. The Waterproof Flydo also needs the Aquatic Planet Pack; everything else works without it. Available in English and Simplified Chinese.
+
+[h2]Specialised Flydos[/h2]
+Each one is made at the Soldering Station from an existing Flydo plus extra material, so you keep the Flydo you already have, upgraded. They use the same research as the Flydo.
+[list]
+[*][b]Waterproof Flydo[/b] (needs the Aquatic Planet Pack; Flydo + 100 kg Rubber): does not drown and flies 1.5x faster while in liquid.
+[*][b]Heavy-Load Flydo[/b] (Flydo + 200 kg Steel): carries 3x as much per trip, but moves at 0.8x speed.
+[*][b]High-Speed Flydo[/b] (Flydo + 150 kg Aluminum): moves 2x as fast, but carries only half as much per trip.
+[/list]
+Each variant is tinted differently, so you can tell them apart at a glance. They keep the Flydo's door permissions, so access settings for Flydos apply to them too.
+
+[h2]Power Bank Loading Station[/h2]
+A 2x2 building in the Power menu, unlocked with the Flydo. It stores charged power banks, delivered by Duplicants or by Conveyor Rail (only charged power banks are accepted from the rail).
+
+Whenever a Flydo's power bank drops below 30% and it is not carrying anything, it flies to the nearest reachable station on its world, swaps its power bank for the fullest charged one, and goes back to work. Vanilla Flydos and all variants do this. If no station has a suitable power bank, Flydos wait for Duplicants as usual.
+
+The power bank that was swapped out leaves through the rail output when one is connected; otherwise it is dropped on the floor for Duplicants to take to a charger. Both rail ports are optional.
+
+[h2]Options[/h2]
+Every recipe and the station can be turned off, and the material amounts, the carry capacity and speed multipliers, the low battery threshold and the number of power banks the station holds can all be changed in the mod options. Flydos you already own keep working when a recipe is disabled.
+
+[h2]AI Disclosure[/h2]
+This mod was written with AI (Claude Opus 5.5).
+
+[h2]Source[/h2]
+https://github.com/lsy-404/oni-mods/tree/main/FlydoUpgrades

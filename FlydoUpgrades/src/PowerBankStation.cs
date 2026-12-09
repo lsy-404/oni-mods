@@ -1,0 +1,166 @@
+using System.Collections.Generic;
+using HarmonyLib;
+using UnityEngine;
+
+namespace FlydoUpgrades
+{
+    // Holds charged power banks and swaps them into Flydos that fly in on their own.
+    public sealed class PowerBankStation : KMonoBehaviour
+    {
+        internal const float BankJoules = 120000f;
+
+        internal static readonly Tag InputId = new Tag("FlydoUpgradesBankInput");
+        internal static readonly Tag OutputId = new Tag("FlydoUpgradesBankOutput");
+        internal static readonly List<PowerBankStation> All = new List<PowerBankStation>();
+
+        private static readonly Color32 Tint = new Color32(170, 230, 255, 255);
+
+        // Every cell of the 2x2 footprint plus its surroundings, so the Flydo may stop wherever it fits.
+        private static readonly CellOffset[] Approach =
+        {
+            new CellOffset(0, 0), new CellOffset(1, 0), new CellOffset(0, 1), new CellOffset(1, 1),
+            new CellOffset(-1, 0), new CellOffset(2, 0), new CellOffset(-1, 1), new CellOffset(2, 1),
+            new CellOffset(0, 2), new CellOffset(1, 2), new CellOffset(0, -1), new CellOffset(1, -1),
+        };
+
+        [MyCmpReq]
+        private Operational operational;
+
+        private Storage input;
+        private Storage output;
+        private SolidConduitDispenser dispenser;
+        private int reserved;
+
+        internal IReadOnlyList<CellOffset> ApproachOffsets => Approach;
+
+        internal int Cell => Grid.PosToCell(this);
+
+        internal bool InUse => isSpawned && operational.IsOperational;
+
+        protected override void OnSpawn()
+        {
+            base.OnSpawn();
+            foreach (Storage storage in GetComponents<Storage>())
+            {
+                if (storage.storageID == InputId)
+                    input = storage;
+                else if (storage.storageID == OutputId)
+                    output = storage;
+            }
+            GetComponent<SolidConduitConsumer>().storage = input;
+            dispenser = GetComponent<SolidConduitDispenser>();
+            dispenser.storage = output;
+            GetComponent<KBatchedAnimController>().TintColour = Tint;
+            All.Add(this);
+        }
+
+        protected override void OnCleanUp()
+        {
+            All.Remove(this);
+            base.OnCleanUp();
+        }
+
+        internal static float WantedCharge(float currentCharge) =>
+            Mathf.Min(currentCharge + 0.2f * BankJoules, 0.95f * BankJoules);
+
+        private GameObject BestBank(float minCharge)
+        {
+            GameObject best = null;
+            float bestCharge = minCharge;
+            foreach (GameObject item in input.items)
+            {
+                if (item != null && item.TryGetComponent(out Electrobank bank) && bank.Charge > bestCharge)
+                {
+                    best = item;
+                    bestCharge = bank.Charge;
+                }
+            }
+            return best;
+        }
+
+        private int CountBanks(float minCharge)
+        {
+            int count = 0;
+            foreach (GameObject item in input.items)
+                if (item != null && item.TryGetComponent(out Electrobank bank) && bank.Charge > minCharge)
+                    count++;
+            return count;
+        }
+
+        internal bool TryReserve(float minCharge)
+        {
+            if (!InUse || CountBanks(minCharge) <= reserved)
+                return false;
+            reserved++;
+            return true;
+        }
+
+        internal void Release() => reserved = Mathf.Max(0, reserved - 1);
+
+        // Installs the fullest bank into the Flydo; the banks it carried until now stay in the station.
+        internal bool Swap(GameObject flydo, Storage batteries, float minCharge)
+        {
+            GameObject fresh = BestBank(minCharge);
+            if (fresh == null)
+                return false;
+            input.Transfer(fresh, batteries, hide_popups: true);
+            foreach (GameObject old in new List<GameObject>(batteries.items))
+            {
+                if (old == null || old == fresh)
+                    continue;
+                // Without a rail the old bank goes on the floor so Duplicants can take it to a charger.
+                if (dispenser.IsConnected && output.RemainingCapacity() >= old.GetComponent<PrimaryElement>().Mass)
+                    batteries.Transfer(old, output, hide_popups: true);
+                else
+                    batteries.Drop(old);
+            }
+            // The monitor keeps its own reference to the bank in use.
+            RobotElectroBankMonitor.Instance monitor = flydo.GetSMI<RobotElectroBankMonitor.Instance>();
+            if (monitor != null)
+            {
+                monitor.electrobank = null;
+                monitor.ElectroBankStorageChange();
+            }
+            return true;
+        }
+    }
+
+    internal static class RailPorts
+    {
+        // Call from DoPostConfigureComplete, after BuildingLoader added the vanilla port requirements.
+        public static void MakeOptional(GameObject go)
+        {
+            if (go.TryGetComponent(out RequireOutputs outputs))
+                Object.DestroyImmediate(outputs, true);
+            if (go.TryGetComponent(out RequireInputs inputs))
+                inputs.SetRequirements(inputs.RequiresPower, false);
+        }
+    }
+
+    [HarmonyPatch(typeof(SolidConduitDispenser), "ConduitUpdate")]
+    internal static class SolidConduitDispenser_ConduitUpdate
+    {
+        // Skipping the update avoids the vanilla "output_conduit" flag that disables the building.
+        private static bool Prefix(SolidConduitDispenser __instance) =>
+            __instance.IsConnected || __instance.GetComponent<PowerBankStation>() == null;
+    }
+
+    [HarmonyPatch(typeof(SolidConduitConsumer), "ConduitUpdate")]
+    internal static class SolidConduitConsumer_ConduitUpdate
+    {
+        private static readonly AccessTools.FieldRef<SolidConduitConsumer, int> UtilityCell =
+            AccessTools.FieldRefAccess<SolidConduitConsumer, int>("utilityCell");
+
+        // The rail only delivers charged power banks, anything else stays on the conveyor.
+        private static bool Prefix(SolidConduitConsumer __instance)
+        {
+            if (__instance.GetComponent<PowerBankStation>() == null)
+                return true;
+            SolidConduitFlow flow = Game.Instance.solidConduitFlow;
+            SolidConduitFlow.ConduitContents contents = flow.GetContents(UtilityCell(__instance));
+            if (!contents.pickupableHandle.IsValid())
+                return true;
+            return flow.GetPickupable(contents.pickupableHandle).HasTag(GameTags.ChargedPortableBattery);
+        }
+    }
+}

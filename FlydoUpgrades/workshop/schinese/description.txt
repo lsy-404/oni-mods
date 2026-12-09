@@ -1,0 +1,31 @@
+[h1]飞寻机升级[/h1]
+[img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BaseYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/SpacedOutYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/FrostyYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BionicYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/PrehistoricYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/AquaticYes.png[/img]
+
+飞寻机会溺水、搬得少，干到一半没电了还得等复制人送移动电源？飞寻机升级为它们带来三种专用型号，以及一个能让它们自己换电池的装载站。
+
+需要《仿生增幅包》；防水飞寻机另需《水生行星包》，其余内容无需它。提供简体中文和英文。
+
+[h2]专用飞寻机[/h2]
+都在焊接台上用一台现有的飞寻机加额外材料改造而成，也就是把你已有的飞寻机升级。研究条件与飞寻机相同。
+[list]
+[*][b]防水飞寻机[/b]（需要《水生行星包》；飞寻机 + 100 kg 橡胶）：不会溺水，在液体中飞行速度为 1.5 倍。
+[*][b]重载飞寻机[/b]（飞寻机 + 200 kg 钢）：每趟搬运量为 3 倍，移动速度为 0.8 倍。
+[*][b]高速飞寻机[/b]（飞寻机 + 150 kg 铝）：移动速度为 2 倍，每趟搬运量只有一半。
+[/list]
+三种型号涂色各不相同，一眼就能分辨。它们沿用飞寻机的门禁权限，针对飞寻机设置的通行权限同样对它们生效。
+
+[h2]移动电源装载站[/h2]
+位于电力菜单的 2x2 建筑，与飞寻机同时解锁。储存充满电的移动电源，可由复制人或运输轨道送入（运输轨道只会送入充满电的移动电源）。
+
+飞寻机的移动电源电量低于 30% 且手上没有货物时，会飞往所在世界中最近的可到达装载站，把电源换成电量最满的一块，然后回去工作。原版飞寻机和所有型号都会这样做。如果没有装载站有合适的移动电源，飞寻机仍像原来一样等待复制人。
+
+换下的移动电源在连接了输出轨道时从轨道送出，否则掉落在地上，由复制人送去充电。两个轨道接口都是可选的。
+
+[h2]选项[/h2]
+每种配方和装载站都可以关闭，材料用量、搬运量与速度倍率、低电量阈值以及装载站容纳的移动电源数量都可在模组设置中修改。关闭配方不影响你已有的飞寻机。
+
+[h2]AI 披露[/h2]
+本模组使用 AI（Claude Opus 5.5）编写。
+
+[h2]源代码[/h2]
+https://github.com/lsy-404/oni-mods/tree/main/FlydoUpgrades
