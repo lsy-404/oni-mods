@@ -1,8 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project>
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <AssemblyName>RanchPlus</AssemblyName>
-    <RootNamespace>RanchPlus</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <NoWarn>$(NoWarn);CS0649</NoWarn>
@@ -10,6 +8,7 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded</GameDir>
     <ManagedDir>$(GameDir)\OxygenNotIncluded_Data\Managed</ManagedDir>
+    <ILRepackTargetsFile>$(MSBuildThisFileDirectory)ILRepack.targets</ILRepackTargetsFile>
   </PropertyGroup>
 
   <ItemGroup>

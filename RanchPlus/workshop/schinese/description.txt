@@ -1,4 +1,5 @@
 [h1]养殖革命[/h1]
+[img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BaseYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/SpacedOutYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/FrostyYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/BionicYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/PrehistoricYes.png[/img][img]https://raw.githubusercontent.com/lsy-404/oni-mods/main/docs/badges/AquaticYes.png[/img]
 
 厌倦了为养殖准备复杂的设施，让小人在各个环节中来回跑，食物在地上、在喂食器里腐烂？养殖革命就是你需要的：只需要一个简单的房间，就能自由地养殖。
 
@@ -26,4 +27,4 @@
 本模组使用 AI（Claude Opus 5.5）编写。
 
 [h2]源代码[/h2]
-https://github.com/lsy-404/oni-ranch-plus
+https://github.com/lsy-404/oni-mods/tree/main/RanchPlus

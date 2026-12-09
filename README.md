@@ -1,62 +1,32 @@
-# 养殖革命 Ranching Revolution
+# Oxygen Not Included 模组
 
-《缺氧》养殖与农业自动化模组。新增科技“自动化养殖”，提供无需复制人操作的养殖站、喂食器、孵化器、施肥机、收获机，以及调整空间判定和维持生命的仪器。
-
-支持本体与全部 DLC 的任意组合。
-
-## 建筑
-
-| 建筑 | 尺寸 | 菜单 | 功能 |
-|---|---|---|---|
-| 畜牧空间仪 | 1x1 | 农业 › 养殖 | 扩大本房间和水域内小动物感知的空间，直到不再拥挤；按增加的格数耗电，有上限。 |
-| 弹性空间仪 | 1x1 | 基地 › 门 | 房间只差面积就能成为某种房间（或其升级）时，把判定面积调整到最接近的合格值；增减都按格数耗电，有上限。 |
-| 自动梳理站 / 自动水生梳理站 | 2x3 | 农业 › 养殖 / 水生养殖 | 梳理并驯化小动物。 |
-| 自动修剪站 / 自动水生修剪站 | 3x3 | 同上 | 修剪小动物，产物存入内部储存，可经运输轨道送出。 |
-| 自动挤奶站 / 自动水生挤奶站 | 2x4 / 3x3 | 同上 | 挤奶，液体存入建筑，可经液体管道泵出。 |
-| 高级小动物喂食器 / 高级喂鱼器 | 1x2 / 1x3 | 同上 | 运输轨道输入，食物密封、不腐坏，通电时像冰箱一样冷藏。 |
-| 高级孵化器 | 2x3 | 农业 › 养殖 | 1000 kg 蛋储存，同时孵化多枚蛋并始终带摇篮曲效果；等待中的蛋不掉活性；蛋藏在建筑内，不计入小动物空间、不被成年个体守护。 |
-| 自动施肥机 | 3x1 | 农业 › 农业 | 用肥料生产微肥，隔墙为范围内的植物施用；具有作物照料技能的复制人操作一次后获得操作者加成（机械与农业属性各取一半之和向下取整，施用微肥时计入农业属性；持续时间同工程师的调校，随机械属性延长）；也接受运输轨道送入的肥料和微肥。 |
-| 自动收获机 | 3x1 | 农业 › 农业 | 隔墙收获范围内标记收获的成熟植物，农产品密封冷藏，可经运输轨道送出。 |
-| 生命特征维持仪 | 2x2 | 医疗 | 建筑边缘外 10 格内（受墙壁阻挡）的植物、小动物、复制人免受致命温度伤害，每周期恢复 25 生命值，体温缓慢调回舒适范围；热量与流经的液体或气体交换，没有流体时由建筑自身承担。 |
-
-## 共同规则
-
-- 标准模式 / 空间模式（侧边栏勾选）：
-  - 养殖站：标准模式下小动物前来站点逐只处理；空间模式下同时处理畜舍或水域内任意位置的小动物，数量 1–16 可调。
-  - 高级孵化器：空间模式下收取本房间的蛋，浸入水中时收取本水域的蛋。
-  - 生命特征维持仪：空间模式下覆盖整个房间。
-- 功耗：20 W 待机 + 原版对应建筑的等效功耗；空间模式整体 ×1.5。
-- 状态颜色：关闭、空闲、工作中、空间模式、已达上限。
-- 所有建筑带自动化输入（启停）和反映工作、缺料或满载状态的自动化输出；两台空间仪为 1x1，只有自动化输入。
-- 管道和轨道接口都是可选的，不连接时建筑照常工作，产物留在内部储存。
-- 养殖站可作为畜舍的养殖建筑。
-
-## 科技
-
-“自动化养殖”位于农业与养殖之后；眼冒金星下另需应用科学研究点数。除弹性空间仪（精致翻修）外的建筑都由它解锁。
-
-所有数值都可在模组设置中修改；每个建筑都可单独禁用，免受致命温度伤害、永久摇篮曲、等待中的蛋不掉活性、储存的蛋对小动物隐藏、喂食器食物不腐坏这些效果也都有开关。修改后需重启游戏。界面支持英文和简体中文。
+| 模组 | 目录 | 创意工坊 |
+|---|---|---|
+| 养殖革命 Ranching Revolution | [RanchPlus](RanchPlus) | [3853150019](https://steamcommunity.com/sharedfiles/filedetails/?id=3853150019) |
 
 ## 构建
 
 ```powershell
-dotnet build -c Release
+dotnet build <Mod>/<Mod>.csproj -c Release
 ```
 
-Release 构建会用 ILRepack 把 PLib 合并进 `bin/Release/RanchPlus.dll`。游戏安装路径不同时用 `-p:GameDir=...` 指定。
-
-## AI 披露
-
-本模组使用 AI（Claude Opus 5.5）编写。
-
-## 许可证
-
-[GPL-3.0](LICENSE)。打包进 `RanchPlus.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+公共的编译设置、游戏程序集引用和 PLib 在 `Directory.Build.props` 里，Release 构建用 `ILRepack.targets` 把 PLib 合并进 `<Mod>/bin/Release/<Mod>.dll`。游戏安装路径不同时用 `-p:GameDir=...` 指定。
 
 ## 发布到 Steam 创意工坊
 
 ```powershell
-./workshop/publish.ps1 -ChangeNote "更新说明"
+./publish.ps1 -Mod RanchPlus -ChangeNote "更新说明"
 ```
 
-脚本会构建 Release，把模组打包成 GitHub Release 附件，再交给上传服务处理：第一次运行时创建创意工坊条目（标题和简介取自 `workshop/english/`，预览图为 `workshop/preview.jpg`），并把条目 ID 写入 `workshop/publishedfileid.txt`；之后的运行只更新内容。每次运行最后，按 `workshop/<Steam 语言名>/` 下的 `title.txt` 和 `description.txt` 写入各语言的标题和简介（目前有 `english` 和 `schinese`），Steam 按浏览者的语言显示；再按 `workshop/tags.txt` 设置分类和 DLC 兼容标签。封面由 `art/compose-cover.py` 用 `art/cover-art.png` 合成。需要环境变量 `STEAM_UPLOADER_TOKEN`，服务地址默认为 `https://api.leisiyu.dev/platform/steam/workshop`，可用 `-Uploader` 或 `STEAM_UPLOADER_URL` 覆盖。加 `-DryRun` 只构建和打包。
+脚本会构建 Release，把模组打包成 GitHub Release 附件（标签 `<Mod>-v<版本>`），再交给上传服务处理：
+
+- 第一次运行时创建创意工坊条目（标题和简介取自 `<Mod>/workshop/english/`，预览图为 `<Mod>/workshop/preview.jpg`），并把条目 ID 写入 `<Mod>/workshop/publishedfileid.txt`；之后只更新内容。
+- 每次运行最后，按 `<Mod>/workshop/<Steam 语言名>/` 下的 `title.txt` 和 `description.txt` 写入各语言的标题和简介，再按 `<Mod>/workshop/tags.txt` 设置分类和 DLC 兼容标签。
+
+需要环境变量 `STEAM_UPLOADER_TOKEN`，服务地址默认为 `https://api.leisiyu.dev/platform/steam/workshop`，可用 `-Uploader` 或 `STEAM_UPLOADER_URL` 覆盖。加 `-DryRun` 只构建和打包。
+
+简介里的 DLC 兼容图标在 `docs/badges/`，由 `docs/make-badges.py` 生成。
+
+## 许可证
+
+[GPL-3.0](LICENSE)。各模组打包进 dll 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

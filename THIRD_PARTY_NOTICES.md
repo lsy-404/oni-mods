@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-`RanchPlus.dll` bundles the following library.
+Each mod dll bundles the following library.
 
 ## PLib
 
