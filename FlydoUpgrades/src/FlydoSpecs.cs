@@ -81,35 +81,35 @@ namespace FlydoUpgrades
                     LiquidSpeedMultiplier = o.WaterproofLiquidSpeed, Submersible = true,
                     RequiredDlc = new[] { Dlc.Aquatic }, Enabled = o.EnableWaterproof,
                     Material = SimHashes.Rubber.CreateTag(), MaterialKg = o.WaterproofRubberKg,
-                    Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Mod_Swim,
+                    Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Mod_Swim,
                 },
                 new FlydoUpgrade
                 {
                     Key = "HEAVY", IdSuffix = "Heavy", Tint = new Color32(255, 190, 140, 255), Preference = FlydoPreferenceKind.HeavyLoad,
                     CarryMultiplier = o.HeavyCarry, SpeedMultiplier = o.HeavySpeed,
                     Enabled = o.EnableHeavy, Material = SimHashes.Steel.CreateTag(), MaterialKg = o.HeavySteelKg,
-                    Microchips = 4, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
+                    Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "FAST", IdSuffix = "Fast", Tint = new Color32(255, 150, 160, 255), Preference = FlydoPreferenceKind.SmallJob,
                     CarryMultiplier = o.FastCarry, SpeedMultiplier = o.FastSpeed,
                     Enabled = o.EnableFast, Material = SimHashes.Aluminum.CreateTag(), MaterialKg = o.FastAluminumKg,
-                    Microchips = 4, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
+                    Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "INSULATED", IdSuffix = "Insulated", Tint = new Color32(200, 235, 170, 255), Preference = FlydoPreferenceKind.Temperature,
                     Submersible = true, Insulated = true, Enabled = o.EnableInsulated,
                     Material = new Tag("BasicFabric"), MaterialKg = o.InsulatedFiberKg,
-                    Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Suits1,
+                    Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Suits1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "ARMOURED", IdSuffix = "Armoured", Tint = new Color32(190, 190, 215, 255), Preference = FlydoPreferenceKind.Danger,
                     Armoured = true, RequiredDlc = new[] { Dlc.Prehistoric }, Enabled = o.EnableArmoured,
                     Material = SimHashes.Iridium.CreateTag(), MaterialKg = o.ArmouredIridiumKg,
-                    Microchips = 4, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
+                    Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
                 },
             };
         }
@@ -191,8 +191,8 @@ namespace FlydoUpgrades
         {
             var list = new List<FlydoSpec>
             {
-                new FlydoSpec { Id = FuelBaseId, Key = "FUEL", Base = FlydoBase.Fuel, Tint = FuelTint, RequiredDlc = BaseDlc(FlydoBase.Fuel), Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Op1 },
-                new FlydoSpec { Id = RadboltBaseId, Key = "RADBOLT", Base = FlydoBase.Radbolt, Tint = RadboltTint, RequiredDlc = BaseDlc(FlydoBase.Radbolt), Microchips = 8, Booster = BionicUpgradeComponentConfig.Booster_Op1 },
+                new FlydoSpec { Id = FuelBaseId, Key = "FUEL", Base = FlydoBase.Fuel, Tint = FuelTint, RequiredDlc = BaseDlc(FlydoBase.Fuel) },
+                new FlydoSpec { Id = RadboltBaseId, Key = "RADBOLT", Base = FlydoBase.Radbolt, Tint = RadboltTint, RequiredDlc = BaseDlc(FlydoBase.Radbolt) },
             };
             foreach (FlydoUpgrade upgrade in FlydoUpgrade.All)
             {

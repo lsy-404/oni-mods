@@ -25,16 +25,16 @@ Each upgrade is made at the same fabricator from one Flydo plus materials, and k
 Every variant is tinted differently and keeps the Flydo's door permissions.
 
 [h2]Recipes[/h2]
-Without the Bionic Booster Pack, Flydos are made at the Crafting Station from the full amount of material plus Microchips (from the Power Control Station). With it, they are made at the Soldering Station from half the material (adjustable in the options) plus one Bionic booster.
+Without the Bionic Booster Pack, Flydos are made at the Crafting Station from the full amount of material, and upgrades also take one Microchip (from the Power Control Station). With it, they are made at the Soldering Station, and upgrades take half the material (adjustable in the options) plus one Bionic booster. Base Flydos cost the same at both stations.
 [table]
 [tr][th]Product[/th][th]Crafting Station (no Bionic)[/th][th]Soldering Station (Bionic)[/th][/tr]
-[tr][td]Fuel Flydo[/td][td]200 kg Plastic + 100 kg Steel + 8 Microchips[/td][td]100 kg Plastic + 50 kg Steel + Engineering Booster[/td][/tr]
-[tr][td]Starstruck Flydo[/td][td]200 kg Plastic + 100 kg Lead + 8 Microchips[/td][td]100 kg Plastic + 50 kg Lead + Engineering Booster[/td][/tr]
-[tr][td]Waterproof[/td][td]Flydo + 100 kg Rubber + 8 Microchips[/td][td]Flydo + 50 kg Rubber + Swim Hack Booster[/td][/tr]
-[tr][td]Heavy-Load[/td][td]Flydo + 200 kg Steel + 4 Microchips[/td][td]Flydo + 100 kg Steel + Strength Booster[/td][/tr]
-[tr][td]High-Speed[/td][td]Flydo + 150 kg Aluminum + 4 Microchips[/td][td]Flydo + 75 kg Aluminum + Strength Booster[/td][/tr]
-[tr][td]Insulated[/td][td]Flydo + 10 kg Reed Fiber + 8 Microchips[/td][td]Flydo + 5 kg Reed Fiber + Suit Training Booster[/td][/tr]
-[tr][td]Armoured[/td][td]Flydo + 50 kg Iridium + 4 Microchips[/td][td]Flydo + 25 kg Iridium + Digging Booster[/td][/tr]
+[tr][td]Fuel Flydo[/td][td]100 kg Plastic + 50 kg Steel[/td][td]100 kg Plastic + 50 kg Steel[/td][/tr]
+[tr][td]Starstruck Flydo[/td][td]100 kg Plastic + 50 kg Lead[/td][td]100 kg Plastic + 50 kg Lead[/td][/tr]
+[tr][td]Waterproof[/td][td]Flydo + 50 kg Rubber + 1 Microchip[/td][td]Flydo + 25 kg Rubber + Swim Hack Booster[/td][/tr]
+[tr][td]Heavy-Load[/td][td]Flydo + 100 kg Steel + 1 Microchip[/td][td]Flydo + 50 kg Steel + Strength Booster[/td][/tr]
+[tr][td]High-Speed[/td][td]Flydo + 50 kg Aluminum + 1 Microchip[/td][td]Flydo + 25 kg Aluminum + Strength Booster[/td][/tr]
+[tr][td]Insulated[/td][td]Flydo + 10 kg Reed Fiber + 1 Microchip[/td][td]Flydo + 5 kg Reed Fiber + Suit Training Booster[/td][/tr]
+[tr][td]Armoured[/td][td]Flydo + 25 kg Iridium + 1 Microchip[/td][td]Flydo + 12 kg Iridium + Digging Booster[/td][/tr]
 [/table]
 "Flydo" means the Flydo of the base you are upgrading (Battery, Fuel or Starstruck). Without the Bionic Booster Pack there is no Battery Flydo, so only Fuel and Starstruck upgrades exist.
 

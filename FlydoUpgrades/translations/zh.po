@@ -747,7 +747,7 @@ msgstr "仿生配方材料（%）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.BIONIC_MATERIAL.TOOLTIP"
 msgid ""
-msgstr "有《仿生增幅包》时，飞寻机在焊接台用这些选项中材料用量的这一比例外加一块增幅块制作；没有时，工作台使用全部用量外加微芯片。"
+msgstr "有《仿生增幅包》时，飞寻机在焊接台用这些选项中升级材料用量的这一比例外加一块增幅块制作；没有时，工作台使用全部用量外加一块微芯片。基础型号在两处的配方相同。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_LOAD.NAME"
 msgid ""

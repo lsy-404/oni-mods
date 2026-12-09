@@ -119,19 +119,20 @@ namespace FlydoUpgrades
                 }
                 else if (spec.IsFuel && options.EnableFuelFlydo)
                 {
-                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), Scaled(options.FuelFlydoPlasticKg, scale)));
-                    ingredients.Add(Ingredient(SimHashes.Steel.CreateTag(), Scaled(options.FuelFlydoSteelKg, scale)));
+                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), options.FuelFlydoPlasticKg));
+                    ingredients.Add(Ingredient(SimHashes.Steel.CreateTag(), options.FuelFlydoSteelKg));
                 }
                 else if (spec.IsRadbolt && options.EnableRadboltFlydo)
                 {
-                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), Scaled(options.RadboltFlydoPlasticKg, scale)));
-                    ingredients.Add(Ingredient(SimHashes.Lead.CreateTag(), Scaled(options.RadboltFlydoLeadKg, scale)));
+                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), options.RadboltFlydoPlasticKg));
+                    ingredients.Add(Ingredient(SimHashes.Lead.CreateTag(), options.RadboltFlydoLeadKg));
                 }
                 else
                 {
                     continue;
                 }
-                ingredients.Add(soldering ? Ingredient(spec.Booster.ToTag(), 1f) : Ingredient(PowerStationToolsConfig.tag, spec.Microchips));
+                if (spec.Upgrade != null)
+                    ingredients.Add(soldering ? Ingredient(spec.Booster.ToTag(), 1f) : Ingredient(PowerStationToolsConfig.tag, spec.Microchips));
                 string[] required = soldering && spec.Base != FlydoBase.Battery ? Dlc.Combine(spec.RequiredDlc, BionicOnly) : spec.RequiredDlc;
                 AddRecipe(ingredients.ToArray(), spec, fabricator, required, soldering ? null : BionicOnly, order++);
             }

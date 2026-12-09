@@ -191,7 +191,7 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FUEL.NAME", "Fuel Flydo");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT.NAME", "Starstruck Flydo");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_RADBOLT_STATION.NAME", "Radbolt Charging Station");
-            Option("BIONIC_MATERIAL", "Bionic recipe material (%)", "With the Bionic Booster Pack, Flydos are made at the Soldering Station from this share of the material amounts in these options plus a booster. Without it, the Crafting Station takes the full amounts plus microchips.");
+            Option("BIONIC_MATERIAL", "Bionic recipe material (%)", "With the Bionic Booster Pack, Flydos are made at the Soldering Station from this share of the upgrade material amounts in these options plus a booster. Without it, the Crafting Station takes the full amounts plus a microchip. Base Flydos cost the same at both stations.");
             Option("PREFERENCE_BONUS", "Errand preference strength", "How much cheaper a Flydo rates the errands it prefers, in navigation cost (about 2 to 3 per cell flown). Only breaks ties between errands of equal priority. 0 turns the preference off.");
             Option("HEAVY_LOAD", "Large haul from (kg)", "Errands requesting at least this much count as large hauls.");
             Option("SMALL_JOB", "Small job up to (kg)", "Errands requesting at most this much count as small jobs.");

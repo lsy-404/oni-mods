@@ -108,12 +108,12 @@ namespace FlydoUpgrades
         [Option(Prefix + "FUEL_PLASTIC.NAME", Prefix + "FUEL_PLASTIC.TOOLTIP", CatFuel)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float FuelFlydoPlasticKg { get; set; } = 200f;
+        public float FuelFlydoPlasticKg { get; set; } = 100f;
 
         [Option(Prefix + "FUEL_STEEL.NAME", Prefix + "FUEL_STEEL.TOOLTIP", CatFuel)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float FuelFlydoSteelKg { get; set; } = 100f;
+        public float FuelFlydoSteelKg { get; set; } = 50f;
 
         [Option(Prefix + "FUEL_TANK.NAME", Prefix + "FUEL_TANK.TOOLTIP", CatFuel)]
         [Limit(1, 200)]
@@ -139,13 +139,13 @@ namespace FlydoUpgrades
         [RequireDLC("EXPANSION1_ID")]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float RadboltFlydoPlasticKg { get; set; } = 200f;
+        public float RadboltFlydoPlasticKg { get; set; } = 100f;
 
         [Option(Prefix + "RADBOLT_LEAD.NAME", Prefix + "RADBOLT_LEAD.TOOLTIP", CatRadbolt)]
         [RequireDLC("EXPANSION1_ID")]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float RadboltFlydoLeadKg { get; set; } = 100f;
+        public float RadboltFlydoLeadKg { get; set; } = 50f;
 
         [Option(Prefix + "RADBOLT_TANK.NAME", Prefix + "RADBOLT_TANK.TOOLTIP", CatRadbolt, Format = "F0")]
         [RequireDLC("EXPANSION1_ID")]
@@ -215,7 +215,7 @@ namespace FlydoUpgrades
         [RequireDLC("DLC5_ID")]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float WaterproofRubberKg { get; set; } = 100f;
+        public float WaterproofRubberKg { get; set; } = 50f;
 
         [Option(Prefix + "WATERPROOF_LIQUID_SPEED.NAME", Prefix + "WATERPROOF_LIQUID_SPEED.TOOLTIP", CatWaterproof)]
         [RequireDLC("DLC5_ID")]
@@ -226,7 +226,7 @@ namespace FlydoUpgrades
         [Option(Prefix + "HEAVY_STEEL.NAME", Prefix + "HEAVY_STEEL.TOOLTIP", CatHeavy)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float HeavySteelKg { get; set; } = 200f;
+        public float HeavySteelKg { get; set; } = 100f;
 
         [Option(Prefix + "HEAVY_CARRY.NAME", Prefix + "HEAVY_CARRY.TOOLTIP", CatHeavy)]
         [Limit(0.25, 20)]
@@ -241,7 +241,7 @@ namespace FlydoUpgrades
         [Option(Prefix + "FAST_ALUMINUM.NAME", Prefix + "FAST_ALUMINUM.TOOLTIP", CatFast)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float FastAluminumKg { get; set; } = 150f;
+        public float FastAluminumKg { get; set; } = 50f;
 
         [Option(Prefix + "FAST_SPEED.NAME", Prefix + "FAST_SPEED.TOOLTIP", CatFast)]
         [Limit(0.1, 10)]
@@ -262,7 +262,7 @@ namespace FlydoUpgrades
         [RequireDLC("DLC4_ID")]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float ArmouredIridiumKg { get; set; } = 50f;
+        public float ArmouredIridiumKg { get; set; } = 25f;
 
         [Option(Prefix + "ARMOURED_KNOCKDOWN.NAME", Prefix + "ARMOURED_KNOCKDOWN.TOOLTIP", CatArmoured)]
         [RequireDLC("DLC4_ID")]
