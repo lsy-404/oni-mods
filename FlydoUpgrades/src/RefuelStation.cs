@@ -11,8 +11,6 @@ namespace FlydoUpgrades
 
         private const float ExhaustKg = 100f;
 
-        internal static readonly Color32 Tint = new Color32(110, 235, 200, 255);
-
         private static readonly ConduitPortInfo GasOutput = new ConduitPortInfo(ConduitType.Gas, new CellOffset(1, 1));
 
         public override BuildingDef CreateBuildingDef()
@@ -81,7 +79,6 @@ namespace FlydoUpgrades
         {
             base.DoPostConfigurePreview(def, go);
             AttachPorts(go);
-            Tints.Set(go, Tint);
             StationArt.AddTo(go, ID);
         }
 
@@ -89,7 +86,6 @@ namespace FlydoUpgrades
         {
             base.DoPostConfigureUnderConstruction(go);
             AttachPorts(go);
-            Tints.Set(go, Tint);
             StationArt.AddTo(go, ID);
         }
 
@@ -167,9 +163,7 @@ namespace FlydoUpgrades
                     gas = dispenser;
             }
             anim = GetComponent<KBatchedAnimController>();
-            anim.TintColour = RefuelStationConfig.Tint;
             meter = new MeterController(anim, "U2H_meter_target", "meter", Meter.Offset.Behind, Grid.SceneLayer.NoLayer, new Vector3(-0.4f, 0.5f, -0.1f), "U2H_meter_target", "U2H_meter_tank", "U2H_meter_waterbody", "U2H_meter_level");
-            meter.meterController.TintColour = RefuelStationConfig.Tint;
             StationArt.ApplyTo(meter.meterController, RefuelStationConfig.ID);
             Subscribe((int)GameHashes.OnStorageChange, data => UpdateVisuals());
             Subscribe((int)GameHashes.OperationalChanged, data => UpdateVisuals());

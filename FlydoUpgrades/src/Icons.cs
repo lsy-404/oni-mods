@@ -4,56 +4,16 @@ using UnityEngine;
 
 namespace FlydoUpgrades
 {
-    // Tints that the in-world anim controllers get, mirrored into the menu icons and placement ghosts.
+    // Flydo variants share one anim file, so their in-world tint is mirrored into the menu icons.
     internal static class Tints
     {
-        private static readonly string[] GhostSuffixes = { "Preview", "UnderConstruction" };
-
-        private static readonly Dictionary<string, Color32> Buildings = new Dictionary<string, Color32>
-        {
-            { RefuelStationConfig.ID, RefuelStationConfig.Tint },
-            { PowerBankStationConfig.ID, PowerBankStationConfig.Tint },
-            { RadboltStationConfig.ID, RadboltStationConfig.Tint },
-        };
-
         private static readonly Dictionary<long, Sprite> Baked = new Dictionary<long, Sprite>();
 
         public static bool TryGet(Tag prefabTag, out Color32 tint)
         {
             FlydoSpec spec = FlydoSpec.Find(prefabTag);
-            if (spec != null)
-            {
-                tint = spec.Tint;
-                return true;
-            }
-            return Buildings.TryGetValue(prefabTag.Name, out tint);
-        }
-
-        public static bool TryGetGhost(GameObject go, out Color32 tint)
-        {
-            tint = default;
-            if (go == null || !go.TryGetComponent(out KPrefabID id))
-                return false;
-            string name = id.PrefabTag.Name;
-            foreach (string suffix in GhostSuffixes)
-                if (name.EndsWith(suffix))
-                    return Buildings.TryGetValue(name.Substring(0, name.Length - suffix.Length), out tint);
-            return false;
-        }
-
-        public static Color32 Multiply(Color32 a, Color32 b) =>
-            new Color32((byte)(a.r * b.r / 255), (byte)(a.g * b.g / 255), (byte)(a.b * b.b / 255), a.a);
-
-        public static void Set(GameObject go, Color32 tint)
-        {
-            if (go.TryGetComponent(out KBatchedAnimController anim))
-                anim.TintColour = tint;
-        }
-
-        public static void TintGhost(GameObject go)
-        {
-            if (TryGetGhost(go, out Color32 tint) && go.TryGetComponent(out KBatchedAnimController anim))
-                anim.TintColour = Multiply(anim.TintColour, tint);
+            tint = spec?.Tint ?? default;
+            return spec != null;
         }
 
         // The anim texture is not CPU-readable, so the icon region is copied through a render texture.
@@ -126,17 +86,5 @@ namespace FlydoUpgrades
             if (__result != null && Tints.TryGet(__instance.PrefabID, out Color32 tint))
                 __result = Tints.Tinted(__result, tint);
         }
-    }
-
-    [HarmonyPatch(typeof(BuildTool), "SetColor")]
-    internal static class BuildTool_SetColor
-    {
-        private static void Postfix(GameObject root) => Tints.TintGhost(root);
-    }
-
-    [HarmonyPatch(typeof(Constructable), "OnReachableChanged")]
-    internal static class Constructable_OnReachableChanged
-    {
-        private static void Postfix(Constructable __instance) => Tints.TintGhost(__instance.gameObject);
     }
 }

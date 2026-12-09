@@ -51,7 +51,6 @@ namespace FlydoUpgrades
             dispenser = GetComponent<SolidConduitDispenser>();
             dispenser.storage = output;
             anim = GetComponent<KBatchedAnimController>();
-            anim.TintColour = PowerBankStationConfig.Tint;
             Subscribe((int)GameHashes.OnStorageChange, data => UpdateVisuals());
             Subscribe((int)GameHashes.OperationalChanged, data => UpdateVisuals());
             UpdateVisuals();

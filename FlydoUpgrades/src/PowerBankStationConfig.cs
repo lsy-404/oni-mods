@@ -10,8 +10,6 @@ namespace FlydoUpgrades
 
         private const float BankMass = 20f;
 
-        internal static readonly Color32 Tint = new Color32(110, 255, 170, 255);
-
         public override string[] GetRequiredDlcIds() => DlcManager.DLC3;
 
         public override BuildingDef CreateBuildingDef()
@@ -59,14 +57,12 @@ namespace FlydoUpgrades
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
         {
             base.DoPostConfigurePreview(def, go);
-            Tints.Set(go, Tint);
             StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
-            Tints.Set(go, Tint);
             StationArt.AddTo(go, ID);
         }
 

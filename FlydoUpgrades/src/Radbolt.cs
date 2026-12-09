@@ -9,8 +9,6 @@ namespace FlydoUpgrades
     {
         public const string ID = "FlydoUpgradesRadboltStation";
 
-        internal static readonly Color32 Tint = new Color32(200, 120, 255, 255);
-
         private const string FullPort = "FlydoUpgradesRadboltFull";
 
         public override string[] GetRequiredDlcIds() => DlcManager.EXPANSION1;
@@ -49,14 +47,12 @@ namespace FlydoUpgrades
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
         {
             base.DoPostConfigurePreview(def, go);
-            Tints.Set(go, Tint);
             StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
-            Tints.Set(go, Tint);
             StationArt.AddTo(go, ID);
         }
 
@@ -107,9 +103,7 @@ namespace FlydoUpgrades
             base.OnSpawn();
             storage = GetComponent<HighEnergyParticleStorage>();
             anim = GetComponent<KBatchedAnimController>();
-            anim.TintColour = RadboltStationConfig.Tint;
             meter = new MeterController(anim, "meter_target", "meter", Meter.Offset.Infront, Grid.SceneLayer.NoLayer);
-            meter.meterController.TintColour = RadboltStationConfig.Tint;
             StationArt.ApplyTo(meter.meterController, RadboltStationConfig.ID);
             UpdateVisuals();
             All.Add(this);
