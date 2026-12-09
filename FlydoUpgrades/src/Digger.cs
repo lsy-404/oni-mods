@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace FlydoUpgrades
 {
-    // The ore bin of a Digging Flydo. Its contents stay available to any fetch errand, so storage
-    // requests empty it, and the Flydo itself is usually the closest fetcher.
+    // The ore bin of a Digging Flydo. Only its own digging fills it; it is sealed and insulated so dug ice and
+    // sublimating ores keep until fetch errands move them into storage, usually with the Flydo itself as the closest fetcher.
     public sealed class DiggerBin : KMonoBehaviour
     {
         internal static readonly Tag StorageId = new Tag("FlydoUpgradesOreBin");
@@ -31,7 +31,7 @@ namespace FlydoUpgrades
             storage.showInUI = true;
             storage.allowItemRemoval = true;
             storage.ignoreSourcePriority = true;
-            storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);
+            storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);
             go.AddOrGet<DiggerBin>();
         }
 

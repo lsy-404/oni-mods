@@ -47,6 +47,46 @@ namespace FlydoUpgrades
         }
     }
 
+    // A recipe ingredient: one exact material, or any element of a class, offered as a choice in the recipe.
+    internal sealed class MaterialChoice
+    {
+        // Chemical Processing - Industrial Overhaul tags its steel substitutes with this.
+        private static readonly Tag HardenedAlloy = new Tag("AIO_HardenedAlloy");
+
+        public static readonly MaterialChoice RefinedMetal = new MaterialChoice(Tag.Invalid, "REFINED_METAL", e => e.HasTag(GameTags.RefinedMetal));
+        public static readonly MaterialChoice SteelClass = new MaterialChoice(Tag.Invalid, "STEEL", e => e.id == SimHashes.Steel || e.HasTag(HardenedAlloy));
+        public static readonly MaterialChoice Plastic = new MaterialChoice(Tag.Invalid, "PLASTIC", e => e.HasTag(GameTags.Plastic));
+
+        private readonly Tag single;
+        private readonly string nameKey;
+        private readonly System.Func<Element, bool> match;
+
+        private MaterialChoice(Tag single, string nameKey, System.Func<Element, bool> match)
+        {
+            this.single = single;
+            this.nameKey = nameKey;
+            this.match = match;
+        }
+
+        public static MaterialChoice Of(Tag material) => new MaterialChoice(material, null, null);
+
+        public string Name => nameKey == null ? single.ProperNameStripLink() : ModStrings.Get("STRINGS.FLYDOUPGRADES.MATERIAL." + nameKey);
+
+        // Call once elements are loaded; the recipe manager later drops options without a prefab.
+        public Tag[] Options()
+        {
+            if (match == null)
+                return new[] { single };
+            var options = new List<Tag>();
+            if (match(ElementLoader.FindElementByHash(SimHashes.Steel)))
+                options.Add(SimHashes.Steel.CreateTag());
+            foreach (Element element in ElementLoader.elements)
+                if (element.IsSolid && !element.disabled && element.id != SimHashes.Steel && match(element))
+                    options.Add(element.tag);
+            return options.ToArray();
+        }
+    }
+
     // One upgrade that can be applied to every base Flydo.
     internal sealed class FlydoUpgrade
     {
@@ -63,7 +103,7 @@ namespace FlydoUpgrades
         public bool Digger;
         public string[] RequiredDlc = Dlc.None;
         public bool Enabled;
-        public Tag Material;
+        public MaterialChoice Material;
         public float MaterialKg;
         public int Microchips;
         public string Booster;
@@ -82,42 +122,42 @@ namespace FlydoUpgrades
                     Key = "WATERPROOF", IdSuffix = "Waterproof", Tint = new Color32(40, 255, 255, 255), Preference = FlydoPreferenceKind.Liquid,
                     LiquidSpeedMultiplier = o.WaterproofLiquidSpeed, Submersible = true,
                     RequiredDlc = new[] { Dlc.Aquatic }, Enabled = o.EnableWaterproof,
-                    Material = SimHashes.Rubber.CreateTag(), MaterialKg = o.WaterproofRubberKg,
+                    Material = MaterialChoice.Of(SimHashes.Rubber.CreateTag()), MaterialKg = o.WaterproofRubberKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Mod_Swim,
                 },
                 new FlydoUpgrade
                 {
                     Key = "HEAVY", IdSuffix = "Heavy", Tint = new Color32(251, 111, 43, 255), Preference = FlydoPreferenceKind.HeavyLoad,
                     CarryMultiplier = o.HeavyCarry, SpeedMultiplier = o.HeavySpeed,
-                    Enabled = o.EnableHeavy, Material = SimHashes.Steel.CreateTag(), MaterialKg = o.HeavySteelKg,
+                    Enabled = o.EnableHeavy, Material = MaterialChoice.SteelClass, MaterialKg = o.HeavySteelKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "FAST", IdSuffix = "Fast", Tint = new Color32(255, 67, 131, 255), Preference = FlydoPreferenceKind.SmallJob,
                     CarryMultiplier = o.FastCarry, SpeedMultiplier = o.FastSpeed,
-                    Enabled = o.EnableFast, Material = SimHashes.Aluminum.CreateTag(), MaterialKg = o.FastAluminumKg,
+                    Enabled = o.EnableFast, Material = MaterialChoice.RefinedMetal, MaterialKg = o.FastMetalKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Carry1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "INSULATED", IdSuffix = "Insulated", Tint = new Color32(82, 239, 65, 255), Preference = FlydoPreferenceKind.Temperature,
                     Submersible = true, Insulated = true, Enabled = o.EnableInsulated,
-                    Material = new Tag("BasicFabric"), MaterialKg = o.InsulatedFiberKg,
+                    Material = MaterialChoice.Of(new Tag("BasicFabric")), MaterialKg = o.InsulatedFiberKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Suits1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "ARMOURED", IdSuffix = "Armoured", Tint = new Color32(167, 172, 189, 255), Preference = FlydoPreferenceKind.Danger,
                     Armoured = true, RequiredDlc = new[] { Dlc.Prehistoric }, Enabled = o.EnableArmoured,
-                    Material = SimHashes.Iridium.CreateTag(), MaterialKg = o.ArmouredIridiumKg,
+                    Material = MaterialChoice.Of(SimHashes.Iridium.CreateTag()), MaterialKg = o.ArmouredIridiumKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
                 },
                 new FlydoUpgrade
                 {
                     Key = "DIGGER", IdSuffix = "Digger", Tint = new Color32(70, 110, 255, 255), Preference = FlydoPreferenceKind.Digging,
-                    Digger = true, Enabled = o.EnableDigger,
-                    Material = SimHashes.Tungsten.CreateTag(), MaterialKg = o.DiggerTungstenKg,
+                    Digger = true, SpeedMultiplier = o.DiggerSpeed, Enabled = o.EnableDigger,
+                    Material = MaterialChoice.SteelClass, MaterialKg = o.DiggerSteelKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig2,
                 },
             };

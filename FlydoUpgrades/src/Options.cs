@@ -88,7 +88,7 @@ namespace FlydoUpgrades
         [Option(Prefix + "PREFERENCE_BONUS.NAME", Prefix + "PREFERENCE_BONUS.TOOLTIP", CatPreference)]
         [Limit(0, 500)]
         [JsonProperty]
-        public int PreferenceBonus { get; set; } = 60;
+        public int PreferenceBonus { get; set; } = 150;
 
         [Option(Prefix + "HEAVY_LOAD.NAME", Prefix + "HEAVY_LOAD.TOOLTIP", CatPreference, Format = "F0")]
         [Limit(1, 10000)]
@@ -243,10 +243,10 @@ namespace FlydoUpgrades
         [JsonProperty]
         public float HeavySpeed { get; set; } = 0.8f;
 
-        [Option(Prefix + "FAST_ALUMINUM.NAME", Prefix + "FAST_ALUMINUM.TOOLTIP", CatFast)]
+        [Option(Prefix + "FAST_METAL.NAME", Prefix + "FAST_METAL.TOOLTIP", CatFast)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float FastAluminumKg { get; set; } = 50f;
+        public float FastMetalKg { get; set; } = 50f;
 
         [Option(Prefix + "FAST_SPEED.NAME", Prefix + "FAST_SPEED.TOOLTIP", CatFast)]
         [Limit(0.1, 10)]
@@ -275,10 +275,15 @@ namespace FlydoUpgrades
         [JsonProperty]
         public float ArmouredKnockdownSeconds { get; set; } = 8f;
 
-        [Option(Prefix + "DIGGER_TUNGSTEN.NAME", Prefix + "DIGGER_TUNGSTEN.TOOLTIP", CatDigger)]
+        [Option(Prefix + "DIGGER_STEEL.NAME", Prefix + "DIGGER_STEEL.TOOLTIP", CatDigger)]
         [Limit(1, 1000)]
         [JsonProperty]
-        public float DiggerTungstenKg { get; set; } = 50f;
+        public float DiggerSteelKg { get; set; } = 50f;
+
+        [Option(Prefix + "DIGGER_SPEED.NAME", Prefix + "DIGGER_SPEED.TOOLTIP", CatDigger)]
+        [Limit(0.1, 10)]
+        [JsonProperty]
+        public float DiggerSpeed { get; set; } = 0.7f;
 
         [Option(Prefix + "DIGGER_SKILL.NAME", Prefix + "DIGGER_SKILL.TOOLTIP", CatDigger)]
         [Limit(1, 50)]
@@ -288,7 +293,7 @@ namespace FlydoUpgrades
         [Option(Prefix + "DIGGER_BIN.NAME", Prefix + "DIGGER_BIN.TOOLTIP", CatDigger, Format = "F0")]
         [Limit(0, 5000)]
         [JsonProperty]
-        public float DiggerBinKg { get; set; } = 400f;
+        public float DiggerBinKg { get; set; } = 1000f;
 
         [Option(Prefix + "STATION_THRESHOLD.NAME", Prefix + "STATION_THRESHOLD.TOOLTIP", CatPowerStation)]
         [RequireDLC("DLC3_ID")]

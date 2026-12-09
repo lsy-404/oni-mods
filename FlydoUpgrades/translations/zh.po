@@ -71,7 +71,7 @@ msgstr "辐射粒子飞寻机"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FAST.DESC"
 msgid ""
-msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "机身用轻质金属、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
 
 飞行速度快得多，但每趟搬运量较少。
 
@@ -121,7 +121,7 @@ msgstr "<link=\"FETCHDRONE\">装甲燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_FAST.DESC"
 msgid ""
-msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "机身用轻质金属、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
 
 飞行速度快得多，但每趟搬运量较少。
 
@@ -355,13 +355,13 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.EXHAUST_TANK.TOOLTIP"
 msgid ""
 msgstr "燃料飞寻机能储存的排气量。装不下的排气会释放在它飞行的位置。"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_ALUMINUM.NAME"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_METAL.NAME"
 msgid ""
-msgstr "所需铝（kg）"
+msgstr "所需精炼金属（kg）"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_ALUMINUM.TOOLTIP"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_METAL.TOOLTIP"
 msgid ""
-msgstr "制作高速飞寻机时，除一台飞寻机外还要消耗的铝。"
+msgstr "制作高速飞寻机时，除一台飞寻机外还要消耗的任意精炼金属。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FAST_CARRY.NAME"
 msgid ""
@@ -393,7 +393,7 @@ msgstr "所需塑料（kg）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_PLASTIC.TOOLTIP"
 msgid ""
-msgstr "制作燃料飞寻机要消耗的塑料。"
+msgstr "制作燃料飞寻机要消耗的任意塑料。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_STEEL.NAME"
 msgid ""
@@ -401,7 +401,7 @@ msgstr "所需钢（kg）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_STEEL.TOOLTIP"
 msgid ""
-msgstr "制作燃料飞寻机要消耗的钢。"
+msgstr "制作燃料飞寻机要消耗的钢或硬化合金。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.FUEL_TANK.NAME"
 msgid ""
@@ -441,7 +441,7 @@ msgstr "所需钢（kg）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.HEAVY_STEEL.TOOLTIP"
 msgid ""
-msgstr "制作重载飞寻机时，除一台飞寻机外还要消耗的钢。"
+msgstr "制作重载飞寻机时，除一台飞寻机外还要消耗的钢或硬化合金。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.INSULATED_FIBER.NAME"
 msgid ""
@@ -481,7 +481,7 @@ msgstr "所需塑料（kg）"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_PLASTIC.TOOLTIP"
 msgid ""
-msgstr "制作辐射粒子飞寻机要消耗的塑料。"
+msgstr "制作辐射粒子飞寻机要消耗的任意塑料。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.RADBOLT_STATION_CAPACITY.NAME"
 msgid ""
@@ -589,7 +589,7 @@ msgstr "<link=\"FETCHDRONE\">装甲辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_FAST.DESC"
 msgid ""
-msgstr "机身用轻质铝材、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "机身用轻质金属、旋翼经过增强的<link=\"FETCHDRONE\">飞寻机</link>。
 
 飞行速度快得多，但每趟搬运量较少。
 
@@ -789,9 +789,9 @@ msgstr "<link=\"FETCHDRONE\">挖掘飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.DIGGER.DESC"
 msgid ""
-msgstr "装有<link=\"TUNGSTEN\">钨</link>采矿激光的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "装有硬化采矿激光和大容量矿仓的<link=\"FETCHDRONE\">飞寻机</link>。
 
-挖得快，能挖满级复制人能挖的所有材料。挖出的矿石直接进入它自己的矿仓，不会掉在地上，再由存储任务从矿仓取走，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。存储任务会把矿石运进储物箱，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
 
 偏好挖掘。"
 
@@ -801,9 +801,9 @@ msgstr "<link=\"FETCHDRONE\">挖掘燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_DIGGER.DESC"
 msgid ""
-msgstr "装有<link=\"TUNGSTEN\">钨</link>采矿激光的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "装有硬化采矿激光和大容量矿仓的<link=\"FETCHDRONE\">飞寻机</link>。
 
-挖得快，能挖满级复制人能挖的所有材料。挖出的矿石直接进入它自己的矿仓，不会掉在地上，再由存储任务从矿仓取走，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。存储任务会把矿石运进储物箱，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
 
 偏好挖掘。
 
@@ -815,9 +815,9 @@ msgstr "<link=\"FETCHDRONE\">挖掘辐射粒子飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_DIGGER.DESC"
 msgid ""
-msgstr "装有<link=\"TUNGSTEN\">钨</link>采矿激光的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "装有硬化采矿激光和大容量矿仓的<link=\"FETCHDRONE\">飞寻机</link>。
 
-挖得快，能挖满级复制人能挖的所有材料。挖出的矿石直接进入它自己的矿仓，不会掉在地上，再由存储任务从矿仓取走，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+挖得快，能挖满级复制人能挖的所有材料，但飞得较慢。挖出的矿石直接进入它密封隔热的矿仓，不会掉在地上，所以冰不会融化，会升华的矿石也不会挥发；矿仓只能由它自己挖掘装入。存储任务会把矿石运进储物箱，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
 
 偏好挖掘。
 
@@ -835,13 +835,13 @@ msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_DIGGER.NAME"
 msgid ""
 msgstr "挖掘升级"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_TUNGSTEN.NAME"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_STEEL.NAME"
 msgid ""
-msgstr "所需钨（kg）"
+msgstr "所需钢（kg）"
 
-msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_TUNGSTEN.TOOLTIP"
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_STEEL.TOOLTIP"
 msgid ""
-msgstr "制作挖掘飞寻机时与一台飞寻机一起消耗的钨。"
+msgstr "制作挖掘飞寻机时，除一台飞寻机外还要消耗的钢或硬化合金。"
 
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_SKILL.NAME"
 msgid ""
@@ -858,3 +858,23 @@ msgstr "矿仓容量（kg）"
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_BIN.TOOLTIP"
 msgid ""
 msgstr "挖掘飞寻机矿仓能装的矿石量。设为 0 关闭矿仓。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_SPEED.NAME"
+msgid ""
+msgstr "速度倍率"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_SPEED.TOOLTIP"
+msgid ""
+msgstr "挖掘飞寻机的飞行速度相对普通飞寻机的倍率。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.MATERIAL.REFINED_METAL"
+msgid ""
+msgstr "精炼金属"
+
+msgctxt "STRINGS.FLYDOUPGRADES.MATERIAL.STEEL"
+msgid ""
+msgstr "钢或硬化合金"
+
+msgctxt "STRINGS.FLYDOUPGRADES.MATERIAL.PLASTIC"
+msgid ""
+msgstr "塑料"

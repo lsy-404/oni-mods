@@ -20,6 +20,7 @@ namespace FlydoUpgrades
             DefineStations();
             DefinePreference();
             DefineOptions();
+            DefineMaterials();
 
             Dictionary<string, string> translated = LoadTranslation();
             foreach (var pair in Defaults)
@@ -71,10 +72,10 @@ namespace FlydoUpgrades
 
             Upgrade("WATERPROOF", "Waterproof", "A " + flydo + " fitted with a rubber seal.\n\nDoes not drown, and flies faster while submerged in " + liquid + ".\n\nPrefers errands that start or end in " + liquid + ".", fuelNote, radboltNote);
             Upgrade("HEAVY", "Heavy-Load", "A " + flydo + " with a steel-reinforced frame and larger grippers.\n\nCarries several times as much per trip, but flies slower.\n\nPrefers large deliveries.", fuelNote, radboltNote);
-            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers small jobs.", fuelNote, radboltNote);
+            Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight metal frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers small jobs.", fuelNote, radboltNote);
             Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nWhat it carries is insulated, and the Flydo itself barely exchanges heat with its surroundings, so it neither warms nor cools them. Does not drown or take damage while submerged in " + liquid + ", but is no faster there.\n\nPrefers very hot and very cold items.", fuelNote, radboltNote);
             Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
-            Upgrade("DIGGER", "Digging", "A " + flydo + " fitted with a " + Link("Tungsten", "TUNGSTEN") + " mining laser.\n\nDigs fast and can dig every material a fully trained Duplicant can. Dug ore goes straight into its own bin instead of onto the floor, and storage errands collect it from there, usually the Flydo itself. Once the bin is full, ore drops as usual.\n\nPrefers digging.", fuelNote, radboltNote);
+            Upgrade("DIGGER", "Digging", "A " + flydo + " fitted with a hardened mining laser and a large ore bin.\n\nDigs fast and can dig every material a fully trained Duplicant can, but flies slower. Dug ore goes straight into its sealed, insulated bin instead of onto the floor, so ice does not melt and sublimating ores do not off-gas; only its own digging fills the bin. Storage errands move the ore into storage bins, usually the Flydo itself. Once the bin is full, ore drops as usual.\n\nPrefers digging.", fuelNote, radboltNote);
 
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME", "Low Fuel");
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP", "This Flydo's fuel tank is running low");
@@ -158,6 +159,13 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS." + key + ".TOOLTIP", tooltip);
         }
 
+        private static void DefineMaterials()
+        {
+            Add("STRINGS.FLYDOUPGRADES.MATERIAL.REFINED_METAL", "Refined Metal");
+            Add("STRINGS.FLYDOUPGRADES.MATERIAL.STEEL", "Steel or hardened alloy");
+            Add("STRINGS.FLYDOUPGRADES.MATERIAL.PLASTIC", "Plastic");
+        }
+
         private static void DefinePreference()
         {
             string prefix = "STRINGS.FLYDOUPGRADES.PREFERENCE.";
@@ -210,8 +218,8 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_POWER_STATION.NAME", "Power Bank Loading Station");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_REFUEL_STATION.NAME", "Refuelling Station");
 
-            Option("FUEL_PLASTIC", "Plastic needed (kg)", "Plastic consumed to make a Fuel Flydo.");
-            Option("FUEL_STEEL", "Steel needed (kg)", "Steel consumed to make a Fuel Flydo.");
+            Option("FUEL_PLASTIC", "Plastic needed (kg)", "Any plastic consumed to make a Fuel Flydo.");
+            Option("FUEL_STEEL", "Steel needed (kg)", "Steel or a hardened alloy consumed to make a Fuel Flydo.");
             Option("FUEL_TANK", "Fuel tank (kg)", "Fuel a Fuel Flydo carries.");
             Option("FUEL_BURN", "Fuel burned per cycle (kg)", "Fuel a Fuel Flydo burns each cycle at an efficiency of 1.");
             Option("EXHAUST_TANK", "Exhaust tank (kg)", "Exhaust a Fuel Flydo stores. Exhaust that does not fit is released where it flies.");
@@ -226,7 +234,7 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_CRUDE.NAME", "Crude Oil");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.EFF_GUNK.NAME", "Gunk");
 
-            Option("RADBOLT_PLASTIC", "Plastic needed (kg)", "Plastic consumed to make a Radbolt Flydo.");
+            Option("RADBOLT_PLASTIC", "Plastic needed (kg)", "Any plastic consumed to make a Radbolt Flydo.");
             Option("RADBOLT_LEAD", "Lead needed (kg)", "Lead consumed to make a Radbolt Flydo.");
             Option("RADBOLT_TANK", "Radbolt tank", "Radbolts a Radbolt Flydo carries.");
             Option("RADBOLT_BURN", "Radbolts used per cycle", "Radbolts a Radbolt Flydo uses up each cycle.");
@@ -235,16 +243,17 @@ namespace FlydoUpgrades
 
             Option("WATERPROOF_RUBBER", "Rubber needed (kg)", "Rubber consumed along with a Flydo to make a Waterproof Flydo.");
             Option("WATERPROOF_LIQUID_SPEED", "Speed multiplier in liquid", "Movement speed of Waterproof Flydos is multiplied by this value while they move through liquid.");
-            Option("HEAVY_STEEL", "Steel needed (kg)", "Steel consumed along with a Flydo to make a Heavy-Load Flydo.");
+            Option("HEAVY_STEEL", "Steel needed (kg)", "Steel or a hardened alloy consumed along with a Flydo to make a Heavy-Load Flydo.");
             Option("HEAVY_CARRY", "Carry capacity multiplier", "Carry capacity of Heavy-Load Flydos compared with a normal Flydo.");
             Option("HEAVY_SPEED", "Speed multiplier", "Movement speed of Heavy-Load Flydos compared with a normal Flydo.");
-            Option("FAST_ALUMINUM", "Aluminum needed (kg)", "Aluminum consumed along with a Flydo to make a High-Speed Flydo.");
+            Option("FAST_METAL", "Refined metal needed (kg)", "Any refined metal consumed along with a Flydo to make a High-Speed Flydo.");
             Option("FAST_SPEED", "Speed multiplier", "Movement speed of High-Speed Flydos compared with a normal Flydo.");
             Option("FAST_CARRY", "Carry capacity multiplier", "Carry capacity of High-Speed Flydos compared with a normal Flydo.");
             Option("INSULATED_FIBER", "Reed Fiber needed (kg)", "Reed Fiber consumed along with a Flydo to make an Insulated Flydo.");
             Option("ARMOURED_IRIDIUM", "Iridium needed (kg)", "Iridium consumed along with a Flydo to make an Armoured Flydo.");
             Option("ARMOURED_KNOCKDOWN", "Knock-down time (s)", "How long an Armoured Flydo stays down after a meteor hits it.");
-            Option("DIGGER_TUNGSTEN", "Tungsten needed (kg)", "Tungsten consumed along with a Flydo to make a Digging Flydo.");
+            Option("DIGGER_STEEL", "Steel needed (kg)", "Steel or a hardened alloy consumed along with a Flydo to make a Digging Flydo.");
+            Option("DIGGER_SPEED", "Speed multiplier", "Flying speed of a Digging Flydo relative to a Flydo.");
             Option("DIGGER_SKILL", "Digging attribute", "The Digging attribute of a Digging Flydo. Higher digs faster.");
             Option("DIGGER_BIN", "Ore bin capacity (kg)", "How much dug ore a Digging Flydo holds in its bin. 0 turns the bin off.");
             Option("STATION_THRESHOLD", "Low battery threshold (%)", "A battery Flydo looks for a loading station once its power bank drops below this charge.");

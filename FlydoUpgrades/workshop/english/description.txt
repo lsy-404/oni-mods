@@ -5,41 +5,30 @@ Flydos drown, carry little, and run flat in the middle of a job until a Duplican
 
 Works with the base game and every DLC combination; each feature needs only what it actually uses (see the list below). Available in English and Simplified Chinese.
 
-[h2]Three kinds of Flydo[/h2]
-[list]
-[*][b]Battery Flydo[/b] (Bionic Booster Pack): the normal Flydo, powered by power banks.
-[*][b]Fuel Flydo[/b] (base game): crafted from Plastic and Steel (see Recipes). It burns liquid fuel instead of power banks and stores the exhaust (Carbon Dioxide and water) on board.
-[*][b]Radbolt Flydo[/b] (Spaced Out!): crafted from Plastic and Lead (see Recipes). It runs on radbolts: it stores them on board (50), uses 5 per cycle and flies to a Radbolt Charging Station when it runs low.
-[/list]
-Fuel and Radbolt Flydos are crafted at the Soldering Station with the Bionic Booster Pack and at the Crafting Station without it. They are researched with Artificial Friends (Fuel) and Radbolt Containment (Radbolt), and use their own robot model when the Bionic Booster Pack is not installed. Both fly and carry like a Flydo.
+[h2]Flydos: stats and recipes[/h2]
+With the Bionic Booster Pack, Flydos are made at the Soldering Station and upgrades take half the material (adjustable) plus a Bionic booster. Without it they are made at the Crafting Station from the full amount, and upgrades take one Microchip. Base Flydos cost the same at both. Material classes let you pick in the recipe: Steel or hardened alloy (Steel, or the hardened alloys of Chemical Processing - Industrial Overhaul), any Refined Metal, any Plastic.
+[table]
+[tr][th]Flydo[/th][th]Stats[/th][th]Crafting Station (no Bionic)[/th][th]Soldering Station (Bionic)[/th][/tr]
+[tr][td]Battery (Bionic)[/td][td]The normal Flydo, on power banks; carries 400 kg.[/td][td]-[/td][td]vanilla[/td][/tr]
+[tr][td]Fuel (base game)[/td][td]Burns liquid fuel and stores the exhaust (Carbon Dioxide, water) on board.[/td][td]100 kg Plastic + 50 kg Steel or alloy[/td][td]same[/td][/tr]
+[tr][td]Radbolt (Spaced Out!)[/td][td]Stores 50 radbolts, uses 5 per cycle, refills at a Radbolt Charging Station.[/td][td]100 kg Plastic + 50 kg Lead[/td][td]same[/td][/tr]
+[/table]
+Fuel and Radbolt Flydos fly and carry like a Flydo, are researched with Artificial Friends and Radbolt Containment, and use their own robot model without the Bionic Booster Pack.
 
 [h2]Upgrades[/h2]
-Each upgrade is made at the same fabricator from one Flydo plus materials, and keeps the type of the Flydo, so every base has all six. A Flydo takes only one upgrade, because an upgraded Flydo cannot be used for another.
-[list]
-[*][b]Waterproof[/b] (Aquatic Planet Pack, Rubber): does not drown and flies 1.5x faster while in liquid. Prefers errands that start or end in liquid.
-[*][b]Heavy-Load[/b] (Steel): carries 3x as much per trip, at 0.8x speed. Prefers large deliveries.
-[*][b]High-Speed[/b] (Aluminum): 2x speed, but carries only half as much. Prefers small jobs.
-[*][b]Insulated[/b] (Reed Fiber): its cargo is insulated, the Flydo itself barely exchanges heat with its surroundings (so it neither warms nor cools them), and it does not drown or take damage while submerged in liquid, with no speed bonus there. Prefers very hot and very cold items.
-[*][b]Armoured[/b] (Prehistoric Planet Pack, Iridium): a meteor impact knocks it down for a few seconds instead of damaging it, and it digs tiles that need no digging skill. Prefers digging and errands under an open sky.
-[*][b]Digging[/b] (Tungsten): Digging 10 and every digging skill, so it digs fast through any material. Dug ore goes into its own 400 kg bin instead of the floor, and storage errands collect it from there. Prefers digging.
-[/list]
-[h2]Recipes[/h2]
-Without the Bionic Booster Pack, Flydos are made at the Crafting Station from the full amount of material, and upgrades also take one Microchip (from the Power Control Station). With it, they are made at the Soldering Station, and upgrades take half the material (adjustable in the options) plus one Bionic booster. Base Flydos cost the same at both stations.
+Every upgrade takes one Flydo of the base you upgrade (so each base has all six) plus the materials below. An upgraded Flydo cannot be upgraded again.
 [table]
-[tr][th]Product[/th][th]Crafting Station (no Bionic)[/th][th]Soldering Station (Bionic)[/th][/tr]
-[tr][td]Fuel Flydo[/td][td]100 kg Plastic + 50 kg Steel[/td][td]100 kg Plastic + 50 kg Steel[/td][/tr]
-[tr][td]Radbolt Flydo[/td][td]100 kg Plastic + 50 kg Lead[/td][td]100 kg Plastic + 50 kg Lead[/td][/tr]
-[tr][td]Waterproof[/td][td]Flydo + 50 kg Rubber + 1 Microchip[/td][td]Flydo + 25 kg Rubber + Swim Hack Booster[/td][/tr]
-[tr][td]Heavy-Load[/td][td]Flydo + 100 kg Steel + 1 Microchip[/td][td]Flydo + 50 kg Steel + Strength Booster[/td][/tr]
-[tr][td]High-Speed[/td][td]Flydo + 50 kg Aluminum + 1 Microchip[/td][td]Flydo + 25 kg Aluminum + Strength Booster[/td][/tr]
-[tr][td]Insulated[/td][td]Flydo + 10 kg Reed Fiber + 1 Microchip[/td][td]Flydo + 5 kg Reed Fiber + Suit Training Booster[/td][/tr]
-[tr][td]Armoured[/td][td]Flydo + 25 kg Iridium + 1 Microchip[/td][td]Flydo + 12 kg Iridium + Digging Booster[/td][/tr]
-[tr][td]Digging[/td][td]Flydo + 50 kg Tungsten + 1 Microchip[/td][td]Flydo + 25 kg Tungsten + Extreme Digging Booster[/td][/tr]
+[tr][th]Upgrade[/th][th]Effect (default preference)[/th][th]Crafting Station[/th][th]Soldering Station[/th][/tr]
+[tr][td]Waterproof (Aquatic)[/td][td]Does not drown; 1.5x speed in liquid. (Liquid areas)[/td][td]50 kg Rubber + Microchip[/td][td]25 kg Rubber + Swim Hack Booster[/td][/tr]
+[tr][td]Heavy-Load[/td][td]Carries 3x (1200 kg) at 0.8x speed. (Large hauls)[/td][td]100 kg Steel or alloy + Microchip[/td][td]50 kg Steel or alloy + Strength Booster[/td][/tr]
+[tr][td]High-Speed[/td][td]2x speed, carries half (200 kg). (Small jobs)[/td][td]50 kg Refined Metal + Microchip[/td][td]25 kg Refined Metal + Strength Booster[/td][/tr]
+[tr][td]Insulated[/td][td]Cargo insulated, barely exchanges heat itself, survives submerged. (Hot & cold)[/td][td]10 kg Reed Fiber + Microchip[/td][td]5 kg Reed Fiber + Suit Training Booster[/td][/tr]
+[tr][td]Armoured (Prehistoric)[/td][td]Meteors only knock it down; digs soft tiles. (Digging & open sky)[/td][td]25 kg Iridium + Microchip[/td][td]12 kg Iridium + Digging Booster[/td][/tr]
+[tr][td]Digging[/td][td]Digging 10 and every digging skill, 0.7x speed. Dug ore goes into a sealed, insulated 1000 kg bin (ice won't melt, nothing off-gasses) that only its digging fills; storage errands move it into storage bins. (Digging)[/td][td]50 kg Steel or alloy + Microchip[/td][td]25 kg Steel or alloy + Extreme Digging Booster[/td][/tr]
 [/table]
-"Flydo" means the Flydo of the base you are upgrading (Battery, Fuel or Radbolt). Without the Bionic Booster Pack there is no Battery Flydo, so only Fuel and Radbolt upgrades exist.
 
 [h2]Errand preference[/h2]
-A Flydo treats errands it prefers as about 20 cells closer. This only breaks ties between errands of the same priority, so your priorities always win.
+A Flydo treats errands it prefers as about 50 cells closer. This only breaks ties between errands of the same priority, so your priorities always win.
 [list]
 [*][b]Hot & cold materials[/b]: items at or above 75 C or at or below -5 C.
 [*][b]Large hauls[/b]: errands requesting at least 200 kg.
@@ -48,8 +37,6 @@ A Flydo treats errands it prefers as about 20 cells closer. This only breaks tie
 [*][b]Digging & open sky[/b]: dig errands, and errands that start or end under an open sky.
 [*][b]Digging[/b]: dig errands.
 [/list]
-By default Waterproof prefers liquid areas, Heavy-Load large hauls, High-Speed small jobs, Insulated hot and cold materials, Armoured digging and open sky, and Digging digging; a Flydo without an upgrade prefers nothing.
-
 Select any Flydo and click Prefers in its menu to choose Default (follows the upgrade), None or one of the preferences above; Copy Settings copies it.
 
 [h2]Power Bank Loading Station[/h2]

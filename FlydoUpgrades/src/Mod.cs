@@ -111,43 +111,61 @@ namespace FlydoUpgrades
                 if (!spec.Available || (!soldering && spec.Base == FlydoBase.Battery))
                     continue;
                 var ingredients = new List<RecipeElement>();
+                var names = new List<string>();
                 if (spec.Upgrade != null)
                 {
                     if (!spec.Upgrade.Enabled)
                         continue;
-                    ingredients.Add(Ingredient(spec.BaseTag, 1f));
-                    ingredients.Add(Ingredient(spec.Upgrade.Material, Scaled(spec.Upgrade.MaterialKg, scale)));
+                    Add(ingredients, names, spec.BaseTag, 1f);
+                    Add(ingredients, names, spec.Upgrade.Material, Scaled(spec.Upgrade.MaterialKg, scale));
                 }
                 else if (spec.IsFuel && options.EnableFuelFlydo)
                 {
-                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), options.FuelFlydoPlasticKg));
-                    ingredients.Add(Ingredient(SimHashes.Steel.CreateTag(), options.FuelFlydoSteelKg));
+                    Add(ingredients, names, MaterialChoice.Plastic, options.FuelFlydoPlasticKg);
+                    Add(ingredients, names, MaterialChoice.SteelClass, options.FuelFlydoSteelKg);
                 }
                 else if (spec.IsRadbolt && options.EnableRadboltFlydo)
                 {
-                    ingredients.Add(Ingredient(SimHashes.Polypropylene.CreateTag(), options.RadboltFlydoPlasticKg));
-                    ingredients.Add(Ingredient(SimHashes.Lead.CreateTag(), options.RadboltFlydoLeadKg));
+                    Add(ingredients, names, MaterialChoice.Plastic, options.RadboltFlydoPlasticKg);
+                    Add(ingredients, names, SimHashes.Lead.CreateTag(), options.RadboltFlydoLeadKg);
                 }
                 else
                 {
                     continue;
                 }
                 if (spec.Upgrade != null)
-                    ingredients.Add(soldering ? Ingredient(spec.Booster.ToTag(), 1f) : Ingredient(PowerStationToolsConfig.tag, spec.Microchips));
+                {
+                    if (soldering)
+                        Add(ingredients, names, spec.Booster.ToTag(), 1f);
+                    else
+                        Add(ingredients, names, PowerStationToolsConfig.tag, spec.Microchips);
+                }
                 string[] required = soldering && spec.Base != FlydoBase.Battery ? Dlc.Combine(spec.RequiredDlc, BionicOnly) : spec.RequiredDlc;
-                AddRecipe(ingredients.ToArray(), spec, fabricator, required, soldering ? null : BionicOnly, order++);
+                AddRecipe(ingredients.ToArray(), string.Join(" + ", names), spec, fabricator, required, soldering ? null : BionicOnly, order++);
             }
         }
 
         private static float Scaled(float kg, float scale) => Mathf.Max(1f, Mathf.Round(kg * scale));
 
+        private static void Add(List<RecipeElement> ingredients, List<string> names, Tag tag, float amount)
+        {
+            ingredients.Add(Ingredient(tag, amount));
+            names.Add(NameOf(tag));
+        }
+
+        // A class of materials becomes one recipe with a material choice.
+        private static void Add(List<RecipeElement> ingredients, List<string> names, MaterialChoice material, float amount)
+        {
+            ingredients.Add(new RecipeElement(material.Options(), amount, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature, ""));
+            names.Add(material.Name);
+        }
+
         private static RecipeElement Ingredient(Tag tag, float amount) =>
             new RecipeElement(tag, amount, ComplexRecipe.RecipeElement.TemperatureOperation.AverageTemperature);
 
-        private static void AddRecipe(RecipeElement[] ingredients, FlydoSpec spec, string fabricator, string[] requiredDlc, string[] forbiddenDlc, int order)
+        private static void AddRecipe(RecipeElement[] ingredients, string from, FlydoSpec spec, string fabricator, string[] requiredDlc, string[] forbiddenDlc, int order)
         {
             var results = new[] { Ingredient(spec.Id.ToTag(), 1f) };
-            string from = string.Join(" + ", System.Array.ConvertAll(ingredients, ingredient => NameOf(ingredient.material)));
             new ComplexRecipe(ComplexRecipeManager.MakeRecipeID(fabricator, ingredients, results), ingredients, results, requiredDlc, forbiddenDlc)
             {
                 time = TUNING.INDUSTRIAL.RECIPES.STANDARD_FABRICATION_TIME * UpgradeTime,
