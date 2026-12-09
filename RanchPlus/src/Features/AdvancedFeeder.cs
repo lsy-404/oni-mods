@@ -15,7 +15,6 @@ namespace RanchPlus
         private const float StartCoolingBuffer = 2f;
         private const float StopCoolingBuffer = 0.1f;
         private const float CoolingHeatKW = 0.375f;
-        private const float RefreshInterval = 4f;
         private const float FedFxSeconds = 5f;
 
         [MyCmpReq] private Operational operational;
@@ -29,7 +28,6 @@ namespace RanchPlus
         private readonly List<Storage> allStorages = new List<Storage>();
         private readonly List<UnityEngine.GameObject> rejected = new List<UnityEngine.GameObject>();
         private HandleVector<int>.Handle structureTemperature;
-        private float sinceRefresh;
         private bool cooling;
         private bool lowSent;
         private bool lowKnown;
@@ -41,7 +39,7 @@ namespace RanchPlus
             structureTemperature = GameComps.StructureTemperatures.GetHandle(gameObject);
             GetComponents(allStorages);
             foreach (Storage s in allStorages)
-                adjusters.Add(new SimulatedTemperatureAdjuster(FridgeTemperature, FridgeHeatCapacity, FridgeConductivity, s) { CoolingOnly = true });
+                adjusters.Add(new SimulatedTemperatureAdjuster(FridgeTemperature, FridgeHeatCapacity, FridgeConductivity, s));
             energyConsumer.BaseWattageRating = Opt.RanchIdleWatts;
             Subscribe((int)GameHashes.AteFromStorage, OnFed);
         }
@@ -63,14 +61,6 @@ namespace RanchPlus
             if (energyConsumer.BaseWattageRating != watts)
                 energyConsumer.BaseWattageRating = watts;
             operational.SetActive(on);
-
-            sinceRefresh += dt;
-            if (sinceRefresh >= RefreshInterval)
-            {
-                sinceRefresh = 0f;
-                foreach (var adjuster in adjusters)
-                    adjuster.RefreshItems();
-            }
 
             EjectRejected();
             UpdateLogic();

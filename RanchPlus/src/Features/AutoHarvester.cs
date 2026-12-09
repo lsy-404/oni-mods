@@ -17,7 +17,6 @@ namespace RanchPlus
         private const float StartCoolingBuffer = 2f;
         private const float StopCoolingBuffer = 0.1f;
         private const float CoolingHeatKW = 0.375f;
-        private const float RefreshInterval = 4f;
         private const float AimSeconds = 1f;
 
         [MyCmpReq] private Operational operational;
@@ -37,7 +36,6 @@ namespace RanchPlus
         private Vector3 targetPoint;
         private float progress;
         private float harvestWatts;
-        private float refreshTimer;
         private bool cooling;
         private StatusSlot statusSlot;
 
@@ -49,7 +47,7 @@ namespace RanchPlus
             base.OnSpawn();
             arm = new ArmVisual(this);
             structureTemperature = GameComps.StructureTemperatures.GetHandle(gameObject);
-            adjuster = new SimulatedTemperatureAdjuster(FridgeTemperature, FridgeHeatCapacity, FridgeConductivity, storage) { CoolingOnly = true };
+            adjuster = new SimulatedTemperatureAdjuster(FridgeTemperature, FridgeHeatCapacity, FridgeConductivity, storage);
             energyConsumer.BaseWattageRating = Opt.RanchIdleWatts;
             Visuals.Play(anim, ref currentAnim, "off");
         }
@@ -117,12 +115,6 @@ namespace RanchPlus
             {
                 cooling = false;
                 return Opt.HarvesterSteadyWatts;
-            }
-            refreshTimer += dt;
-            if (refreshTimer >= RefreshInterval)
-            {
-                refreshTimer = 0f;
-                adjuster.RefreshItems();
             }
             cooling = cooling ? !AllFoodCool() : AnyWarmFood();
             if (!cooling)
