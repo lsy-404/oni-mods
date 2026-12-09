@@ -50,6 +50,7 @@ namespace FlydoUpgrades
         private static void Postfix()
         {
             DroneDigAnims.Register();
+            DiggerPerks.Register();
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             if (FlydoContent.Bionic && options.EnablePowerStation)
                 Unlock(FlydoContent.RobotTech, PowerBankStationConfig.ID);

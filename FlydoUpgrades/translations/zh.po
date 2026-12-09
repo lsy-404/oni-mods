@@ -782,3 +782,79 @@ msgstr "低温材料上限（°C）"
 msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.COLD_ITEM.TOOLTIP"
 msgid ""
 msgstr "温度不高于此值的物品算作低温材料。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.DIGGER.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">挖掘飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.DIGGER.DESC"
+msgid ""
+msgstr "装有<link=\"TUNGSTEN\">钨</link>采矿激光的<link=\"FETCHDRONE\">飞寻机</link>。
+
+挖得快，能挖满级复制人能挖的所有材料。挖出的矿石直接进入它自己的矿仓，不会掉在地上，再由存储任务从矿仓取走，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+
+偏好挖掘。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_DIGGER.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">挖掘燃料飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.FUEL_DIGGER.DESC"
+msgid ""
+msgstr "装有<link=\"TUNGSTEN\">钨</link>采矿激光的<link=\"FETCHDRONE\">飞寻机</link>。
+
+挖得快，能挖满级复制人能挖的所有材料。挖出的矿石直接进入它自己的矿仓，不会掉在地上，再由存储任务从矿仓取走，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+
+偏好挖掘。
+
+烧液体燃料而不是移动电源，在<link=\"FlydoUpgradesRefuelStation\">燃料补给站</link>补给。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_DIGGER.NAME"
+msgid ""
+msgstr "<link=\"FETCHDRONE\">挖掘辐射粒子飞寻机</link>"
+
+msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_DIGGER.DESC"
+msgid ""
+msgstr "装有<link=\"TUNGSTEN\">钨</link>采矿激光的<link=\"FETCHDRONE\">飞寻机</link>。
+
+挖得快，能挖满级复制人能挖的所有材料。挖出的矿石直接进入它自己的矿仓，不会掉在地上，再由存储任务从矿仓取走，通常就是它自己去送。矿仓满了以后，矿石照常掉落。
+
+偏好挖掘。
+
+靠辐射粒子而不是移动电源运转，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.PREFERENCE.DIGGING"
+msgid ""
+msgstr "挖掘"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.CAT_DIGGER"
+msgid ""
+msgstr "挖掘升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_DIGGER.NAME"
+msgid ""
+msgstr "挖掘升级"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_TUNGSTEN.NAME"
+msgid ""
+msgstr "所需钨（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_TUNGSTEN.TOOLTIP"
+msgid ""
+msgstr "制作挖掘飞寻机时与一台飞寻机一起消耗的钨。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_SKILL.NAME"
+msgid ""
+msgstr "挖掘属性"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_SKILL.TOOLTIP"
+msgid ""
+msgstr "挖掘飞寻机的挖掘属性，越高挖得越快。"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_BIN.NAME"
+msgid ""
+msgstr "矿仓容量（kg）"
+
+msgctxt "STRINGS.FLYDOUPGRADES.OPTIONS.DIGGER_BIN.TOOLTIP"
+msgid ""
+msgstr "挖掘飞寻机矿仓能装的矿石量。设为 0 关闭矿仓。"

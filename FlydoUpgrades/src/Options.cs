@@ -20,6 +20,7 @@ namespace FlydoUpgrades
         private const string CatFast = Prefix + "CAT_FAST";
         private const string CatInsulated = Prefix + "CAT_INSULATED";
         private const string CatArmoured = Prefix + "CAT_ARMOURED";
+        private const string CatDigger = Prefix + "CAT_DIGGER";
         private const string CatPowerStation = Prefix + "CAT_POWER_STATION";
         private const string CatRefuelStation = Prefix + "CAT_REFUEL_STATION";
 
@@ -59,6 +60,10 @@ namespace FlydoUpgrades
         [RequireDLC("DLC4_ID")]
         [JsonProperty]
         public bool EnableArmoured { get; set; } = true;
+
+        [Option(Prefix + "ENABLE_DIGGER.NAME", Prefix + "ENABLE_RECIPE.TOOLTIP", CatGeneral)]
+        [JsonProperty]
+        public bool EnableDigger { get; set; } = true;
 
         [Option(Prefix + "ENABLE_POWER_STATION.NAME", Prefix + "ENABLE_STATION.TOOLTIP", CatGeneral)]
         [RequireDLC("DLC3_ID")]
@@ -269,6 +274,21 @@ namespace FlydoUpgrades
         [Limit(1, 120)]
         [JsonProperty]
         public float ArmouredKnockdownSeconds { get; set; } = 8f;
+
+        [Option(Prefix + "DIGGER_TUNGSTEN.NAME", Prefix + "DIGGER_TUNGSTEN.TOOLTIP", CatDigger)]
+        [Limit(1, 1000)]
+        [JsonProperty]
+        public float DiggerTungstenKg { get; set; } = 50f;
+
+        [Option(Prefix + "DIGGER_SKILL.NAME", Prefix + "DIGGER_SKILL.TOOLTIP", CatDigger)]
+        [Limit(1, 50)]
+        [JsonProperty]
+        public int DiggerDigging { get; set; } = 10;
+
+        [Option(Prefix + "DIGGER_BIN.NAME", Prefix + "DIGGER_BIN.TOOLTIP", CatDigger, Format = "F0")]
+        [Limit(0, 5000)]
+        [JsonProperty]
+        public float DiggerBinKg { get; set; } = 400f;
 
         [Option(Prefix + "STATION_THRESHOLD.NAME", Prefix + "STATION_THRESHOLD.TOOLTIP", CatPowerStation)]
         [RequireDLC("DLC3_ID")]

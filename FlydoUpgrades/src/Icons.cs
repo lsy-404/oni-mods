@@ -109,6 +109,9 @@ namespace FlydoUpgrades
         // Entity and building prefabs share one anim file between variants, so the tint is applied to the returned icon.
         private static void Postfix(object item, ref Tuple<Sprite, Color> __result)
         {
+            Sprite own = StationArt.Icon(item is GameObject building ? building.PrefabID().Name : (item as BuildingDef)?.PrefabID);
+            if (own != null && __result != null)
+                __result = new Tuple<Sprite, Color>(own, __result.second);
             if (item is GameObject go && __result?.first != null && Tints.TryGet(go.PrefabID(), out Color32 tint))
                 __result = new Tuple<Sprite, Color>(Tints.Tinted(__result.first, tint), __result.second);
         }
@@ -119,6 +122,7 @@ namespace FlydoUpgrades
     {
         private static void Postfix(BuildingDef __instance, ref Sprite __result)
         {
+            __result = StationArt.Icon(__instance.PrefabID) ?? __result;
             if (__result != null && Tints.TryGet(__instance.PrefabID, out Color32 tint))
                 __result = Tints.Tinted(__result, tint);
         }

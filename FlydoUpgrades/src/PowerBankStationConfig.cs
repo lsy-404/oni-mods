@@ -60,12 +60,14 @@ namespace FlydoUpgrades
         {
             base.DoPostConfigurePreview(def, go);
             Tints.Set(go, Tint);
+            StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
             Tints.Set(go, Tint);
+            StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureComplete(GameObject go)
@@ -74,6 +76,7 @@ namespace FlydoUpgrades
             go.AddOrGet<SolidConduitConsumer>().capacityTag = GameTags.ChargedPortableBattery;
             go.AddOrGet<SolidConduitDispenser>();
             go.AddOrGet<PowerBankStation>();
+            StationArt.AddTo(go, ID);
         }
 
         private static void ConfigureStorage(Storage storage, Tag id, float capacity)

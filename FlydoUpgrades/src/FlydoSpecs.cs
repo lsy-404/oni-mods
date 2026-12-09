@@ -19,6 +19,7 @@ namespace FlydoUpgrades
         SmallJob,
         Liquid,
         Danger,
+        Digging,
     }
 
     internal static class Dlc
@@ -59,6 +60,7 @@ namespace FlydoUpgrades
         public bool Submersible;
         public bool Armoured;
         public bool Insulated;
+        public bool Digger;
         public string[] RequiredDlc = Dlc.None;
         public bool Enabled;
         public Tag Material;
@@ -110,6 +112,13 @@ namespace FlydoUpgrades
                     Armoured = true, RequiredDlc = new[] { Dlc.Prehistoric }, Enabled = o.EnableArmoured,
                     Material = SimHashes.Iridium.CreateTag(), MaterialKg = o.ArmouredIridiumKg,
                     Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig1,
+                },
+                new FlydoUpgrade
+                {
+                    Key = "DIGGER", IdSuffix = "Digger", Tint = new Color32(70, 110, 255, 255), Preference = FlydoPreferenceKind.Digging,
+                    Digger = true, Enabled = o.EnableDigger,
+                    Material = SimHashes.Tungsten.CreateTag(), MaterialKg = o.DiggerTungstenKg,
+                    Microchips = 1, Booster = BionicUpgradeComponentConfig.Booster_Dig2,
                 },
             };
         }

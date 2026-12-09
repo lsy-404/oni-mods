@@ -108,13 +108,13 @@ namespace FlydoUpgrades
         }
     }
 
-    // FetchDrone switches every errand group off when it spawns; armoured Flydos take digging back.
+    // FetchDrone switches every errand group off when it spawns; armoured and digging Flydos take digging back.
     [HarmonyPatch(typeof(FetchDrone), "OnSpawn")]
     internal static class FetchDrone_OnSpawn
     {
         private static void Postfix(FetchDrone __instance)
         {
-            if (__instance.TryGetComponent(out KPrefabID id) && id.HasTag(FlydoTags.Armoured))
+            if (__instance.TryGetComponent(out KPrefabID id) && (id.HasTag(FlydoTags.Armoured) || id.HasTag(FlydoTags.Digger)))
                 __instance.GetComponent<ChoreConsumer>().SetPermittedByUser(Db.Get().ChoreGroups.Dig, is_allowed: true);
         }
     }

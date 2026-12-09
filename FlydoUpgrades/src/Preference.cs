@@ -32,7 +32,7 @@ namespace FlydoUpgrades
         {
             if (kind == FlydoPreferenceKind.None)
                 return false;
-            if (kind == FlydoPreferenceKind.Danger && context.chore.choreType == Db.Get().ChoreTypes.Dig)
+            if ((kind == FlydoPreferenceKind.Danger || kind == FlydoPreferenceKind.Digging) && context.chore.choreType == Db.Get().ChoreTypes.Dig)
                 return true;
             if (!(context.chore is FetchChore fetch) || !(context.data is Pickupable pickup))
                 return false;
@@ -66,7 +66,7 @@ namespace FlydoUpgrades
     public sealed class FlydoErrandSetting : KMonoBehaviour
     {
         private const int UseUpgrade = -1;
-        private const int Last = (int)FlydoPreferenceKind.Danger;
+        private const int Last = (int)FlydoPreferenceKind.Digging;
 
         [Serialize]
         private int choice = UseUpgrade;

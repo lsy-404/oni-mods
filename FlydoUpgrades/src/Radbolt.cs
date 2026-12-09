@@ -50,17 +50,20 @@ namespace FlydoUpgrades
         {
             base.DoPostConfigurePreview(def, go);
             Tints.Set(go, Tint);
+            StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             base.DoPostConfigureUnderConstruction(go);
             Tints.Set(go, Tint);
+            StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureComplete(GameObject go)
         {
             go.AddOrGet<RadboltStation>();
+            StationArt.AddTo(go, ID);
             // Keeps storing radbolts while the logic input has charging switched off.
             go.AddOrGet<HighEnergyParticlePort>().requireOperational = false;
         }
@@ -107,6 +110,7 @@ namespace FlydoUpgrades
             anim.TintColour = RadboltStationConfig.Tint;
             meter = new MeterController(anim, "meter_target", "meter", Meter.Offset.Infront, Grid.SceneLayer.NoLayer);
             meter.meterController.TintColour = RadboltStationConfig.Tint;
+            StationArt.ApplyTo(meter.meterController, RadboltStationConfig.ID);
             UpdateVisuals();
             All.Add(this);
         }

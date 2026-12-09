@@ -336,3 +336,7 @@ Prompts:
 6. Apply at runtime: in each station add `controller = anim.SetupSymbolOverriding(); controller.AddBuildOverride(Assets.GetAnim("flydoupgrades_<x>_kanim").GetData(), 0)`; repeat for `meter.meterController` after the `MeterController` is created. Keep `TintColour` as is.
 7. Derive `place` and `ui`: composite the final building from our parts at the `on` pose, generate the white outline for the `place` symbol (size and pivot as in the inventory) and a 3/4-size icon for `ui`. `place` is overridden on the preview/under-construction prefabs with the same `AddBuildOverride`; the icon is returned from the existing `Def.GetUISprite` / `BuildingDef.GetUISprite` patch.
 8. Verify in game: each station idle, lit, with fuel/banks/radbolts at several levels; placement ghost; construction; tint variants; saved and reloaded game.
+
+## 7. Current art
+
+The sheets in `stations/raw/` were generated with ChatGPT from prompts based on sections 3 to 5, one sheet per building on a flat #FF00FF background. `make-station-parts.py` cuts and keys them into `stations/<building>/`; `place_f0.png` and `ui_f0.png` were derived from a render of the vanilla `on` pose with these parts swapped in (step 7). `make-station-kanim.py` packs `anim/assets/flydoupgrades_<building>`, and `src/StationArt.cs` applies the builds to the stations, their meters, previews and icons.

@@ -82,6 +82,7 @@ namespace FlydoUpgrades
             base.DoPostConfigurePreview(def, go);
             AttachPorts(go);
             Tints.Set(go, Tint);
+            StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
@@ -89,12 +90,14 @@ namespace FlydoUpgrades
             base.DoPostConfigureUnderConstruction(go);
             AttachPorts(go);
             Tints.Set(go, Tint);
+            StationArt.AddTo(go, ID);
         }
 
         public override void DoPostConfigureComplete(GameObject go)
         {
             RailPorts.MakeOptional(go);
             go.AddOrGet<RefuelStation>();
+            StationArt.AddTo(go, ID);
             go.GetComponent<KPrefabID>().AddTag(GameTags.OverlayBehindConduits);
         }
     }
@@ -167,6 +170,7 @@ namespace FlydoUpgrades
             anim.TintColour = RefuelStationConfig.Tint;
             meter = new MeterController(anim, "U2H_meter_target", "meter", Meter.Offset.Behind, Grid.SceneLayer.NoLayer, new Vector3(-0.4f, 0.5f, -0.1f), "U2H_meter_target", "U2H_meter_tank", "U2H_meter_waterbody", "U2H_meter_level");
             meter.meterController.TintColour = RefuelStationConfig.Tint;
+            StationArt.ApplyTo(meter.meterController, RefuelStationConfig.ID);
             Subscribe((int)GameHashes.OnStorageChange, data => UpdateVisuals());
             Subscribe((int)GameHashes.OperationalChanged, data => UpdateVisuals());
             UpdateVisuals();

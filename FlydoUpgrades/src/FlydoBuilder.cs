@@ -14,6 +14,7 @@ namespace FlydoUpgrades
         public static readonly Tag RadboltPowered = new Tag("FlydoUpgradesRadboltPowered");
         public static readonly Tag Upgraded = new Tag("FlydoUpgradesUpgraded");
         public static readonly Tag Armoured = new Tag("FlydoUpgradesArmoured");
+        public static readonly Tag Digger = new Tag("FlydoUpgradesDigger");
         public static readonly Tag KnockedDown = new Tag("FlydoUpgradesKnockedDown");
 
         private static bool registered;
@@ -92,6 +93,9 @@ namespace FlydoUpgrades
             tags.Add(upgrade == null ? spec.BaseTag : FlydoTags.Upgraded);
             if (upgrade != null && upgrade.Armoured)
                 tags.Add(FlydoTags.Armoured);
+            bool digger = upgrade != null && upgrade.Digger;
+            if (digger)
+                tags.Add(FlydoTags.Digger);
 
             GameObject go = EntityTemplates.CreateBasicEntity(spec.Id, name, spec.Description, 200f, unitMass: true, FlydoContent.Anim, "idle_loop", Grid.SceneLayer.Move, SimHashes.Creature, tags);
             KBatchedAnimController anim = go.GetComponent<KBatchedAnimController>();
@@ -107,7 +111,7 @@ namespace FlydoUpgrades
             modifiers.initialAttributes.Add(Db.Get().Attributes.CarryAmount.Id);
             if (battery)
                 modifiers.initialAmounts.Add(Db.Get().Amounts.InternalElectroBank.Id);
-            if (upgrade != null && upgrade.Armoured)
+            if (upgrade != null && (upgrade.Armoured || digger))
                 modifiers.initialAttributes.Add(Db.Get().Attributes.Digging.Id);
             string traitId = spec.Id + "BaseTrait";
             go.AddOrGet<Traits>();
@@ -119,8 +123,8 @@ namespace FlydoUpgrades
                 trait.Add(new AttributeModifier(Db.Get().Amounts.InternalElectroBank.maxAttribute.Id, 120000f, name));
                 trait.Add(new AttributeModifier(Db.Get().Amounts.InternalElectroBank.deltaAttribute.Id, -50f, name));
             }
-            if (upgrade != null && upgrade.Armoured)
-                trait.Add(new AttributeModifier(Db.Get().Attributes.Digging.Id, DiggingSkill, name));
+            if (upgrade != null && (upgrade.Armoured || digger))
+                trait.Add(new AttributeModifier(Db.Get().Attributes.Digging.Id, digger ? FlydoUpgradesOptions.Instance.DiggerDigging : DiggingSkill, name));
             trait.Add(new AttributeModifier(Db.Get().Amounts.HitPoints.maxAttribute.Id, TUNING.ROBOTS.FETCHDRONE.HIT_POINTS, name));
             modifiers.initialTraits.Add(traitId);
 
@@ -168,6 +172,8 @@ namespace FlydoUpgrades
                     AddBatterySystem(go);
                     break;
             }
+            if (digger)
+                DiggerBin.AddTo(go);
 
             go.AddOrGetDef<RobotAi.Def>().DeleteOnDead = true;
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;

@@ -74,6 +74,7 @@ namespace FlydoUpgrades
             Upgrade("FAST", "High-Speed", "A " + flydo + " with a lightweight aluminum frame and boosted rotors.\n\nFlies much faster, but carries less per trip.\n\nPrefers small jobs.", fuelNote, radboltNote);
             Upgrade("INSULATED", "Insulated", "A " + flydo + " wrapped in " + Link("Reed Fiber", "BASICFABRIC") + " insulation.\n\nWhat it carries is insulated, and the Flydo itself barely exchanges heat with its surroundings, so it neither warms nor cools them. Does not drown or take damage while submerged in " + liquid + ", but is no faster there.\n\nPrefers very hot and very cold items.", fuelNote, radboltNote);
             Upgrade("ARMOURED", "Armoured", "A " + flydo + " plated with " + Link("Iridium", "IRIDIUM") + ".\n\nMeteor impacts only knock it down for a few seconds instead of damaging it, and it can dig tiles that need no digging skill.\n\nPrefers digging and errands under an open sky.", fuelNote, radboltNote);
+            Upgrade("DIGGER", "Digging", "A " + flydo + " fitted with a " + Link("Tungsten", "TUNGSTEN") + " mining laser.\n\nDigs fast and can dig every material a fully trained Duplicant can. Dug ore goes straight into its own bin instead of onto the floor, and storage errands collect it from there, usually the Flydo itself. Once the bin is full, ore drops as usual.\n\nPrefers digging.", fuelNote, radboltNote);
 
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.NAME", "Low Fuel");
             Add("STRINGS.FLYDOUPGRADES.FUEL.LOW.TOOLTIP", "This Flydo's fuel tank is running low");
@@ -167,6 +168,7 @@ namespace FlydoUpgrades
             Add(prefix + "SMALLJOB", "Small jobs");
             Add(prefix + "LIQUID", "Liquid areas");
             Add(prefix + "DANGER", "Digging & open sky");
+            Add(prefix + "DIGGING", "Digging");
             Add(prefix + "BUTTON", "Prefers: {0}");
             Add(prefix + "TOOLTIP", "The errands this Flydo rates as a little cheaper, so it takes them first among errands of equal priority.\n\nCurrently: {0}. The default follows the upgrade ({1}).\n\nClick to change. Digging only helps a Flydo that can dig.");
         }
@@ -182,6 +184,7 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_FAST", "High-Speed Upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_INSULATED", "Insulated Upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_ARMOURED", "Armoured Upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_DIGGER", "Digging Upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_POWER_STATION", "Power Bank Loading Station");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_REFUEL_STATION", "Refuelling Station");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.CAT_RADBOLT", "Radbolt Flydo");
@@ -203,6 +206,7 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_FAST.NAME", "High-Speed upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_INSULATED.NAME", "Insulated upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_ARMOURED.NAME", "Armoured upgrade");
+            Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_DIGGER.NAME", "Digging upgrade");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_POWER_STATION.NAME", "Power Bank Loading Station");
             Add("STRINGS.FLYDOUPGRADES.OPTIONS.ENABLE_REFUEL_STATION.NAME", "Refuelling Station");
 
@@ -240,6 +244,9 @@ namespace FlydoUpgrades
             Option("INSULATED_FIBER", "Reed Fiber needed (kg)", "Reed Fiber consumed along with a Flydo to make an Insulated Flydo.");
             Option("ARMOURED_IRIDIUM", "Iridium needed (kg)", "Iridium consumed along with a Flydo to make an Armoured Flydo.");
             Option("ARMOURED_KNOCKDOWN", "Knock-down time (s)", "How long an Armoured Flydo stays down after a meteor hits it.");
+            Option("DIGGER_TUNGSTEN", "Tungsten needed (kg)", "Tungsten consumed along with a Flydo to make a Digging Flydo.");
+            Option("DIGGER_SKILL", "Digging attribute", "The Digging attribute of a Digging Flydo. Higher digs faster.");
+            Option("DIGGER_BIN", "Ore bin capacity (kg)", "How much dug ore a Digging Flydo holds in its bin. 0 turns the bin off.");
             Option("STATION_THRESHOLD", "Low battery threshold (%)", "A battery Flydo looks for a loading station once its power bank drops below this charge.");
             Option("STATION_CAPACITY", "Power banks per storage", "Number of power banks the station holds, both charged banks waiting and empty banks given up.");
             Option("REFUEL_CAPACITY", "Fuel storage (kg)", "Fuel the Refuelling Station holds.");
