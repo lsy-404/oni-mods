@@ -11,10 +11,6 @@ namespace RanchPlus
         [JsonProperty]
         public bool IncubatorLullaby { get; set; } = true;
 
-        [Option(Prefix + "INCUBATOR_STASIS.NAME", Prefix + "INCUBATOR_STASIS.TOOLTIP", CatIncubator)]
-        [JsonProperty]
-        public bool IncubatorStasis { get; set; } = true;
-
         [Option(Prefix + "INCUBATOR_HIDE_EGGS.NAME", Prefix + "INCUBATOR_HIDE_EGGS.TOOLTIP", CatIncubator)]
         [JsonProperty]
         public bool IncubatorHideEggs { get; set; } = true;

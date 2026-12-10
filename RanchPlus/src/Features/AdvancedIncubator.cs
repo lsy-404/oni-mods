@@ -13,9 +13,6 @@ namespace RanchPlus
         private static readonly HashedString[] UnpoweredAnims = { "no_power_loop", "off" };
         private static readonly HashedString[] OffAnims = { "off", "on" };
 
-        // Cancels the viability loss of the vanilla "incubation suppressed" effect (-1/60 per second).
-        private const float SuppressedViabilityDelta = 1f / 60f;
-
         [Serialize] private bool spaceMode;
         [Serialize] private int eggLimit;
 
@@ -41,7 +38,6 @@ namespace RanchPlus
 
         private static StatusItem eggStatus;
         private static StatusItem noFilterStatus;
-        private static Effect stasisEffect;
 
         private static RanchPlusOptions Opt => RanchPlusOptions.Instance;
 
@@ -141,7 +137,7 @@ namespace RanchPlus
                     eggs.Add(item);
         }
 
-        // The first eggs up to the slot limit incubate; the rest wait in stasis, losing no viability.
+        // The first eggs up to the slot limit incubate; the rest develop at the normal rate, as if lying loose.
         private void AssignSlots()
         {
             scratch.Clear();
@@ -161,8 +157,6 @@ namespace RanchPlus
                     break;
                 SetIncubating(next, true);
             }
-            foreach (GameObject egg in eggs)
-                SetStasis(egg, !active.Contains(egg));
         }
 
         // Promotes the most advanced waiting egg, or demotes the least advanced incubating one.
@@ -192,18 +186,6 @@ namespace RanchPlus
             else
                 active.Remove(egg);
             egg.GetSMI<IncubationMonitor.Instance>()?.OnOperationalChanged();
-        }
-
-        private static void SetStasis(GameObject egg, bool on)
-        {
-            if (egg == null || !egg.TryGetComponent(out Effects effects))
-                return;
-            on &= RanchPlusOptions.Instance.IncubatorStasis;
-            bool has = effects.HasEffect(stasisEffect.Id);
-            if (on && !has)
-                effects.Add(stasisEffect, false);
-            else if (!on && has)
-                effects.Remove(stasisEffect);
         }
 
         // Submerged buildings gather from their pond, otherwise from their room.
@@ -247,10 +229,7 @@ namespace RanchPlus
         private void OnStorageChange(object data)
         {
             if (data is GameObject item && item.HasTag(GameTags.Egg) && !storage.items.Contains(item))
-            {
                 active.Remove(item);
-                SetStasis(item, false);
-            }
             CavityInfo cavity = Game.Instance.roomProber.GetCavityForCell(Grid.PosToCell(this));
             if (cavity != null)
                 cavity.occupancy.dirty = true;
@@ -292,9 +271,6 @@ namespace RanchPlus
 
         public static void CreateStatusItems()
         {
-            stasisEffect = new Effect("RanchPlusEggStasis", ModStrings.Get("STRINGS.RANCHPLUS.INCUBATOR.STASIS"), ModStrings.Get("STRINGS.RANCHPLUS.INCUBATOR.STASIS_TOOLTIP"), 0f, true, false, false);
-            stasisEffect.Add(new AttributeModifier(Db.Get().Amounts.Viability.deltaAttribute.Id, SuppressedViabilityDelta, ModStrings.Get("STRINGS.RANCHPLUS.INCUBATOR.STASIS")));
-
             eggStatus = new StatusItem("RanchPlusIncubatorEggs", ModStrings.Get("STRINGS.RANCHPLUS.INCUBATOR.STATUS"), ModStrings.Get("STRINGS.RANCHPLUS.INCUBATOR.STATUS_TOOLTIP"), "", StatusItem.IconType.Info, NotificationType.Neutral, false, OverlayModes.None.ID);
             eggStatus.resolveStringCallback = (str, data) =>
             {

@@ -18,7 +18,7 @@ namespace RanchPlus
         }
     }
 
-    // Eggs in an incubating slot count as being in an incubator; the others are suppressed and kept in stasis.
+    // Eggs in an incubating slot count as being in an incubator; the others are not suppressed and develop at the normal rate.
     [HarmonyPatch(typeof(IncubationMonitor.Instance), "UpdateIncubationState")]
     internal static class IncubationMonitor_UpdateIncubationState
     {
@@ -32,7 +32,7 @@ namespace RanchPlus
             bool incubating = incubator.IsIncubating(__instance.gameObject);
             IncubationMonitor sm = __instance.sm;
             sm.inIncubator.Set(incubating, __instance);
-            sm.isSuppressed.Set(!incubating, __instance);
+            sm.isSuppressed.Set(false, __instance);
             sm.incubatorIsActive.Set(incubating && holder.TryGetComponent(out Operational operational) && operational.IsOperational, __instance);
             return false;
         }

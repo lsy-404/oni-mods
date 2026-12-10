@@ -15,7 +15,7 @@ Works with the base game and every DLC combination. Available in English and Sim
 [*][b]Elastic Space Instrument[/b]: when a room only misses its size requirement, adjusts the counted size to the nearest valid value.
 [*][b]Auto Grooming / Shearing / Milking Stations[/b] (and aquatic versions): groom, shear and milk critters automatically. Space Mode handles up to 16 critters anywhere in the Stable or pond.
 [*][b]Advanced Critter Feeder / Fish Feeder[/b]: rail input, sealed food that never spoils, refrigerated when powered.
-[*][b]Advanced Incubator[/b]: 1000 kg egg storage, several eggs incubating at once with a permanent lullaby; waiting eggs keep their viability and are hidden from critter space and egg guarding.
+[*][b]Advanced Incubator[/b]: 1000 kg egg storage, several eggs incubating at once with a permanent lullaby; waiting eggs keep incubating at the normal rate instead of stopping as in plain storage, and all stored eggs are hidden from critter space and egg guarding.
 [*][b]Auto Fertilizer[/b]: makes Micronutrient Fertilizer from Fertilizer and tends plants in range through walls. A Crop Tending Duplicant can operate it to add an operator bonus, timed like an Engie's Tune-Up.
 [*][b]Auto Harvester[/b]: harvests marked plants in range through walls and keeps produce sealed and chilled.
 [*][b]Vital Signs Sustainer[/b]: within 10 tiles, plants, critters and Duplicants take no lethal temperature damage, recover 25 HP per cycle and slowly return to a comfortable temperature.

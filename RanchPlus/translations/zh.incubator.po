@@ -9,7 +9,7 @@ msgstr "一整窝蛋，不用唱一句摇篮曲也能保持温暖。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDINCUBATOR.EFFECT"
 msgid ""
-msgstr "同时温育多枚<link=\"CREATURES\">小动物</link>蛋直至孵化，并始终具有摇篮曲效果。\n\n等待空位的蛋会被保存，活性不会下降。孵化器内的蛋不计入<link=\"CREATURES\">小动物</link>空间，也不会被成年个体守护。\n\n可由复制人运送或通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收蛋。空间模式下会从本房间收取蛋，浸入水中时则从本水域收取。"
+msgstr "同时温育多枚<link=\"CREATURES\">小动物</link>蛋直至孵化，并始终具有摇篮曲效果。\n\n等待空位的蛋照常以标准速率孵化，就像放在地上一样。孵化器内的蛋不计入<link=\"CREATURES\">小动物</link>空间，也不会被成年个体守护。\n\n可由复制人运送或通过<link=\"SOLIDCONDUIT\">运输轨道</link>接收蛋。空间模式下会从本房间收取蛋，浸入水中时则从本水域收取。"
 
 msgctxt "STRINGS.BUILDINGS.PREFABS.RANCHPLUSADVANCEDINCUBATOR.NAME"
 msgid ""
@@ -37,19 +37,11 @@ msgstr "同时孵化数量"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SLIDER_TOOLTIP"
 msgid ""
-msgstr "最多同时孵化<b>{0}</b>枚蛋\n\n其余储存的蛋会等待，活性不会下降"
+msgstr "最多同时孵化<b>{0}</b>枚蛋\n\n其余储存的蛋照常以标准速率孵化，就像放在地上一样"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.SPACEMODE_TOOLTIP"
 msgid ""
 msgstr "从本房间（浸入水中时为本水域）收取符合筛选的蛋，直到储存装满\n\n总电力消耗会增加"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS"
-msgid ""
-msgstr "孵化器保存"
-
-msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STASIS_TOOLTIP"
-msgid ""
-msgstr "这枚蛋正在等待空出的孵化位\n\n它的活性不会下降"
 
 msgctxt "STRINGS.RANCHPLUS.INCUBATOR.STATUS"
 msgid ""
@@ -106,14 +98,6 @@ msgstr "永久摇篮曲"
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_LULLABY.TOOLTIP"
 msgid ""
 msgstr "孵化中的蛋始终带有摇篮曲效果，如同复制人为它们唱过歌。"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STASIS.NAME"
-msgid ""
-msgstr "等待中的蛋不掉活性"
-
-msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_STASIS.TOOLTIP"
-msgid ""
-msgstr "等待空闲孵化位的蛋不会损失活性。"
 
 msgctxt "STRINGS.RANCHPLUS.OPTIONS.INCUBATOR_HIDE_EGGS.NAME"
 msgid ""
