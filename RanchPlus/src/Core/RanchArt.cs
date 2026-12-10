@@ -92,4 +92,35 @@ namespace RanchPlus
     {
         private static void Postfix(BuildingDef __instance, ref Sprite __result) => __result = RanchArt.Icon(__instance.PrefabID) ?? __result;
     }
+
+    // A mod that replaces a borrowed anim can add foreground-layer symbols, which would draw its art over the parts.
+    [HarmonyPatch(typeof(KAnimLayering), nameof(KAnimLayering.HideSymbols))]
+    internal static class KAnimLayering_HideSymbols
+    {
+        private static readonly AccessTools.FieldRef<KAnimLayering, KAnimControllerBase> Controller =
+            AccessTools.FieldRefAccess<KAnimLayering, KAnimControllerBase>("controller");
+        private static readonly AccessTools.FieldRef<KAnimLayering, Dictionary<KAnim.SymbolFlags, KAnimControllerBase>> Layers =
+            AccessTools.FieldRefAccess<KAnimLayering, Dictionary<KAnim.SymbolFlags, KAnimControllerBase>>("layerControllers");
+
+        private static void Postfix(KAnimLayering __instance)
+        {
+            Dictionary<KAnim.SymbolFlags, KAnimControllerBase> layers = Layers(__instance);
+            KAnimControllerBase controller = Controller(__instance);
+            if (layers == null || controller == null || !controller.TryGetComponent(out RanchArt _))
+                return;
+            foreach (KAnimControllerBase layer in layers.Values)
+            {
+                if (layer == null || layer.AnimFiles == null)
+                    continue;
+                foreach (KAnimFile file in layer.AnimFiles)
+                {
+                    KAnim.Build build = file?.GetData().build;
+                    if (build == null)
+                        continue;
+                    foreach (KAnim.Build.Symbol symbol in build.symbols)
+                        layer.SetSymbolVisiblity(symbol.hash, false);
+                }
+            }
+        }
+    }
 }
