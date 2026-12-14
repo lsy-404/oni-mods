@@ -75,6 +75,7 @@ namespace FlydoUpgrades
             FlydoTags.Register();
             __result.GetComponent<KPrefabID>().AddTag(FlydoTags.BatteryBase);
             __result.AddOrGet<FlydoErrandSetting>();
+            __result.AddOrGetDef<FlydoUpgradeMonitor.Def>();
         }
     }
 

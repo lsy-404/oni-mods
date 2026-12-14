@@ -259,6 +259,8 @@ namespace FlydoUpgrades
             SymbolOverrideControllerUtil.AddToPrefab(go);
             go.AddOrGet<CopyBuildingSettings>();
             go.AddOrGet<FlydoErrandSetting>();
+            if (upgrade == null)
+                go.AddOrGetDef<FlydoUpgradeMonitor.Def>();
             return go;
         }
 
