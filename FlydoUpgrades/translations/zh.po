@@ -235,9 +235,9 @@ msgstr "<link=\"FETCHDRONE\">隔热燃料飞寻机</link>"
 
 msgctxt "STRINGS.FLYDOUPGRADES.FUEL_WATERPROOF.DESC"
 msgid ""
-msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "专用于水下作业的<link=\"FETCHDRONE\">飞寻机</link>：机身用橡胶完全密封，并加装了额外的水中推进器。
 
-不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。
+不会溺水，在<link=\"ELEMENTSLIQUID\">液体</link>中速度为 2 倍。
 
 偏好起点或终点在<link=\"ELEMENTSLIQUID\">液体</link>中的任务。
 
@@ -719,9 +719,9 @@ msgstr "这台飞寻机的辐射粒子不足，正飞往辐射粒子充能站"
 
 msgctxt "STRINGS.FLYDOUPGRADES.RADBOLT_WATERPROOF.DESC"
 msgid ""
-msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "专用于水下作业的<link=\"FETCHDRONE\">飞寻机</link>：机身用橡胶完全密封，并加装了额外的水中推进器。
 
-不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。
+不会溺水，在<link=\"ELEMENTSLIQUID\">液体</link>中速度为 2 倍。
 
 偏好起点或终点在<link=\"ELEMENTSLIQUID\">液体</link>中的任务。
 
@@ -769,9 +769,9 @@ msgstr "这台飞寻机正在从装载站换上充满电的移动电源"
 
 msgctxt "STRINGS.FLYDOUPGRADES.WATERPROOF.DESC"
 msgid ""
-msgstr "装有橡胶密封圈的<link=\"FETCHDRONE\">飞寻机</link>。
+msgstr "专用于水下作业的<link=\"FETCHDRONE\">飞寻机</link>：机身用橡胶完全密封，并加装了额外的水中推进器。
 
-不会溺水，并且在<link=\"ELEMENTSLIQUID\">液体</link>中飞得更快。
+不会溺水，在<link=\"ELEMENTSLIQUID\">液体</link>中速度为 2 倍。
 
 偏好起点或终点在<link=\"ELEMENTSLIQUID\">液体</link>中的任务。"
 

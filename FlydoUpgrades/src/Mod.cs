@@ -209,6 +209,7 @@ namespace FlydoUpgrades
             if (FlydoEntities.Building || species != GameTags.Robots.Models.FetchDrone || !FlydoUpgradesOptions.Instance.EnablePowerStation)
                 return;
             prefab.AddOrGetDef<FlydoChargeMonitor.Def>();
+            prefab.AddOrGetDef<FlydoRescueMonitor.Def>().Kind = FlydoBase.Battery;
             chore_table.Add(new FlydoSeekStationStates.Def(), condition: true, Db.Get().ChoreTypes.Die.priority);
         }
     }

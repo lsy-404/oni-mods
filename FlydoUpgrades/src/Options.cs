@@ -225,7 +225,7 @@ namespace FlydoUpgrades
         [RequireDLC("DLC5_ID")]
         [Limit(0.25, 5)]
         [JsonProperty]
-        public float WaterproofLiquidSpeed { get; set; } = 1.5f;
+        public float WaterproofLiquidSpeed { get; set; } = 2f;
 
         [Option(Prefix + "HEAVY_STEEL.NAME", Prefix + "HEAVY_STEEL.TOOLTIP", CatHeavy)]
         [Limit(1, 1000)]

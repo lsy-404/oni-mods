@@ -27,7 +27,7 @@ Fuel and Radbolt Flydos fly and carry like a Flydo, are researched with Artifici
 Every upgrade takes one Flydo of the base you upgrade (so each base has all six) plus the materials below. An upgraded Flydo cannot be upgraded again.
 [table]
 [tr][th]Upgrade[/th][th]Effect (default preference)[/th][th]Crafting Station[/th][th]Soldering Station[/th][/tr]
-[tr][td]Waterproof (Aquatic)[/td][td]Does not drown; 1.5x speed in liquid. (Liquid areas)[/td][td]50 kg Rubber + Microchip[/td][td]25 kg Rubber + Swim Hack Booster[/td][/tr]
+[tr][td]Waterproof (Aquatic)[/td][td]Built for underwater work, fully sealed with extra water thrusters: does not drown, 2x speed in liquid. (Liquid areas)[/td][td]50 kg Rubber + Microchip[/td][td]25 kg Rubber + Swim Hack Booster[/td][/tr]
 [tr][td]Heavy-Load[/td][td]Carries 5x (2000 kg) at 0.75x speed. (Large hauls)[/td][td]100 kg Steel or alloy + Microchip[/td][td]50 kg Steel or alloy + Strength Booster[/td][/tr]
 [tr][td]High-Speed[/td][td]4x speed, carries half (200 kg). (Small jobs)[/td][td]50 kg Refined Metal + Microchip[/td][td]25 kg Refined Metal + Strength Booster[/td][/tr]
 [tr][td]Insulated[/td][td]Cargo insulated, barely exchanges heat itself, survives submerged. (Hot & cold)[/td][td]10 kg Reed Fiber + Microchip[/td][td]5 kg Reed Fiber + Suit Training Booster[/td][/tr]
