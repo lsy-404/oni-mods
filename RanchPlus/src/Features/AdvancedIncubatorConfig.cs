@@ -21,6 +21,7 @@ namespace RanchPlus
             def.SceneLayer = Grid.SceneLayer.Building;
             def.ForegroundLayer = Grid.SceneLayer.BuildingFront;
             def.DefaultAnimState = "off";
+            def.Floodable = false;
             def.PowerInputOffset = new CellOffset(0, 0);
             def.InputConduitType = ConduitType.Solid;
             def.UtilityInputOffset = new CellOffset(1, 1);

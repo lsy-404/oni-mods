@@ -5,6 +5,14 @@ Flydos drown, carry little, and run flat in the middle of a job until a Duplican
 
 Works with the base game and every DLC combination; each feature needs only what it actually uses (see the list below). Available in English and Simplified Chinese.
 
+[h2]Quick start[/h2]
+[list]
+[*]Research Artificial Friends first; every Flydo and upgrade recipe appears only after it. Radbolt Flydos also need Radbolt Containment.
+[*]Without the Bionic Booster Pack: build Fuel or Radbolt Flydos at the [b]Crafting Station[/b]. No Bionic DLC is needed.
+[*]With the Bionic Booster Pack: build them at the [b]Soldering Station[/b]; vanilla Flydos can be upgraded too.
+[*]Upgrading: pick an upgrade recipe at the same station. It consumes one Flydo of the matching base type, so you need one first.
+[/list]
+
 [h2]Flydos: stats and recipes[/h2]
 With the Bionic Booster Pack, Flydos are made at the Soldering Station and upgrades take half the material (adjustable) plus a Bionic booster. Without it they are made at the Crafting Station from the full amount, and upgrades take one Microchip. Base Flydos cost the same at both. Material classes let you pick in the recipe: Steel or hardened alloy (Steel, or the hardened alloys of Chemical Processing - Industrial Overhaul), any Refined Metal, any Plastic.
 [table]
