@@ -10,7 +10,7 @@ Works with the base game and every DLC combination; each feature needs only what
 [*]Research Artificial Friends first; every Flydo recipe and all six upgrades appear at the stations only after it. Radbolt Flydos and their upgrades are unlocked by Radbolt Containment instead. The research cards in the tech tree do not list these Flydos; the recipe description and the codex page name the research they need.
 [*]Without the Bionic Booster Pack: build Fuel or Radbolt Flydos at the [b]Crafting Station[/b]. No Bionic DLC is needed.
 [*]With the Bionic Booster Pack: build them at the [b]Soldering Station[/b]; vanilla Flydos can be upgraded too.
-[*]Upgrading: pick an upgrade recipe at the same station. It consumes one un-upgraded Flydo of the matching base type: once the order is queued, an idle Flydo of that type flies into the station by itself, drops what it carries, and comes out upgraded when the order is done. The power bank or fuel inside it is used up with it.
+[*]Upgrading: pick an upgrade recipe at the same station. It consumes one un-upgraded Flydo of the matching base type: once the order is queued, an idle Flydo of that type flies into the station by itself, drops what it carries, and comes out upgraded when the order is done. Its power banks, fuel, exhaust and radbolts, its remaining charge and its errand preference all pass to the upgraded Flydo.
 [/list]
 
 [h2]Flydos: stats and recipes[/h2]

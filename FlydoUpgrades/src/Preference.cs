@@ -74,6 +74,12 @@ namespace FlydoUpgrades
         [Serialize]
         private int choice = UseUpgrade;
 
+        internal int Choice
+        {
+            get => choice;
+            set => choice = value;
+        }
+
         [MyCmpReq]
         private KPrefabID prefabId;
 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using Klei.AI;
 using UnityEngine;
 
 namespace FlydoUpgrades
@@ -197,6 +198,76 @@ namespace FlydoUpgrades
         {
             if (forbiddenTags != null && FlydoUpgradeMonitor.IsBaseTag(tag) && __instance.TryGetComponent(out WorldContainer world))
                 __result += FlydoUpgradeMonitor.CountFree(tag, world.id);
+        }
+    }
+
+    // The upgraded Flydo keeps the power banks, fuel, exhaust, radbolts, charge and errand choice of the one it was made from.
+    [HarmonyPatch(typeof(ComplexFabricator), "SpawnOrderProduct")]
+    internal static class ComplexFabricator_SpawnOrderProduct
+    {
+        internal sealed class Carried
+        {
+            internal readonly List<KeyValuePair<Tag, GameObject>> Items = new List<KeyValuePair<Tag, GameObject>>();
+            internal float Particles;
+            internal float Charge = -1f;
+            internal int Choice = int.MinValue;
+        }
+
+        private static void Prefix(ComplexFabricator __instance, ComplexRecipe recipe, out Carried __state)
+        {
+            __state = null;
+            GameObject old = null;
+            foreach (ComplexRecipe.RecipeElement ingredient in recipe.ingredients)
+                if (FlydoUpgradeMonitor.IsBaseTag(ingredient.material))
+                    old = __instance.buildStorage.FindFirst(ingredient.material);
+            if (old == null)
+                return;
+            __state = new Carried();
+            foreach (Storage storage in old.GetComponents<Storage>())
+            {
+                if (storage.storageID != GameTags.ChargedPortableBattery && storage.storageID != FlydoEntities.FuelStorageId && storage.storageID != FlydoEntities.ExhaustStorageId)
+                    continue;
+                for (int i = storage.items.Count - 1; i >= 0; i--)
+                {
+                    GameObject item = storage.items[i];
+                    if (item == null)
+                        continue;
+                    storage.Transfer(item, __instance.buildStorage, block_events: true, hide_popups: true);
+                    __state.Items.Add(new KeyValuePair<Tag, GameObject>(storage.storageID, item));
+                }
+            }
+            if (old.TryGetComponent(out HighEnergyParticleStorage tank))
+                __state.Particles = tank.ConsumeAndGet(tank.Particles);
+            AmountInstance charge = Db.Get().Amounts.InternalElectroBank.Lookup(old);
+            if (charge != null)
+                __state.Charge = charge.value;
+            if (old.TryGetComponent(out FlydoErrandSetting setting))
+                __state.Choice = setting.Choice;
+        }
+
+        private static void Postfix(ComplexFabricator __instance, List<GameObject> __result, Carried __state)
+        {
+            if (__state == null || __result == null)
+                return;
+            GameObject flydo = __result.Find(go => go != null && FlydoSpec.Find(go.PrefabID()) != null);
+            if (flydo == null)
+                return;
+            Storage[] storages = flydo.GetComponents<Storage>();
+            foreach (KeyValuePair<Tag, GameObject> carried in __state.Items)
+            {
+                if (carried.Value == null)
+                    continue;
+                Storage target = System.Array.Find(storages, s => s.storageID == carried.Key);
+                if (target != null)
+                    __instance.buildStorage.Transfer(carried.Value, target, block_events: true, hide_popups: true);
+            }
+            if (__state.Particles > 0f && flydo.TryGetComponent(out HighEnergyParticleStorage tank))
+                tank.Store(__state.Particles);
+            AmountInstance charge = Db.Get().Amounts.InternalElectroBank.Lookup(flydo);
+            if (__state.Charge >= 0f && charge != null)
+                charge.SetValue(__state.Charge);
+            if (__state.Choice != int.MinValue && flydo.TryGetComponent(out FlydoErrandSetting setting))
+                setting.Choice = __state.Choice;
         }
     }
 
