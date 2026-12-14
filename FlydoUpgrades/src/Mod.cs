@@ -172,7 +172,7 @@ namespace FlydoUpgrades
             new ComplexRecipe(ComplexRecipeManager.MakeRecipeID(fabricator, ingredients, results), ingredients, results, requiredDlc, forbiddenDlc)
             {
                 time = TUNING.INDUSTRIAL.RECIPES.STANDARD_FABRICATION_TIME * UpgradeTime,
-                description = string.Format(STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.GENERIC_RECIPE_DESCRIPTION, from, spec.Name),
+                description = string.Format(STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.GENERIC_RECIPE_DESCRIPTION, from, spec.Name) + "\n\n" + FlydoContent.ResearchLine(spec.Base),
                 nameDisplay = ComplexRecipe.RecipeNameDisplay.Result,
                 fabricators = new List<Tag> { fabricator },
                 requiredTech = FlydoContent.TechFor(spec.Base),

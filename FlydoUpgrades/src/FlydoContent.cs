@@ -16,5 +16,8 @@ namespace FlydoUpgrades
         public static string FlyingLoop => GlobalAssets.GetSound("Flydo_flying_LP") ?? GlobalAssets.GetSound("ShineBug_wings_LP");
 
         public static string TechFor(FlydoBase flydoBase) => flydoBase == FlydoBase.Radbolt ? RadboltTech : RobotTech;
+
+        public static string ResearchLine(FlydoBase flydoBase) =>
+            string.Format(ModStrings.Get("STRINGS.FLYDOUPGRADES.CODEX.RESEARCH"), Strings.Get("STRINGS.RESEARCH.TECHS." + TechFor(flydoBase).ToUpperInvariant() + ".NAME").String);
     }
 }

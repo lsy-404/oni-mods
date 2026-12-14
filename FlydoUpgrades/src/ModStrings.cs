@@ -69,6 +69,7 @@ namespace FlydoUpgrades
             Add("STRINGS.FLYDOUPGRADES.CODEX.POWER_RADBOLT", "Stores up to {0} radbolts, using {1} per cycle");
             Add("STRINGS.FLYDOUPGRADES.CODEX.NO_HAULING", "Takes no delivery errands");
             Add("STRINGS.FLYDOUPGRADES.CODEX.RECIPE", "Recipe");
+            Add("STRINGS.FLYDOUPGRADES.CODEX.RESEARCH", "Unlocked by research: {0}");
 
             Add("STRINGS.FLYDOUPGRADES.CODEX.BATTERY.TITLE", "Battery Flydos");
             Add("STRINGS.FLYDOUPGRADES.CODEX.BATTERY.DESC", "The " + flydo + " runs on " + Link("Power Banks", "ELECTROBANK") + ". These are its upgraded versions.");

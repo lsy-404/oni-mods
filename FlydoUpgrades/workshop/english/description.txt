@@ -7,7 +7,7 @@ Works with the base game and every DLC combination; each feature needs only what
 
 [h2]Quick start[/h2]
 [list]
-[*]Research Artificial Friends first; every Flydo and upgrade recipe appears only after it. Radbolt Flydos also need Radbolt Containment.
+[*]Research Artificial Friends first; every Flydo recipe and all six upgrades appear at the stations only after it. Radbolt Flydos and their upgrades are unlocked by Radbolt Containment instead. The research cards in the tech tree do not list these Flydos; the recipe description and the codex page name the research they need.
 [*]Without the Bionic Booster Pack: build Fuel or Radbolt Flydos at the [b]Crafting Station[/b]. No Bionic DLC is needed.
 [*]With the Bionic Booster Pack: build them at the [b]Soldering Station[/b]; vanilla Flydos can be upgraded too.
 [*]Upgrading: pick an upgrade recipe at the same station. It consumes one Flydo of the matching base type, so you need one first.

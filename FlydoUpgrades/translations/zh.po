@@ -121,6 +121,10 @@ msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RECIPE"
 msgid ""
 msgstr "配方"
 
+msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RESEARCH"
+msgid ""
+msgstr "解锁研究：{0}"
+
 msgctxt "STRINGS.FLYDOUPGRADES.CODEX.RADBOLT.DESC"
 msgid ""
 msgstr "靠辐射粒子运转的飞寻机，在<link=\"FlydoUpgradesRadboltStation\">辐射粒子充能站</link>充能，包括基础型号和每种升级。"

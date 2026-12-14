@@ -75,6 +75,7 @@ namespace FlydoUpgrades
                     recipes.Add(new CodexRecipePanel(recipe, shouldUseFabricatorForTitle: true));
             if (recipes.Count > 0)
             {
+                recipes.Insert(0, new CodexText(FlydoContent.ResearchLine(spec.Base)));
                 recipes.Insert(0, new CodexText(Codex("RECIPE"), CodexTextStyle.Subtitle));
                 recipes.Insert(0, new CodexSpacer());
                 containers.Add(new ContentContainer(recipes, ContentContainer.ContentLayout.Vertical));
