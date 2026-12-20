@@ -30,4 +30,4 @@ dotnet build <Mod>/<Mod>.csproj -c Release
 
 ## 许可证
 
-[GPL-3.0 NC](LICENSE)。各模组打包进 dll 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+[GPL-3.0 under Responsible Source](LICENSE)。各模组打包进 dll 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

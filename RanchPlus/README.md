@@ -47,6 +47,6 @@
 
 ## 许可证
 
-[GPL-3.0 NC](../LICENSE)。打包进 `RanchPlus.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+[GPL-3.0 under Responsible Source](../LICENSE)。打包进 `RanchPlus.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 
 创意工坊：[Ranching Revolution](https://steamcommunity.com/sharedfiles/filedetails/?id=3853150019)。封面由 `art/compose-cover.py` 用 `art/cover-art.png` 合成。
