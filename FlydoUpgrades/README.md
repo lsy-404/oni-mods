@@ -127,4 +127,4 @@
 
 ## 许可证
 
-[GPLNC-1.0](../LICENSE)。打包进 `FlydoUpgrades.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+[GPL-3.0 NC](../LICENSE)。打包进 `FlydoUpgrades.dll` 的 PLib 使用 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
