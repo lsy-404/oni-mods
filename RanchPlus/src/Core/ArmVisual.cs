@@ -9,7 +9,7 @@ namespace RanchPlus
         private readonly GameObject armGo;
         private readonly KBatchedAnimController armAnim;
         private float rotation = 45f;
-        private bool spinning;
+        private bool working;
 
         public ArmVisual(KMonoBehaviour owner)
         {
@@ -18,6 +18,7 @@ namespace RanchPlus
             armGo = new GameObject(name);
             armGo.SetActive(false);
             armGo.transform.parent = body.transform;
+            armGo.AddComponent<LoopingSounds>();
             armGo.AddComponent<KPrefabID>().PrefabTag = new Tag(name);
             armAnim = armGo.AddComponent<KBatchedAnimController>();
             armAnim.AnimFiles = new[] { body.AnimFiles[0] };
@@ -36,21 +37,21 @@ namespace RanchPlus
 
         public void SetTint(Color32 tint) => armAnim.TintColour = tint;
 
-        // Points the arm at a world position; spins continuously while working on it.
-        public void Update(float dt, Vector3? target, bool working)
+        // Tiles draw over the arm, so it holds its angle on the target instead of sweeping behind them.
+        public void Update(float dt, Vector3? target)
         {
-            if (target.HasValue && !working)
+            bool aimed = false;
+            if (target.HasValue)
             {
                 Vector3 dir = target.Value - armGo.transform.GetPosition();
-                rotation = MathUtil.AngleSigned(Vector3.up, dir, Vector3.forward);
+                dir.z = 0f;
+                float goal = MathUtil.AngleSigned(Vector3.up, dir, Vector3.forward);
+                rotation = Mathf.MoveTowardsAngle(rotation, goal, DegreesPerSecond * dt);
+                aimed = Mathf.Abs(Mathf.DeltaAngle(rotation, goal)) < 0.1f;
             }
-            else if (working)
+            if (aimed != working)
             {
-                rotation = (rotation + DegreesPerSecond * dt) % 360f;
-            }
-            if (working != spinning)
-            {
-                spinning = working;
+                working = aimed;
                 armAnim.Play(working ? "arm_pickup" : "arm", KAnim.PlayMode.Loop);
             }
             Apply();

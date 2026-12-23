@@ -85,8 +85,7 @@ namespace RanchPlus
 
         public void RenderEveryTick(float dt)
         {
-            bool working = operational.IsOperational && target != null;
-            arm?.Update(dt, target != null ? target.transform.GetPosition() : (UnityEngine.Vector3?)null, working);
+            arm?.Update(dt, operational.IsOperational && target != null ? target.transform.GetPosition() : (Vector3?)null);
         }
 
         public void Sim1000ms(float dt)

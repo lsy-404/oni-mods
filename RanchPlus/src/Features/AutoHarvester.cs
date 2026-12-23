@@ -17,7 +17,6 @@ namespace RanchPlus
         private const float StartCoolingBuffer = 2f;
         private const float StopCoolingBuffer = 0.1f;
         private const float CoolingHeatKW = 0.375f;
-        private const float AimSeconds = 1f;
 
         [MyCmpReq] private Operational operational;
         [MyCmpReq] private EnergyConsumer energyConsumer;
@@ -93,8 +92,7 @@ namespace RanchPlus
 
         public void RenderEveryTick(float dt)
         {
-            bool hasTarget = target != null;
-            arm.Update(dt, hasTarget ? targetPoint : (Vector3?)null, hasTarget && progress >= AimSeconds);
+            arm.Update(dt, target != null ? targetPoint : (Vector3?)null);
             if (state == appliedState)
                 return;
             appliedState = state;
