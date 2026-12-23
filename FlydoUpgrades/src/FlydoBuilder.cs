@@ -7,31 +7,16 @@ namespace FlydoUpgrades
 {
     public static class FlydoTags
     {
-        public static readonly Tag BatteryBase = new Tag("FlydoUpgradesBatteryBase");
-        public static readonly Tag FuelBase = new Tag("FlydoUpgradesFuelBase");
-        public static readonly Tag RadboltBase = new Tag("FlydoUpgradesRadboltBase");
+        // Recipe ingredients must be prefab IDs; the game drops recipes whose ingredient has no prefab.
+        public static readonly Tag BatteryBase = new Tag(FetchDroneConfig.ID);
+        public static readonly Tag FuelBase = new Tag(FlydoSpec.FuelBaseId);
+        public static readonly Tag RadboltBase = new Tag(FlydoSpec.RadboltBaseId);
         public static readonly Tag FuelPowered = new Tag("FlydoUpgradesFuelPowered");
         public static readonly Tag RadboltPowered = new Tag("FlydoUpgradesRadboltPowered");
         public static readonly Tag Upgraded = new Tag("FlydoUpgradesUpgraded");
         public static readonly Tag Armoured = new Tag("FlydoUpgradesArmoured");
         public static readonly Tag Digger = new Tag("FlydoUpgradesDigger");
         public static readonly Tag KnockedDown = new Tag("FlydoUpgradesKnockedDown");
-
-        private static bool registered;
-
-        // Gives the base tags a display name for the recipe screens; call once strings are loaded.
-        internal static void Register()
-        {
-            if (registered)
-                return;
-            registered = true;
-            TagManager.Create(BatteryBase.Name, ModStrings.Get("STRINGS.FLYDOUPGRADES.BASE_BATTERY"));
-            TagManager.Create(FuelBase.Name, ModStrings.Get("STRINGS.FLYDOUPGRADES.BASE_FUEL"));
-            TagManager.Create(RadboltBase.Name, ModStrings.Get("STRINGS.FLYDOUPGRADES.BASE_RADBOLT"));
-            GameTags.DisplayAsUnits.Add(BatteryBase);
-            GameTags.DisplayAsUnits.Add(FuelBase);
-            GameTags.DisplayAsUnits.Add(RadboltBase);
-        }
     }
 
     // Builds every Flydo this mod adds, mirroring FetchDroneConfig.CreatePrefab.
@@ -54,7 +39,6 @@ namespace FlydoUpgrades
 
         public List<GameObject> CreatePrefabs()
         {
-            FlydoTags.Register();
             var prefabs = new List<GameObject>();
             Building = true;
             try
@@ -90,7 +74,8 @@ namespace FlydoUpgrades
                 tags.Add(FlydoTags.FuelPowered);
             if (spec.IsRadbolt)
                 tags.Add(FlydoTags.RadboltPowered);
-            tags.Add(upgrade == null ? spec.BaseTag : FlydoTags.Upgraded);
+            if (upgrade != null)
+                tags.Add(FlydoTags.Upgraded);
             if (upgrade != null && upgrade.Armoured)
                 tags.Add(FlydoTags.Armoured);
             bool digger = upgrade != null && upgrade.Digger;

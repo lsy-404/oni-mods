@@ -69,11 +69,8 @@ namespace FlydoUpgrades
     [HarmonyPatch(typeof(FetchDroneConfig), nameof(FetchDroneConfig.CreatePrefab))]
     internal static class FetchDroneConfig_CreatePrefab
     {
-        // The vanilla Flydo is the battery base, marked with its own tag for the upgrade recipes.
         private static void Postfix(GameObject __result)
         {
-            FlydoTags.Register();
-            __result.GetComponent<KPrefabID>().AddTag(FlydoTags.BatteryBase);
             __result.AddOrGet<FlydoErrandSetting>();
             __result.AddOrGetDef<FlydoUpgradeMonitor.Def>();
         }
@@ -102,10 +99,6 @@ namespace FlydoUpgrades
         public static void Register(string fabricator)
         {
             bool soldering = fabricator == AdvancedCraftingTableConfig.ID;
-            FlydoTags.Register();
-            RegisterIngredientSprite(FlydoTags.BatteryBase, FetchDroneConfig.ID);
-            RegisterIngredientSprite(FlydoTags.FuelBase, FlydoSpec.FuelBaseId);
-            RegisterIngredientSprite(FlydoTags.RadboltBase, FlydoSpec.RadboltBaseId);
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             float scale = soldering ? options.BionicMaterialPercent / 100f : 1f;
             int order = 3;
@@ -120,7 +113,8 @@ namespace FlydoUpgrades
                 {
                     if (!spec.Upgrade.Enabled)
                         continue;
-                    Add(ingredients, names, spec.BaseTag, 1f);
+                    ingredients.Add(Ingredient(spec.BaseTag, 1f));
+                    names.Add(FlydoVariants.BaseName(spec.Base));
                     Add(ingredients, names, spec.Upgrade.Material, Scaled(spec.Upgrade.MaterialKg, scale));
                 }
                 else if (spec.IsFuel && options.EnableFuelFlydo)
@@ -189,14 +183,6 @@ namespace FlydoUpgrades
             if (tag.Name.StartsWith("Booster_"))
                 return STRINGS.UI.StripLinkFormatting(Strings.Get("STRINGS.ITEMS.BIONIC_BOOSTERS." + tag.Name.ToUpperInvariant() + ".NAME"));
             return tag.ProperNameStripLink();
-        }
-
-        // The recipe screen looks sprites up by tag name; a base tag has no prefab of its own.
-        private static void RegisterIngredientSprite(Tag tag, Tag prefabTag)
-        {
-            GameObject prefab = Assets.TryGetPrefab(prefabTag);
-            if (prefab != null && Assets.GetSprite(tag.Name) == null)
-                Assets.Sprites[tag.Name] = Def.GetUISprite(prefab).first;
         }
     }
 

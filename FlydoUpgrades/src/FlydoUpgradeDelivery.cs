@@ -163,21 +163,6 @@ namespace FlydoUpgrades
                     count++;
             return count;
         }
-
-        internal static bool IsNeededBy(ComplexFabricator fabricator, GameObject item)
-        {
-            if (item == null || !item.TryGetComponent(out KPrefabID id))
-                return false;
-            foreach (ComplexRecipe recipe in fabricator.GetRecipes())
-            {
-                if (!fabricator.IsRecipeQueued(recipe))
-                    continue;
-                foreach (ComplexRecipe.RecipeElement ingredient in recipe.ingredients)
-                    if (IsBaseTag(ingredient.material) && id.HasTag(ingredient.material))
-                        return true;
-            }
-            return false;
-        }
     }
 
     [HarmonyPatch(typeof(WorldInventory), nameof(WorldInventory.GetTotalAmount))]
@@ -268,30 +253,6 @@ namespace FlydoUpgrades
                 charge.SetValue(__state.Charge);
             if (__state.Choice != int.MinValue && flydo.TryGetComponent(out FlydoErrandSetting setting))
                 setting.Choice = __state.Choice;
-        }
-    }
-
-    // The station drops stored items whose prefab is not an ingredient; a Flydo matches its recipe by tag instead.
-    [HarmonyPatch(typeof(ComplexFabricator), "DropExcessIngredients")]
-    internal static class ComplexFabricator_DropExcessIngredients
-    {
-        private static void Prefix(ComplexFabricator __instance, Storage storage, out List<GameObject> __state)
-        {
-            __state = null;
-            for (int i = storage.items.Count - 1; i >= 0; i--)
-            {
-                GameObject item = storage.items[i];
-                if (!FlydoUpgradeMonitor.IsNeededBy(__instance, item))
-                    continue;
-                (__state = __state ?? new List<GameObject>()).Add(item);
-                storage.items.RemoveAt(i);
-            }
-        }
-
-        private static void Postfix(Storage storage, List<GameObject> __state)
-        {
-            if (__state != null)
-                storage.items.AddRange(__state);
         }
     }
 }
