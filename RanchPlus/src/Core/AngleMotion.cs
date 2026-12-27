@@ -13,10 +13,8 @@ namespace RanchPlus
         internal static float MoveTowards(float current, float target, float maxDelta)
         {
             float delta = Delta(current, target);
-            if (-maxDelta < delta && delta < maxDelta)
+            if (System.Math.Abs(delta) < maxDelta)
                 return target;
-            if (System.Math.Abs(delta) <= maxDelta)
-                return current + delta;
             return current + (delta >= 0f ? maxDelta : -maxDelta);
         }
     }
