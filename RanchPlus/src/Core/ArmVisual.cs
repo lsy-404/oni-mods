@@ -46,8 +46,8 @@ namespace RanchPlus
                 Vector3 dir = target.Value - armGo.transform.GetPosition();
                 dir.z = 0f;
                 float goal = MathUtil.AngleSigned(Vector3.up, dir, Vector3.forward);
-                rotation = Mathf.MoveTowardsAngle(rotation, goal, DegreesPerSecond * dt);
-                aimed = Mathf.Abs(Mathf.DeltaAngle(rotation, goal)) < 0.1f;
+                rotation = AngleMotion.MoveTowards(rotation, goal, DegreesPerSecond * dt);
+                aimed = System.Math.Abs(AngleMotion.Delta(rotation, goal)) < 0.1f;
             }
             if (aimed != working)
             {
