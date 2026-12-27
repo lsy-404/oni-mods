@@ -33,7 +33,6 @@ namespace RanchPlus
             attributeExperienceMultiplier = DUPLICANTSTATS.ATTRIBUTE_LEVELING.MOST_DAY_EXPERIENCE;
             skillExperienceSkillGroup = Db.Get().SkillGroups.Farming.Id;
             skillExperienceMultiplier = SKILLS.MOST_DAY_EXPERIENCE;
-            workerStatusItem = Db.Get().DuplicantStatusItems.Tinkering;
             SetWorkTime(RanchPlusOptions.Instance.OperateWorkTime);
         }
 
