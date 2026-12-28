@@ -170,6 +170,48 @@ namespace FlydoUpgrades
         }
     }
 
+    internal static class FlydoIngredientStorage
+    {
+        internal static bool IsBatteryIngredient(Storage storage, Tag tag)
+        {
+            if (tag != FlydoTags.BatteryBase || !storage.TryGetComponent(out ComplexFabricator fabricator))
+                return false;
+            Tag id = fabricator.PrefabID();
+            return (id == CraftingTableConfig.ID || id == AdvancedCraftingTableConfig.ID)
+                && (storage == fabricator.inStorage || storage == fabricator.buildStorage);
+        }
+
+        internal static bool IsBattery(GameObject item) =>
+            item != null && item.PrefabID() == FlydoTags.BatteryBase;
+    }
+
+    [HarmonyPatch(typeof(Storage), nameof(Storage.GetAmountAvailable), typeof(Tag))]
+    internal static class Storage_GetBatteryAmount
+    {
+        private static bool Prefix(Storage __instance, Tag tag, ref float __result)
+        {
+            if (!FlydoIngredientStorage.IsBatteryIngredient(__instance, tag))
+                return true;
+            __result = 0f;
+            foreach (GameObject item in __instance.items)
+                if (FlydoIngredientStorage.IsBattery(item))
+                    __result += item.GetComponent<PrimaryElement>().Units;
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(Storage), nameof(Storage.FindFirst), typeof(Tag))]
+    internal static class Storage_FindBattery
+    {
+        private static bool Prefix(Storage __instance, Tag tag, ref GameObject __result)
+        {
+            if (!FlydoIngredientStorage.IsBatteryIngredient(__instance, tag))
+                return true;
+            __result = __instance.items.Find(FlydoIngredientStorage.IsBattery);
+            return false;
+        }
+    }
+
     [HarmonyPatch(typeof(WorldInventory), nameof(WorldInventory.GetTotalAmount))]
     internal static class WorldInventory_GetTotalAmount
     {
