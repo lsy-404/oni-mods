@@ -41,9 +41,8 @@ static class Program
     static void CleanUp(SpaceExpanderBase expander) =>
         typeof(SpaceExpanderBase).GetMethod("OnCleanUp", InstanceFields).Invoke(expander, null);
 
-    static void Main(string[] args)
+    static void Main()
     {
-        bool old = args.Length > 0 && args[0] == "--old";
         var rooms = Registry(typeof(RoomSpaceExpander));
         var critters = Registry(typeof(CritterSpaceExpander));
         var cavity = new CavityInfo { NumCells = 10 };
@@ -53,17 +52,6 @@ static class Program
         critters.Clear();
         var first = Expander<RoomSpaceExpander>(10, true);
         Game.Instance = new Game { roomProber = null };
-        if (old)
-        {
-            try { RoomSpaceExpander.Serves(cavity); }
-            catch (NullReferenceException)
-            {
-                Console.WriteLine("Original source reproduces null roomProber during lookup");
-                return;
-            }
-            throw new Exception("Expected original lookup to throw with a nonempty active registry");
-        }
-
         Assert(!RoomSpaceExpander.Serves(cavity), "Constructor-time lookup must not serve a cavity");
         first.Sim1000ms(1f);
         Game.Instance = null;
