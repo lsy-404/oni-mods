@@ -7,14 +7,13 @@ Works with the base game and every DLC combination; each feature needs only what
 
 [h2]Quick start[/h2]
 [list]
-[*]Research Artificial Friends first; every Flydo recipe and all six upgrades appear at the stations only after it. Radbolt Flydos and their upgrades are unlocked by Radbolt Containment instead. The research cards in the tech tree do not list these Flydos; the recipe description and the codex page name the research they need.
-[*]Without the Bionic Booster Pack: build Fuel or Radbolt Flydos at the [b]Crafting Station[/b]. No Bionic DLC is needed.
-[*]With the Bionic Booster Pack: build them at the [b]Soldering Station[/b]; vanilla Flydos can be upgraded too.
-[*]Upgrading: pick an upgrade recipe at the same station. It consumes one un-upgraded Flydo of the matching base type: once the order is queued, an idle Flydo of that type flies into the station by itself, drops what it carries, and comes out upgraded when the order is done. Its power banks, fuel, exhaust and radbolts, its remaining charge and its errand preference all pass to the upgraded Flydo.
+[*]Search the tech tree by model name, e.g. High-Speed Fuel Flydo. [b]Artificial Friends[/b] unlocks Battery and Fuel Flydos and their upgrades. [b]Radbolt Containment[/b] unlocks Radbolt Flydos and their upgrades.
+[*]Use the [b]Soldering Station[/b] with the Bionic Booster Pack or the [b]Crafting Station[/b] without it.
+[*]Build a matching base Flydo before queuing an upgrade. An idle Flydo drops its cargo and flies to the station. It keeps its supplies, charge and errand preference.
 [/list]
 
 [h2]Flydos: stats and recipes[/h2]
-With the Bionic Booster Pack, Flydos are made at the Soldering Station and upgrades take half the material (adjustable) plus a Bionic booster. Without it they are made at the Crafting Station from the full amount, and upgrades take one Microchip. Base Flydos cost the same at both. Material classes let you pick in the recipe: Steel or hardened alloy (Steel, or the hardened alloys of Chemical Processing - Industrial Overhaul), any Refined Metal, any Plastic.
+With Bionic, upgrades use half the listed base material (adjustable) and one booster. Without it, use the full amount and one Microchip. Base models cost the same at either station. Choose any Refined Metal or Plastic where listed. Steel recipes also accept hardened alloys from Chemical Processing - Industrial Overhaul.
 [table]
 [tr][th]Flydo[/th][th]Stats[/th][th]Crafting Station (no Bionic)[/th][th]Soldering Station (Bionic)[/th][/tr]
 [tr][td]Battery (Bionic)[/td][td]The normal Flydo, on power banks; carries 400 kg.[/td][td]-[/td][td]vanilla[/td][/tr]
@@ -24,7 +23,7 @@ With the Bionic Booster Pack, Flydos are made at the Soldering Station and upgra
 Fuel and Radbolt Flydos fly and carry like a Flydo, are researched with Artificial Friends and Radbolt Containment, and use their own robot model without the Bionic Booster Pack.
 
 [h2]Upgrades[/h2]
-Every upgrade takes one Flydo of the base you upgrade (so each base has all six) plus the materials below. An upgraded Flydo cannot be upgraded again.
+Each base model has six upgrades. Each Flydo can be upgraded once.
 [table]
 [tr][th]Upgrade[/th][th]Effect (default preference)[/th][th]Crafting Station[/th][th]Soldering Station[/th][/tr]
 [tr][td]Waterproof (Aquatic)[/td][td]Built for underwater work, fully sealed with extra water thrusters: does not drown, 2x speed in liquid. (Liquid areas)[/td][td]50 kg Rubber + Microchip[/td][td]25 kg Rubber + Swim Hack Booster[/td][/tr]
