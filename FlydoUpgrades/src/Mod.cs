@@ -54,6 +54,9 @@ namespace FlydoUpgrades
         {
             DroneDigAnims.Register();
             DiggerPerks.Register();
+            foreach (FlydoSpec spec in FlydoSpec.All)
+                if (spec.Available && spec.Enabled)
+                    Db.Get().Techs.TryGet(FlydoContent.TechFor(spec.Base))?.AddSearchTerms(STRINGS.UI.StripLinkFormatting(spec.Name));
             FlydoUpgradesOptions options = FlydoUpgradesOptions.Instance;
             if (FlydoContent.Bionic && options.EnablePowerStation)
                 Unlock(FlydoContent.RobotTech, PowerBankStationConfig.ID);

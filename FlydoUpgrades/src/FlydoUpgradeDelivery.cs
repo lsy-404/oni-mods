@@ -26,6 +26,7 @@ namespace FlydoUpgrades
             private ComplexFabricator target;
             private bool flying;
             private float retryAt;
+            private bool discoveryRegistered;
 
             public Instance(IStateMachineTarget master, Def def)
                 : base(master, def)
@@ -56,6 +57,7 @@ namespace FlydoUpgrades
             {
                 base.StartSM();
                 All.Add(this);
+                DiscoverBase();
             }
 
             public override void StopSM(string reason)
@@ -64,8 +66,21 @@ namespace FlydoUpgrades
                 base.StopSM(reason);
             }
 
+            private void DiscoverBase()
+            {
+                if (discoveryRegistered || DiscoveredResources.Instance == null || GameClock.Instance == null)
+                    return;
+                Tag tag = BaseTag;
+                if (!tag.IsValid)
+                    return;
+                if (!DiscoveredResources.Instance.IsDiscovered(tag))
+                    DiscoveredResources.Instance.Discover(tag, GameTags.IgnoreMaterialCategory);
+                discoveryRegistered = true;
+            }
+
             internal void Update()
             {
+                DiscoverBase();
                 if (target != null)
                 {
                     Follow();
