@@ -1,9 +1,20 @@
 using System;
 using System.Collections.Generic;
 using KSerialization;
+using HarmonyLib;
 
 namespace RanchPlus
 {
+    [HarmonyPatch(typeof(Game), "OnPrefabInit")]
+    internal static class Game_OnPrefabInit
+    {
+        private static void Prefix()
+        {
+            CritterSpaceExpander.ClearRegistry();
+            RoomSpaceExpander.ClearRegistry();
+        }
+    }
+
     [SerializationConfig(MemberSerialization.OptIn)]
     public abstract class SpaceExpanderBase : KMonoBehaviour, ISim1000ms
     {
@@ -66,7 +77,8 @@ namespace RanchPlus
                 OnProvidingChanged();
             }
 
-            CavityInfo cavity = Game.Instance.roomProber.GetCavityForCell(cell);
+            RoomProber prober = Game.Instance != null ? Game.Instance.roomProber : null;
+            CavityInfo cavity = prober?.GetCavityForCell(cell);
             bool primary = providing && cavity != null && Primary(Registry, cavity) == this;
 
             watts = 0f;
@@ -105,10 +117,11 @@ namespace RanchPlus
 
         protected static SpaceExpanderBase Primary(List<SpaceExpanderBase> registry, CavityInfo cavity)
         {
-            if (cavity == null || registry.Count == 0)
+            RoomProber prober = Game.Instance != null ? Game.Instance.roomProber : null;
+            if (cavity == null || prober == null || registry.Count == 0)
                 return null;
             foreach (var e in registry)
-                if (e.providing && Game.Instance.roomProber.GetCavityForCell(e.cell) == cavity)
+                if (e != null && e.providing && prober.GetCavityForCell(e.cell) == cavity)
                     return e;
             return null;
         }
@@ -126,6 +139,8 @@ namespace RanchPlus
     {
         private static readonly List<SpaceExpanderBase> All = new List<SpaceExpanderBase>();
         private static StatusItem activeStatus;
+
+        internal static void ClearRegistry() => All.Clear();
 
         private int landBonus;
         private int waterBonus;
@@ -195,6 +210,8 @@ namespace RanchPlus
     {
         private static readonly List<SpaceExpanderBase> All = new List<SpaceExpanderBase>();
         private static StatusItem activeStatus;
+
+        internal static void ClearRegistry() => All.Clear();
 
         private int delta;
         private string targetRoom = "";
