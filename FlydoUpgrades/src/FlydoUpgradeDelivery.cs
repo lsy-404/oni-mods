@@ -14,7 +14,6 @@ namespace FlydoUpgrades
         }
 
         private static readonly List<Instance> All = new List<Instance>();
-        private static readonly Tag[] BaseTags = { FlydoTags.BatteryBase, FlydoTags.FuelBase, FlydoTags.RadboltBase };
 
         public new class Instance : GameInstance
         {
@@ -35,16 +34,7 @@ namespace FlydoUpgrades
                 navigator = GetComponent<Navigator>();
             }
 
-            internal Tag BaseTag
-            {
-                get
-                {
-                    foreach (Tag tag in BaseTags)
-                        if (prefabId.HasTag(tag))
-                            return tag;
-                    return Tag.Invalid;
-                }
-            }
+            internal Tag BaseTag => IsBaseTag(prefabId.PrefabTag) ? prefabId.PrefabTag : Tag.Invalid;
 
             internal int World => master.gameObject.GetMyWorldId();
 
