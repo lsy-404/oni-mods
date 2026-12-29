@@ -29,6 +29,7 @@ namespace RanchPlus
             Vector3 pos = body.GetSymbolTransform(new HashedString("arm_target"), out _).GetColumn(3);
             pos.z = Grid.GetLayerZ(Grid.SceneLayer.TransferArm);
             armGo.transform.SetPosition(pos);
+            armAnim.SetBatchGroupOverride(body.GetBatchGroupIDOverride());
             armGo.SetActive(true);
             RanchArt.ApplyTo(armAnim, owner.PrefabID().Name);
             new KAnimLink(body, armAnim);

@@ -54,6 +54,13 @@ namespace RanchPlus
             return file == null ? null : Def.GetUISpriteFromMultiObjectAnim(file);
         }
 
+        protected override void OnPrefabInit()
+        {
+            base.OnPrefabInit();
+            // Vanilla controllers do not clear overridden sprites when they inherit a batch slot.
+            GetComponent<KBatchedAnimController>().SetBatchGroupOverride(new HashedString(build));
+        }
+
         protected override void OnSpawn()
         {
             base.OnSpawn();

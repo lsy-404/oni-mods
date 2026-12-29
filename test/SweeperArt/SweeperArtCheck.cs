@@ -27,7 +27,8 @@ public static class SweeperArtCheck
         for (int i = 0; i < sets.Length; i++)
         {
             if (sets[i] == null) continue;
-            foreach (var controller in sets[i]) Read(controller);
+            if (sets[i].Any(c => c.GetBatch() == null))
+                throw new InvalidOperationException("Building has not entered a render batch");
             for (int j = i + 1; j < sets.Length; j++)
                 if (sets[j] != null && sets[i].Any(a => sets[j].Any(b => a.GetBatch() == b.GetBatch())))
                     throw new InvalidOperationException("Different building appearances share a render batch");
@@ -54,14 +55,15 @@ public static class SweeperArtCheck
         int count = batch.group.data.maxSymbolFrameInstancesPerbuild;
         if (index < 0 || count <= 0)
             throw new InvalidOperationException("Controller batch slot is unavailable");
-        int offset = checked(index * count * 12);
+        const int stride = SymbolOverrideInfoGpuData.FLOATS_PER_SYMBOL_OVERRIDE_INFO;
+        int offset = checked(index * count * stride);
         var flags = new float[count];
         var texture = batch.symbolOverrideInfoTex;
         if (texture == null) return flags;
         var data = texture.GetFloatDataPointer();
-        if (data.Length < offset + count * 12)
+        if (data.Length < offset + count * stride)
             throw new InvalidOperationException("Override texture does not contain controller slot");
-        for (int i = 0; i < count; i++) flags[i] = data[offset + i * 12 + 1];
+        for (int i = 0; i < count; i++) flags[i] = data[offset + i * stride + 1];
         return flags;
     }
 
