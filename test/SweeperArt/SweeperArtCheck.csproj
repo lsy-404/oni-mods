@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>SweeperArtCheck</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Remove="ILRepack.Lib.MSBuild.Task" />
+    <PackageReference Remove="PLib" />
+    <Reference Include="Unity.Collections" HintPath="$(ManagedDir)\Unity.Collections.dll" Private="false" />
+  </ItemGroup>
+</Project>
